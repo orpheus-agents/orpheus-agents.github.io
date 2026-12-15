@@ -45,5 +45,6 @@ Generated from the Orpheus OpenAPI contract. Usage guidance is provided in the i
 | `GET` | `/api/v1/sessions/{sid}/runs` | [List Runs](list-runs.md) |
 | `POST` | `/api/v1/sessions/{sid}/runs` | [Create Run](create-run.md) |
 | `GET` | `/api/v1/sessions/{sid}/runs/{rid}` | [Read Run](get-run.md) |
+| `GET` | `/api/v1/sessions/{sid}/runs/{rid}/broker-requests` | [List broker requests for a run](list-broker-requests.md) |
 | `POST` | `/api/v1/sessions/{sid}/runs/{rid}/cancel` | [Cancel Run](cancel-run.md) |
 | `POST` | `/api/v1/sessions/{sid}/runs/{rid}/messages` | [Send Message](send-message.md) |

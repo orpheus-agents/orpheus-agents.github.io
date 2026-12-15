@@ -23,6 +23,10 @@ See [browser access](../../operations/sso.md). Session mutations require a Beare
 | `last_run_created_from` | query | No | string | Inclusive lower bound for the latest run creation time; requires last_run_created_to. format: <code>"date-time"</code> |
 | `last_run_created_to` | query | No | string | Exclusive upper bound for the latest run creation time; requires last_run_created_from. Range at most 31 days. format: <code>"date-time"</code> |
 | `namespace` | query | No | string | Exact match; 1–128 UTF-8 bytes, no NUL or whitespace-only value. minLength: <code>1</code><br>maxLength: <code>128</code> |
+| `namespace_contains` | query | No | string | Literal case-insensitive substring, combined with namespace using AND. 1–128 UTF-8 bytes, no NUL or whitespace-only value. minLength: <code>1</code><br>maxLength: <code>128</code> |
+| `profile` | query | No | string | Exact case-sensitive match on the stored session profile name. minLength: <code>1</code> |
+| `model` | query | No | string | Exact case-sensitive match on the stored session model. minLength: <code>1</code> |
+| `model_contains` | query | No | string | Literal case-insensitive substring of the stored session model, combined with model using AND. minLength: <code>1</code> |
 | `external_key` | query | No | string | Exact match; 1–512 UTF-8 bytes, no NUL or whitespace-only value. minLength: <code>1</code><br>maxLength: <code>512</code> |
 | `status` | query | No | [RunStatus](schema-runstatus.md) |   |
 | `order` | query | No | string |  enum: <code>["asc","desc"]</code><br>default: <code>"asc"</code> |

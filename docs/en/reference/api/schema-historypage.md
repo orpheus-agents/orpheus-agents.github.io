@@ -7,7 +7,7 @@
 | Field | Required | Type | Description and constraints |
 | --- | --- | --- | --- |
 | `event_cursor` | Yes | string |   |
-| `items` | Yes | array&lt;[MessageItem](schema-messageitem.md) / [ToolItem](schema-toolitem.md)&gt; |   |
+| `items` | Yes | array&lt;[CompactionItem](schema-compactionitem.md) / [MessageItem](schema-messageitem.md) / [ToolItem](schema-toolitem.md)&gt; |   |
 | `next_cursor` | Yes | string / null |   |
 
 ## JSON Schema
@@ -23,12 +23,16 @@
       "items": {
         "discriminator": {
           "mapping": {
+            "compaction": "#/components/schemas/CompactionItem",
             "message": "#/components/schemas/MessageItem",
             "tool_call": "#/components/schemas/ToolItem"
           },
           "propertyName": "type"
         },
         "oneOf": [
+          {
+            "$ref": "#/components/schemas/CompactionItem"
+          },
           {
             "$ref": "#/components/schemas/MessageItem"
           },

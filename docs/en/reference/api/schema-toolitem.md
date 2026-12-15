@@ -6,6 +6,7 @@
 
 | Field | Required | Type | Description and constraints |
 | --- | --- | --- | --- |
+| `sort_key` | Yes | [HistorySortKey](schema-historysortkey.md) |   |
 | `tool_call` | Yes | [ToolCall](schema-toolcall.md) |   |
 | `type` | Yes | string |  const: <code>"tool_call"</code><br>default: <code>"tool_call"</code> |
 
@@ -14,6 +15,9 @@
 ```json
 {
   "properties": {
+    "sort_key": {
+      "$ref": "#/components/schemas/HistorySortKey"
+    },
     "tool_call": {
       "$ref": "#/components/schemas/ToolCall"
     },
@@ -25,6 +29,7 @@
     }
   },
   "required": [
+    "sort_key",
     "tool_call",
     "type"
   ],

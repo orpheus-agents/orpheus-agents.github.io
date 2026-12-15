@@ -9,6 +9,7 @@ const contracts = [
   { file: 'space.openapi.yaml', checksum: 'space_openapi_sha256', directory: 'space-api', translations: 'space.translations.ru.json' },
 ]
 const names = {
+  list_broker_requests: 'Запросы через брокер за один запуск',
   create_profile: 'Создание профиля', get_profile: 'Получение профиля', update_profile: 'Изменение профиля', delete_profile: 'Удаление профиля',
   get_llm_accounts: 'Каталог LLM-аккаунтов', create_llm_account: 'Создание LLM-аккаунта', get_llm_account: 'Получение LLM-аккаунта', update_llm_account: 'Изменение LLM-аккаунта', delete_llm_account: 'Удаление LLM-аккаунта',
   get_credential_stores: 'Хранилища авторизации', replace_api_key: 'Замена API-ключа аккаунта', get_auth_file: 'Файл авторизации аккаунта', replace_auth_file: 'Замена файла авторизации аккаунта',

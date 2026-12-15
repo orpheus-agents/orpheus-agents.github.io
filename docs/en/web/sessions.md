@@ -21,3 +21,9 @@ Share the detail-page link with a colleague who has web access. History is share
 ## Services
 
 Session and run cards show the selected [service codes](../configuration/secrets.md#services). Open a run to see which ENV names Orpheus passed to the agent process and each hook. An empty list means Orpheus passed no variables. “No data” means there is no confirmed record for the process.
+
+## Broker requests {#broker}
+
+In the selected run, expand **Broker requests** below the conversation. Select a service or enter its UUID to search across all pages. **Errors only** shows broker refusals, transfer failures and service responses with status 400 or above. Expand a row to see its target, phase and request ID for log lookup. Recognized secrets are masked. Other query values such as search terms may contain personal data.
+
+The open panel keeps refreshing after the run ends because responses can arrive later. Direct calls do not appear here. The [API](../reference/api/list-broker-requests.md) returns rows in descending ID order. Pass `next_cursor` as `cursor` with the same filters. [Configure the broker](../configuration/secrets.md#broker).

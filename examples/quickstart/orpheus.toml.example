@@ -1,4 +1,5 @@
 [services.mattermost]
+id = "3f476d2d-37a0-4b70-9840-beed4da04138"
 name = "Mattermost"
 description = "Read channels and publish messages through the bot."
 delivery = "direct"

@@ -6,6 +6,7 @@
 
 | Поле | Обязательное | Тип | Описание и ограничения |
 | --- | --- | --- | --- |
+| `sort_key` | Да | [HistorySortKey](schema-historysortkey.md) |   |
 | `created_at` | Да | string |  format: <code>"date-time"</code> |
 | `data` | Да | [Message](schema-message.md) |   |
 | `id` | Да | string |   |
@@ -17,6 +18,9 @@
 ```json
 {
   "properties": {
+    "sort_key": {
+      "$ref": "#/components/schemas/HistorySortKey"
+    },
     "created_at": {
       "format": "date-time",
       "title": "Created At",
@@ -42,6 +46,7 @@
     }
   },
   "required": [
+    "sort_key",
     "id",
     "session_id",
     "type",
