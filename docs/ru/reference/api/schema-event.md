@@ -2,7 +2,7 @@
 
 
 
-**Тип:** [RunEvent](schema-runevent.md) / [MessageEvent](schema-messageevent.md) / [ToolCallEvent](schema-toolcallevent.md) / [SandboxEvent](schema-sandboxevent.md)
+**Тип:** [RunEvent](schema-runevent.md) / [CompactionEvent](schema-compactionevent.md) / [MessageEvent](schema-messageevent.md) / [ToolCallEvent](schema-toolcallevent.md) / [SandboxEvent](schema-sandboxevent.md)
 
 ## JSON Schema
 
@@ -10,6 +10,7 @@
 {
   "discriminator": {
     "mapping": {
+      "compaction.updated": "#/components/schemas/CompactionEvent",
       "message.updated": "#/components/schemas/MessageEvent",
       "run.updated": "#/components/schemas/RunEvent",
       "sandbox.updated": "#/components/schemas/SandboxEvent",
@@ -20,6 +21,9 @@
   "oneOf": [
     {
       "$ref": "#/components/schemas/RunEvent"
+    },
+    {
+      "$ref": "#/components/schemas/CompactionEvent"
     },
     {
       "$ref": "#/components/schemas/MessageEvent"

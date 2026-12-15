@@ -6,6 +6,7 @@
 
 | Field | Required | Type | Description and constraints |
 | --- | --- | --- | --- |
+| `sort_key` | Yes | [HistorySortKey](schema-historysortkey.md) |   |
 | `message` | Yes | [Message](schema-message.md) |   |
 | `type` | Yes | string |  const: <code>"message"</code><br>default: <code>"message"</code> |
 
@@ -14,6 +15,9 @@
 ```json
 {
   "properties": {
+    "sort_key": {
+      "$ref": "#/components/schemas/HistorySortKey"
+    },
     "message": {
       "$ref": "#/components/schemas/Message"
     },
@@ -25,6 +29,7 @@
     }
   },
   "required": [
+    "sort_key",
     "message",
     "type"
   ],

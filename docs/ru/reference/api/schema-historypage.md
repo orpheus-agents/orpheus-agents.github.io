@@ -7,7 +7,7 @@
 | Поле | Обязательное | Тип | Описание и ограничения |
 | --- | --- | --- | --- |
 | `event_cursor` | Да | string |   |
-| `items` | Да | array&lt;[MessageItem](schema-messageitem.md) / [ToolItem](schema-toolitem.md)&gt; |   |
+| `items` | Да | array&lt;[CompactionItem](schema-compactionitem.md) / [MessageItem](schema-messageitem.md) / [ToolItem](schema-toolitem.md)&gt; |   |
 | `next_cursor` | Да | string / null |   |
 
 ## JSON Schema
@@ -23,12 +23,16 @@
       "items": {
         "discriminator": {
           "mapping": {
+            "compaction": "#/components/schemas/CompactionItem",
             "message": "#/components/schemas/MessageItem",
             "tool_call": "#/components/schemas/ToolItem"
           },
           "propertyName": "type"
         },
         "oneOf": [
+          {
+            "$ref": "#/components/schemas/CompactionItem"
+          },
           {
             "$ref": "#/components/schemas/MessageItem"
           },

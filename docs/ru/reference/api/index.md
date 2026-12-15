@@ -45,5 +45,6 @@
 | `GET` | `/api/v1/sessions/{sid}/runs` | [Запуски сессии](list-runs.md) |
 | `POST` | `/api/v1/sessions/{sid}/runs` | [Новый запуск](create-run.md) |
 | `GET` | `/api/v1/sessions/{sid}/runs/{rid}` | [Получение запуска](get-run.md) |
+| `GET` | `/api/v1/sessions/{sid}/runs/{rid}/broker-requests` | [Запросы через брокер за один запуск](list-broker-requests.md) |
 | `POST` | `/api/v1/sessions/{sid}/runs/{rid}/cancel` | [Отмена запуска](cancel-run.md) |
 | `POST` | `/api/v1/sessions/{sid}/runs/{rid}/messages` | [Уточнение работающему агенту](send-message.md) |

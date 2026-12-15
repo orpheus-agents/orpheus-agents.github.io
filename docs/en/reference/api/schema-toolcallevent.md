@@ -6,6 +6,7 @@
 
 | Field | Required | Type | Description and constraints |
 | --- | --- | --- | --- |
+| `sort_key` | Yes | [HistorySortKey](schema-historysortkey.md) |   |
 | `created_at` | Yes | string |  format: <code>"date-time"</code> |
 | `data` | Yes | [ToolCall](schema-toolcall.md) |   |
 | `id` | Yes | string |   |
@@ -17,6 +18,9 @@
 ```json
 {
   "properties": {
+    "sort_key": {
+      "$ref": "#/components/schemas/HistorySortKey"
+    },
     "created_at": {
       "format": "date-time",
       "title": "Created At",
@@ -42,6 +46,7 @@
     }
   },
   "required": [
+    "sort_key",
     "id",
     "session_id",
     "type",

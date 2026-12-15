@@ -23,6 +23,7 @@ GitLab должен быть доступен по HTTPS как из конне�
 
 ```toml
 [services.gitlab]
+id = "89eb3a50-bd04-497e-8d35-cae42ca389c0"
 name = "Чтение GitLab"
 description = "Чтение репозиториев, merge request и обсуждений."
 delivery = "direct"

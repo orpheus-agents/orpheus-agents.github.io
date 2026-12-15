@@ -52,6 +52,6 @@ Select [services](../../configuration/secrets.md#services) from the Orpheus cata
 services: [helpdesk]
 ```
 
-The catalog must contain `helpdesk`, and its credential sources must be set on the Orpheus worker. You can combine `services` with [`env_from`](../../reference/mattermost.md#workflow-env-from). The bot token used by file hooks remains run-scoped unless you explicitly select it for the session.
+Configure [Helpdesk](../../configuration/secrets.md#services) and set its credentials on the worker for direct delivery or on the broker for broker delivery. You can combine `services` with [`env_from`](../../reference/mattermost.md#workflow-env-from). The bot token used by file hooks remains run-scoped unless you explicitly select it for the session.
 
 [Channel workflows](channels.md) · [Apply changes](reload.md) · [All settings](../../reference/mattermost.md)

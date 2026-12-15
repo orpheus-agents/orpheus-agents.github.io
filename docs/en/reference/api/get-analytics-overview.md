@@ -18,10 +18,10 @@ See [browser access](../../operations/sso.md). Session mutations require a Beare
 
 | Name | In | Required | Type | Description and constraints |
 | --- | --- | --- | --- | --- |
-| `window` | query | No | string | Server-relative sliding window. Defaults to 24h; cannot be combined with from/to. enum: <code>["24h","7d","30d"]</code> |
+| `window` | query | No | string | Server-relative sliding window. Defaults to 24h; cannot be combined with from/to. The 3m, 6m and 1y windows subtract calendar months in UTC and require daily buckets. enum: <code>["24h","7d","30d","3m","6m","1y"]</code> |
 | `from` | query | No | string | Inclusive RFC 3339 timestamp with offset; requires to. format: <code>"date-time"</code> |
 | `to` | query | No | string | Exclusive RFC 3339 timestamp with offset; requires from and cannot be later than as_of. Range at most 31 days. format: <code>"date-time"</code> |
-| `bucket` | query | No | string | Local calendar hour or day; at most 800 buckets. enum: <code>["hour","day"]</code><br>default: <code>"hour"</code> |
+| `bucket` | query | No | string | Local calendar hour or day; at most 800 buckets. Defaults to day for 3m, 6m and 1y, and to hour otherwise. enum: <code>["hour","day"]</code> |
 | `timezone` | query | No | string | IANA timezone for bucket boundaries; timestamps in the response are UTC. default: <code>"UTC"</code> |
 | `namespace` | query | No | string | Exact namespace match; omission includes every namespace and null. minLength: <code>1</code><br>maxLength: <code>128</code> |
 

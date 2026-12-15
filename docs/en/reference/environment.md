@@ -4,12 +4,14 @@ Process settings are supplied through ENV. The application does not load [`.env`
 
 | Variable | Default | Purpose |
 | --- | --- | --- |
-| <span id="env-database-url"></span>`DATABASE_URL` | `required` | PostgreSQL for API, worker and migrations |
+| <span id="env-database-url"></span>`DATABASE_URL` | `required` | PostgreSQL for API, worker, broker and migrations |
 | <span id="env-orpheus-config-file"></span>`ORPHEUS_CONFIG_FILE` | [`orpheus.toml`](../configuration/profiles.md) | Credential-store and service configuration path |
 | <span id="env-orpheus-migrations-dir"></span>`ORPHEUS_MIGRATIONS_DIR` | `migrations` | Migration directory. The --dir flag takes precedence |
 | <span id="env-public-api-keys"></span>`PUBLIC_API_KEYS` | `[]` | JSON array of Bearer keys with equal access |
 | <span id="env-env-encryption-key"></span>`ENV_ENCRYPTION_KEY` | `required` | 32-byte base64url key for environment encryption |
-| <span id="env-harness-env-allowlist"></span>`HARNESS_ENV_ALLOWLIST` | `[]` | JSON array of extra permitted worker ENV names. Combined with all [service credential source names](../configuration/secrets.md#services) |
+| <span id="env-broker-public-url"></span>`BROKER_PUBLIC_URL` | `unset` | Required on the worker for [broker delivery](../configuration/secrets.md#broker). HTTPS origin without a path prefix |
+| <span id="env-broker-signing-key"></span>`BROKER_SIGNING_KEY` | `unset` | Shared by the worker and [broker](../configuration/secrets.md#broker). 32 random bytes in padded base64url |
+| <span id="env-harness-env-allowlist"></span>`HARNESS_ENV_ALLOWLIST` | `[]` | JSON array of extra permitted worker ENV names. Combined with [direct service credential source names](../configuration/secrets.md#services) |
 | <span id="env-agentbox-api-key"></span>`AGENTBOX_API_KEY` | `required on worker` | AgentBox access. Also supply to API for [template registration](../configuration/templates.md#register) |
 | <span id="env-agentbox-api-url"></span>`AGENTBOX_API_URL` | `unset` | Explicit AgentBox API origin. Use the same endpoint settings on API and worker |
 | <span id="env-agentbox-domain"></span>`AGENTBOX_DOMAIN` | `agentbox-runtime.ru` | Domain used for `https://api.<domain>` when no explicit API URL is set |
@@ -37,6 +39,6 @@ Process settings are supplied through ENV. The application does not load [`.env`
 | <span id="env-saml-sp-key-file"></span>`SAML_SP_KEY_FILE` | `unset` | Path to SP private key |
 | <span id="env-browser-session-ttl-seconds"></span>`BROWSER_SESSION_TTL_SECONDS` | `43200` | Browser session lifetime, 300-86400 seconds |
 
-`required` marks a required value. `unset` means no value is configured. SAML fields are required in `saml` mode. Supply credential sources on the worker, such as `SUPPORT_READ_TOKEN` for [Helpdesk](../configuration/secrets.md#services). Permit additional manual references through `HARNESS_ENV_ALLOWLIST`.
+`required` marks a required value. `unset` means no value is configured. SAML fields are required in `saml` mode. For direct delivery, supply credential sources on the worker, such as `SUPPORT_READ_TOKEN` for [Helpdesk](../configuration/secrets.md#services). Permit additional manual references through `HARNESS_ENV_ALLOWLIST`.
 
 API and worker must share credential-store and service configuration, allowed environment names and encryption key. Recreate containers after ENV changes. [Practical setup](../configuration/secrets.md).

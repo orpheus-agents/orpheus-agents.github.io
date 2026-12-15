@@ -23,6 +23,7 @@ For example, add this service to [`orpheus.toml`](../../configuration/profiles.m
 
 ```toml
 [services.gitlab]
+id = "89eb3a50-bd04-497e-8d35-cae42ca389c0"
 name = "GitLab read access"
 description = "Read repositories, merge requests and discussions."
 delivery = "direct"

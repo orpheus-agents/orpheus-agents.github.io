@@ -888,9 +888,83 @@ components:
                 - error
             title: ErrorResponse
             type: object
+        HistorySortKey:
+            type: string
+            description: Ascending bytewise sort key within a session. Compare keys as opaque ASCII strings. History pages and history update events expose the key for the same object version. A position correction can change its key.
+        Compaction:
+            description: Completed context compaction observed by the harness. The timestamp is the first registration in Orpheus.
+            type: object
+            required: [id, session_id, run_id, position, registered_sequence, created_at]
+            properties:
+                id:
+                    type: string
+                    format: uuid
+                session_id:
+                    type: string
+                    format: uuid
+                run_id:
+                    type: string
+                    format: uuid
+                position:
+                    description: Native position when known. A later observation may supply a missing position.
+                    anyOf:
+                        - $ref: '#/components/schemas/Position'
+                        - type: "null"
+                registered_sequence:
+                    type: string
+                created_at:
+                    type: string
+                    format: date-time
+        CompactionEvent:
+            properties:
+                sort_key:
+                    $ref: '#/components/schemas/HistorySortKey'
+                created_at:
+                    format: date-time
+                    title: Created At
+                    type: string
+                data:
+                    $ref: '#/components/schemas/Compaction'
+                id:
+                    title: Id
+                    type: string
+                session_id:
+                    format: uuid
+                    title: Session Id
+                    type: string
+                type:
+                    enum:
+                        - compaction.updated
+                    type: string
+            required:
+                - sort_key
+                - id
+                - session_id
+                - type
+                - created_at
+                - data
+            type: object
+        CompactionItem:
+            properties:
+                sort_key:
+                    $ref: '#/components/schemas/HistorySortKey'
+                compaction:
+                    $ref: '#/components/schemas/Compaction'
+                type:
+                    const: compaction
+                    default: compaction
+                    title: Type
+                    type: string
+            required:
+                - sort_key
+                - compaction
+                - type
+            title: CompactionItem
+            type: object
         Event:
             discriminator:
                 mapping:
+                    compaction.updated: '#/components/schemas/CompactionEvent'
                     message.updated: '#/components/schemas/MessageEvent'
                     run.updated: '#/components/schemas/RunEvent'
                     sandbox.updated: '#/components/schemas/SandboxEvent'
@@ -898,6 +972,7 @@ components:
                 propertyName: type
             oneOf:
                 - $ref: '#/components/schemas/RunEvent'
+                - $ref: '#/components/schemas/CompactionEvent'
                 - $ref: '#/components/schemas/MessageEvent'
                 - $ref: '#/components/schemas/ToolCallEvent'
                 - $ref: '#/components/schemas/SandboxEvent'
@@ -1029,10 +1104,12 @@ components:
                     items:
                         discriminator:
                             mapping:
+                                compaction: '#/components/schemas/CompactionItem'
                                 message: '#/components/schemas/MessageItem'
                                 tool_call: '#/components/schemas/ToolItem'
                             propertyName: type
                         oneOf:
+                            - $ref: '#/components/schemas/CompactionItem'
                             - $ref: '#/components/schemas/MessageItem'
                             - $ref: '#/components/schemas/ToolItem'
                     title: Items
@@ -1218,6 +1295,8 @@ components:
             type: object
         MessageEvent:
             properties:
+                sort_key:
+                    $ref: '#/components/schemas/HistorySortKey'
                 created_at:
                     format: date-time
                     title: Created At
@@ -1236,6 +1315,7 @@ components:
                         - message.updated
                     type: string
             required:
+                - sort_key
                 - id
                 - session_id
                 - type
@@ -1244,6 +1324,8 @@ components:
             type: object
         MessageItem:
             properties:
+                sort_key:
+                    $ref: '#/components/schemas/HistorySortKey'
                 message:
                     $ref: '#/components/schemas/Message'
                 type:
@@ -1252,10 +1334,41 @@ components:
                     title: Type
                     type: string
             required:
+                - sort_key
                 - message
                 - type
             title: MessageItem
             type: object
+        BrokerRequest:
+            type: object
+            required: [id, started_at, duration_ms, service_id, service_code, method, request_target, phase, outcome, http_status]
+            properties:
+                id: {type: string}
+                started_at: {type: string, format: date-time}
+                duration_ms: {type: integer}
+                service_id: {type: string, format: uuid}
+                service_code:
+                    description: Current service code, null if removed.
+                    anyOf: [{type: string}, {type: "null"}]
+                method: {type: string}
+                request_target:
+                    description: Redacted path and query for display, null when withheld.
+                    anyOf: [{type: string}, {type: "null"}]
+                phase: {type: string}
+                outcome:
+                    type: string
+                    enum: [upstream, denied, unavailable, transport_error, timeout, client_disconnected]
+                http_status:
+                    anyOf: [{type: integer}, {type: "null"}]
+        BrokerRequestPage:
+            type: object
+            required: [items, next_cursor]
+            properties:
+                items:
+                    type: array
+                    items: {$ref: '#/components/schemas/BrokerRequest'}
+                next_cursor:
+                    anyOf: [{type: string}, {type: "null"}]
         RunPage:
             properties:
                 items:
@@ -1856,6 +1969,8 @@ components:
                 - $ref: '#/components/schemas/TruncatedResult'
         ToolCallEvent:
             properties:
+                sort_key:
+                    $ref: '#/components/schemas/HistorySortKey'
                 created_at:
                     format: date-time
                     title: Created At
@@ -1874,6 +1989,7 @@ components:
                         - tool_call.updated
                     type: string
             required:
+                - sort_key
                 - id
                 - session_id
                 - type
@@ -1882,6 +1998,8 @@ components:
             type: object
         ToolItem:
             properties:
+                sort_key:
+                    $ref: '#/components/schemas/HistorySortKey'
                 tool_call:
                     $ref: '#/components/schemas/ToolCall'
                 type:
@@ -1890,6 +2008,7 @@ components:
                     title: Type
                     type: string
             required:
+                - sort_key
                 - tool_call
                 - type
             title: ToolItem
@@ -2580,8 +2699,8 @@ paths:
             parameters:
                 - in: query
                   name: window
-                  description: Server-relative sliding window. Defaults to 24h; cannot be combined with from/to.
-                  schema: {type: string, enum: [24h, 7d, 30d]}
+                  description: Server-relative sliding window. Defaults to 24h; cannot be combined with from/to. The 3m, 6m and 1y windows subtract calendar months in UTC and require daily buckets.
+                  schema: {type: string, enum: [24h, 7d, 30d, 3m, 6m, 1y]}
                 - in: query
                   name: from
                   description: Inclusive RFC 3339 timestamp with offset; requires to.
@@ -2592,8 +2711,8 @@ paths:
                   schema: {type: string, format: date-time}
                 - in: query
                   name: bucket
-                  description: Local calendar hour or day; at most 800 buckets.
-                  schema: {type: string, enum: [hour, day], default: hour}
+                  description: Local calendar hour or day; at most 800 buckets. Defaults to day for 3m, 6m and 1y, and to hour otherwise.
+                  schema: {type: string, enum: [hour, day]}
                 - in: query
                   name: timezone
                   description: IANA timezone for bucket boundaries; timestamps in the response are UTC.
@@ -2870,6 +2989,22 @@ paths:
                     minLength: 1
                     maxLength: 128
                     description: Exact match; 1–128 UTF-8 bytes, no NUL or whitespace-only value.
+                - in: query
+                  name: namespace_contains
+                  description: Literal case-insensitive substring, combined with namespace using AND. 1–128 UTF-8 bytes, no NUL or whitespace-only value.
+                  schema: {type: string, minLength: 1, maxLength: 128}
+                - in: query
+                  name: profile
+                  description: Exact case-sensitive match on the stored session profile name.
+                  schema: {type: string, minLength: 1}
+                - in: query
+                  name: model
+                  description: Exact case-sensitive match on the stored session model.
+                  schema: {type: string, minLength: 1}
+                - in: query
+                  name: model_contains
+                  description: Literal case-insensitive substring of the stored session model, combined with model using AND.
+                  schema: {type: string, minLength: 1}
                 - in: query
                   name: external_key
                   required: false
@@ -3518,7 +3653,9 @@ paths:
                 deleted or unavailable environments reject new input with 409
                 session_unavailable; create a new session with the required context.
                 If external sandbox loss is discovered after acceptance, the run fails
-                asynchronously with sandbox_lost. Idempotent replay of an accepted
+                asynchronously with sandbox_lost. An initial resume that exceeds the sandbox
+                provisioning deadline fails with sandbox_resume_timeout during preparation.
+                Idempotent replay of an accepted
                 request returns the original acceptance, regardless of sandbox state.
             operationId: create_run
             parameters:
@@ -3691,6 +3828,96 @@ paths:
                 - HTTPBearer: []
                 - BrowserSession: []
             summary: Read Run
+    /api/v1/sessions/{sid}/runs/{rid}/broker-requests:
+        get:
+            description: List broker requests for a run
+            operationId: list_broker_requests
+            parameters:
+                - in: path
+                  name: sid
+                  required: true
+                  schema:
+                    format: uuid
+                    title: Sid
+                    type: string
+                - in: path
+                  name: rid
+                  required: true
+                  schema:
+                    format: uuid
+                    title: Rid
+                    type: string
+                - in: query
+                  name: limit
+                  schema: {type: integer, minimum: 1, maximum: 100, default: 50}
+                - in: query
+                  name: cursor
+                  schema: {type: string}
+                - in: query
+                  name: service_id
+                  schema: {type: string, format: uuid}
+                - in: query
+                  name: errors_only
+                  schema: {type: boolean, default: false}
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/BrokerRequestPage'
+                    description: Successful Response
+                "400":
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ErrorResponse'
+                    description: Bad Request
+                "401":
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ErrorResponse'
+                    description: Unauthorized
+                "404":
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ErrorResponse'
+                    description: Not Found
+                "409":
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ErrorResponse'
+                    description: Conflict
+                "413":
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ErrorResponse'
+                    description: Content Too Large
+                "415":
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ErrorResponse'
+                    description: Unsupported Media Type
+                "422":
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ErrorResponse'
+                    description: Unprocessable Content
+                "503":
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ErrorResponse'
+                    description: Service Unavailable
+            security:
+                - HTTPBearer: []
+                - BrowserSession: []
+            summary: List broker requests for a run
     /api/v1/sessions/{sid}/runs/{rid}/cancel:
         post:
             description: Cancel Run
