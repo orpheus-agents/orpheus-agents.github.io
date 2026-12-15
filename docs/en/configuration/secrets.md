@@ -19,7 +19,7 @@ key = { env = "SUPPORT_READ_TOKEN", as = "HELPDESK_TOKEN" }
 HELPDESK_URL = { from = "endpoint" }
 ```
 
-Use a code matching `[a-z][a-z0-9_-]{0,63}`. Supply a unique nonzero UUID in `id`, a name, description, `delivery` ([broker](#broker) or direct), an HTTP(S) endpoint and at least one `environment` entry. Use `from = "endpoint"` for the full URL, `from = "endpoint.host"` for the host and optional port, or a string for an ordinary value. For direct delivery each optional credential names a worker ENV source. Use `as` to give the variable a different name in the sandbox.
+Use a code matching `[a-z][a-z0-9_-]{0,63}`. Supply a unique nonzero UUID in `id`, a name, description, `delivery` ([broker](#broker) or direct), an HTTP(S) endpoint and at least one `environment` entry. Use `from = "endpoint"` for the full URL, `from = "endpoint.host"` for the host and optional port, or a string for an ordinary value. Broker delivery requires at least one reference to `endpoint` or `endpoint.host`. For direct delivery each optional credential names a worker ENV source. Use `as` to give the variable a different name in the sandbox.
 
 Set `SUPPORT_READ_TOKEN` on the **Orpheus worker**. The client receives its value in `HELPDESK_TOKEN` and the configured URL in `HELPDESK_URL`. Select the service in [`configuration.sandbox.services`](../reference/api/create-session.md) when creating a session:
 
@@ -49,6 +49,7 @@ broker = { auth = "header", header = "X-API-Key" }
 2. Supply the permanent `SUPPORT_READ_TOKEN` to the broker. Its source name is reserved against direct services and [manual references](#individual-variables). A missing credential returns `503` for this service alone.
 3. Generate a key with `openssl rand -base64 32 | tr '+/' '-_'`. Supply the result including the final `=` as [`BROKER_SIGNING_KEY`](../reference/environment.md#env-broker-signing-key) only to the worker and broker. Changing this key invalidates issued tokens.
 4. Set [`BROKER_PUBLIC_URL`](../reference/environment.md#env-broker-public-url) to `https://broker.example.com` on the worker. Route the entire origin to port 8000 on the broker. Preserve escaped paths and queries. Disable caching, raw URL logging and request and response buffering. Test trailers and early replies during uploads. Keep port 9100 private.
+5. In Kubernetes, allow the broker at least 10 seconds after `preStop` to drain transfers and record history. With a three-second hook, set `terminationGracePeriodSeconds` to at least 13.
 
 The client receives the broker URL with the original path in `HELPDESK_URL` and a signed session and service token in `HELPDESK_TOKEN`. The broker checks access on each request and substitutes the permanent key. Use one authentication method.
 
@@ -60,7 +61,7 @@ The client receives the broker URL with the original path in `HELPDESK_URL` and 
 
 Access requires a ready sandbox and an authorized agent launch, agent execution or hook. Launch access lasts up to five minutes. Pausing suspends access. Anyone with a copy of the token can use it outside the sandbox during authorized periods, including future runs of this session. Access covers every path on the service. The service itself may return secrets in its response.
 
-The broker removes `Cookie` and `Set-Cookie`. Redirects within the same scheme, host and port become paths on the broker. For other destinations the broker keeps the 3xx status and body but removes `Location`. Handle file downloads that depend on such redirects separately. Never forward a token to another host. [Inspect requests in Web](../web/sessions.md#broker).
+The broker removes `Cookie` and `Set-Cookie`. Redirects within the same scheme, host and port become paths on the broker. For other destinations the broker keeps the 3xx status and body but removes `Location`. Handle file downloads that depend on such redirects separately. Send the token only to the configured HTTPS broker origin. Check the scheme, host and port before forwarding any credentials on redirects. [Inspect requests in Web](../web/sessions.md#broker).
 
 ## Individual variables {#individual-variables}
 

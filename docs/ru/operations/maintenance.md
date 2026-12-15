@@ -17,8 +17,9 @@ docker compose up -d
 2. Остановите приём задач своими коннекторами. Если используете [ревью GitLab](../integrations/gitlab/operations.md), выполните `docker compose stop review` из каталога его примера. Принятые запуски продолжатся в Orpheus, публикация в GitLab возобновится после старта коннектора.
 3. Дождитесь завершения активных задач Orpheus и доставки результатов Mattermost.
 4. Сделайте резервную копию БД и конфигурации.
-5. Измените версии образов в [`.env`](../getting-started/launch.md#заполните-настроики).
-6. Остановите прикладные сервисы, скачайте образы, выполните миграции и запустите сервисы:
+5. Проверьте [сервисы](../configuration/secrets.md#services) в текущем `orpheus.toml`. У каждого сервиса, включая `direct`, должен быть уникальный ненулевой UUID в `id`. Сохраните существующие UUID. Для каждого отсутствующего выполните `uuidgen`. Скрипт `init.py` не меняет существующий файл.
+6. Измените версии образов в [`.env`](../getting-started/launch.md#заполните-настроики).
+7. Остановите прикладные сервисы, скачайте образы, выполните миграции и запустите сервисы:
 
 ```sh
 docker compose stop mattermost web worker api
@@ -27,7 +28,7 @@ docker compose run --rm migrate
 docker compose up -d --force-recreate api worker mattermost web
 ```
 
-7. Проверьте [`/ready`](monitoring.md), [`/readyz`](monitoring.md), вход в web и тестовую задачу. Снимите [`draining`](../reference/mattermost.md#workflow-draining) и возобновите приём событий. Если используете коннектор GitLab, запустите его командой `docker compose up -d review` из каталога его примера.
+8. Проверьте [`/ready`](monitoring.md), [`/readyz`](monitoring.md), вход в web и тестовую задачу. Снимите [`draining`](../reference/mattermost.md#workflow-draining) и возобновите приём событий. Если используете коннектор GitLab, запустите его командой `docker compose up -d review` из каталога его примера.
 
 Обычный `restart` не перечитывает изменённое окружение Compose. Для этого пересоздайте контейнеры. При обновлении настроек профиля или шаблона учтите [ревизию workflow](../integrations/mattermost/reload.md).
 
