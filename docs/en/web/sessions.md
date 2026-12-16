@@ -24,9 +24,9 @@ Session and run cards show the selected [service codes](../configuration/secrets
 
 ## Broker requests {#broker}
 
-In the selected run, expand **Broker requests** below the conversation. New entries appear automatically at the bottom, even if a response arrives after the run ends. To load older entries, select **Show earlier requests** above the list. Direct calls do not appear here.
+In the selected run, expand **Broker requests** below the conversation. The open list refreshes automatically, even after the run ends. Entries appear in ascending request ID order. New requests appear at the bottom, but late entries can appear between existing rows. To load older entries, select **Show earlier requests** above the list. Direct calls do not appear here.
 
-Each row shows the HTTP method, path and query parameters. Hover over a truncated target or expand the row to read it in full. The expanded row also shows the phase and request ID for log lookup. Recognized secrets are masked. Other query values such as search terms may contain personal data.
+When available, the path and query parameters appear next to the HTTP method. Hover over a truncated target or expand the row to read it in full. If the row says **Address hidden**, expanding it will not reveal the target. The expanded row also shows the phase and request ID for log lookup. Recognized secrets are masked. Other query values such as search terms may contain personal data.
 
 Browser search covers only rendered rows. To filter requests across all pages, select a service or enter its UUID. **Errors only** shows broker refusals, transfer failures and service responses with status 400 or above.
 
