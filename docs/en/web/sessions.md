@@ -24,6 +24,10 @@ Session and run cards show the selected [service codes](../configuration/secrets
 
 ## Broker requests {#broker}
 
-In the selected run, expand **Broker requests** below the conversation. Select a service or enter its UUID to search across all pages. **Errors only** shows broker refusals, transfer failures and service responses with status 400 or above. Expand a row to see its target, phase and request ID for log lookup. Recognized secrets are masked. Other query values such as search terms may contain personal data.
+In the selected run, expand **Broker requests** below the conversation. The open list refreshes automatically, even after the run ends. Entries appear in ascending request ID order. New requests appear at the bottom, but late entries can appear between existing rows. To load older entries, select **Show earlier requests** above the list. Direct calls do not appear here.
 
-The open panel keeps refreshing after the run ends because responses can arrive later. Choose **Show new requests** to add them to the list you are reading. Direct calls do not appear here. The [API](../reference/api/list-broker-requests.md) returns rows in descending ID order. Pass `next_cursor` as `cursor` with the same filters. [Configure the broker](../configuration/secrets.md#broker).
+When available, the path and query parameters appear next to the HTTP method. Hover over a truncated target or expand the row to read it in full. If the row says **Address hidden**, expanding it will not reveal the target. The expanded row also shows the phase and request ID for log lookup. Recognized secrets are masked. Other query values such as search terms may contain personal data.
+
+Browser search covers only rendered rows. To filter requests across all pages, select a service or enter its UUID. **Errors only** shows broker refusals, transfer failures and service responses with status 400 or above.
+
+The [API](../reference/api/list-broker-requests.md) returns rows in descending ID order. Pass `next_cursor` as `cursor` with the same filters. [Configure the broker](../configuration/secrets.md#broker).

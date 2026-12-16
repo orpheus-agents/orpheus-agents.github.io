@@ -11,8 +11,8 @@
   },
   "orpheus-web": {
     "repository": "https://github.com/orpheus-agents/orpheus-web",
-    "tag": "v0.14.0",
-    "commit": "b130ca870bc73b24a360c312838cb1842d27c3c0"
+    "tag": "v0.14.1",
+    "commit": "07ff7b93cbe17339258f9f27491bc71bb1fcdc09"
   },
   "openapi_sha256": "f33c7c0d09d5e4fb28938107b05f97aceaf2fe7d562ffba722098127628104ba",
   "orpheus-space": {
