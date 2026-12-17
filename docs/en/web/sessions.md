@@ -32,4 +32,4 @@ When available, the path and query parameters appear next to the HTTP method. Ho
 
 Browser search covers only rendered rows. To filter requests across all pages, select a service or enter its UUID. **Errors only** shows broker refusals, transfer failures and service responses with status 400 or above.
 
-The [API](../reference/api/list-broker-requests.md) returns entries in descending ID order by default. To read from the beginning, set `order=asc`. For the next page, pass `next_cursor` as `cursor` with the same order and filters. To include late entries, refresh loaded pages from the beginning. [Configure the broker](../configuration/secrets.md#broker).
+The [API](../reference/api/list-broker-requests.md) returns entries in descending ID order by default. To read from the beginning, set `order=asc`. For the next page, pass `next_cursor` as `cursor`. If you change the session, run, order or filters, request the first page without a cursor. To include late entries, refresh loaded pages from the beginning. [Configure the broker](../configuration/secrets.md#broker).

@@ -80,6 +80,11 @@ for (const contract of contracts) {
         for (const p of params) lines.push(`| \`${p.name}\` | ${p.in} | ${p.required ? (ru ? 'Да' : 'Yes') : (ru ? 'Нет' : 'No')} | ${type(p.schema)} | ${describe(p.description || p.schema?.description)} ${detail(p.schema)} |`)
         lines.push('')
       }
+      if (op.operationId === 'list_broker_requests') {
+        lines.push(ru
+          ? 'Курсор действует только для той же сессии, запуска, порядка и фильтров. Если что-то изменилось, запросите первую страницу без `cursor`. Иначе API вернёт `400 invalid_cursor`.'
+          : 'Reuse a cursor only with the same session, run, order and filters. If any of these change, request the first page without `cursor` to avoid `400 invalid_cursor`.', '')
+      }
       if (op.requestBody) {
         lines.push(`## ${ru ? 'Тело запроса' : 'Request body'}`, '')
         for (const [mime, body] of Object.entries(op.requestBody.content)) lines.push(`\`${mime}\`: ${type(body.schema)}`, '', '```json', JSON.stringify(body.schema, null, 2), '```', '')

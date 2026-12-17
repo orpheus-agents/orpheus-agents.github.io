@@ -26,6 +26,8 @@ HTTPBearer / BrowserSession
 | `service_id` | query | Нет | string |  format: <code>"uuid"</code> |
 | `errors_only` | query | Нет | boolean |  default: <code>false</code> |
 
+Курсор действует только для той же сессии, запуска, порядка и фильтров. Если что-то изменилось, запросите первую страницу без `cursor`. Иначе API вернёт `400 invalid_cursor`.
+
 ## Ответы
 
 | Код | Описание | Содержимое |
