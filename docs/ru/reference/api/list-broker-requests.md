@@ -4,7 +4,7 @@
 GET /api/v1/sessions/{sid}/runs/{rid}/broker-requests
 ```
 
-Запросы через брокер за один запуск
+Запросы отсортированы по ID. Следующая страница начинается после последнего полученного ID. Параллельные запросы могут записаться в другом порядке. Чтобы увидеть запоздавшие записи, перечитайте загруженные страницы с начала.
 
 **operationId:** `list_broker_requests`
 
@@ -21,9 +21,12 @@ HTTPBearer / BrowserSession
 | `sid` | path | Да | string |  format: <code>"uuid"</code> |
 | `rid` | path | Да | string |  format: <code>"uuid"</code> |
 | `limit` | query | Нет | integer |  default: <code>50</code><br>minimum: <code>1</code><br>maximum: <code>100</code> |
+| `order` | query | Нет | string | Порядок сортировки по ID запроса. При передаче курсора сохраняйте порядок и фильтры. enum: <code>["asc","desc"]</code><br>default: <code>"desc"</code> |
 | `cursor` | query | Нет | string |   |
 | `service_id` | query | Нет | string |  format: <code>"uuid"</code> |
 | `errors_only` | query | Нет | boolean |  default: <code>false</code> |
+
+Для следующей страницы передайте `next_cursor` из ответа как `cursor`. Значение `null` означает конец списка. При смене сессии, запуска, порядка или фильтров начните без курсора, иначе API вернёт `400 invalid_cursor`.
 
 ## Ответы
 

@@ -24,10 +24,12 @@ Session and run cards show the selected [service codes](../configuration/secrets
 
 ## Broker requests {#broker}
 
-In the selected run, expand **Broker requests** below the conversation. The open list refreshes automatically, even after the run ends. Entries appear in ascending request ID order. New requests appear at the bottom, but late entries can appear between existing rows. To load older entries, select **Show earlier requests** above the list. Direct calls do not appear here.
+Expand **Broker requests** below the conversation to see the first 50 requests for the selected run. Direct calls to services do not appear here.
+
+Select **Show more** below the list to see the next requests. Once you load the full list, new requests appear automatically at the bottom. While the list is open, late requests can appear between rows even after the run ends.
 
 When available, the path and query parameters appear next to the HTTP method. Hover over a truncated target or expand the row to read it in full. If the row says **Address hidden**, expanding it will not reveal the target. The expanded row also shows the phase and request ID for log lookup. Recognized secrets are masked. Other query values such as search terms may contain personal data.
 
 Browser search covers only rendered rows. To filter requests across all pages, select a service or enter its UUID. **Errors only** shows broker refusals, transfer failures and service responses with status 400 or above.
 
-The [API](../reference/api/list-broker-requests.md) returns rows in descending ID order. Pass `next_cursor` as `cursor` with the same filters. [Configure the broker](../configuration/secrets.md#broker).
+[Configure the broker](../configuration/secrets.md#broker) · [API reference](../reference/api/list-broker-requests.md)

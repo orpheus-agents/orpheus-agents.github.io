@@ -56,7 +56,7 @@ for (const contract of contracts) {
         return esc(translations[text])
       }
       if (text === 'Reserved for future use; never called, including before automatic sandbox deletion.') return 'Accepted by the API but never executed, including before automatic sandbox deletion. Do not use for cleanup.'
-      return esc(text)
+      return esc(text.trimEnd())
     }
     const product = space ? 'Orpheus Space' : 'Orpheus'
     const intro = ru ? `Справочник построен из OpenAPI ${product}. Описания переведены на русский. В блоках JSON Schema сохранён исходный контракт.` : `Generated from the ${product} OpenAPI contract. Usage guidance is provided in the integration guides.`
@@ -79,6 +79,11 @@ for (const contract of contracts) {
         lines.push(`## ${ru ? 'Параметры' : 'Parameters'}`, '', `| ${ru ? 'Имя | Где | Обязательный | Тип | Описание и ограничения' : 'Name | In | Required | Type | Description and constraints'} |`, '| --- | --- | --- | --- | --- |')
         for (const p of params) lines.push(`| \`${p.name}\` | ${p.in} | ${p.required ? (ru ? 'Да' : 'Yes') : (ru ? 'Нет' : 'No')} | ${type(p.schema)} | ${describe(p.description || p.schema?.description)} ${detail(p.schema)} |`)
         lines.push('')
+      }
+      if (op.operationId === 'list_broker_requests') {
+        lines.push(ru
+          ? 'Для следующей страницы передайте `next_cursor` из ответа как `cursor`. Значение `null` означает конец списка. При смене сессии, запуска, порядка или фильтров начните без курсора, иначе API вернёт `400 invalid_cursor`.'
+          : 'Pass the previous response’s `next_cursor` as `cursor` until `next_cursor` is `null`. If you change the session, run, order or filters, start without a cursor to avoid `400 invalid_cursor`.', '')
       }
       if (op.requestBody) {
         lines.push(`## ${ru ? 'Тело запроса' : 'Request body'}`, '')
