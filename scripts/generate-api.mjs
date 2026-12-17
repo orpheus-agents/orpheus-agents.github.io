@@ -82,8 +82,8 @@ for (const contract of contracts) {
       }
       if (op.operationId === 'list_broker_requests') {
         lines.push(ru
-          ? 'Курсор действует только для той же сессии, запуска, порядка и фильтров. Если что-то изменилось, запросите первую страницу без `cursor`. Иначе API вернёт `400 invalid_cursor`.'
-          : 'Reuse a cursor only with the same session, run, order and filters. If any of these change, request the first page without `cursor` to avoid `400 invalid_cursor`.', '')
+          ? 'Для следующей страницы передайте `next_cursor` из ответа как `cursor`. Значение `null` означает конец списка. При смене сессии, запуска, порядка или фильтров начните без курсора, иначе API вернёт `400 invalid_cursor`.'
+          : 'Pass the previous response’s `next_cursor` as `cursor` until `next_cursor` is `null`. If you change the session, run, order or filters, start without a cursor to avoid `400 invalid_cursor`.', '')
       }
       if (op.requestBody) {
         lines.push(`## ${ru ? 'Тело запроса' : 'Request body'}`, '')

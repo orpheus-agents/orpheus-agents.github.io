@@ -26,7 +26,7 @@ See [browser access](../../operations/sso.md). Session mutations require a Beare
 | `service_id` | query | No | string |  format: <code>"uuid"</code> |
 | `errors_only` | query | No | boolean |  default: <code>false</code> |
 
-Reuse a cursor only with the same session, run, order and filters. If any of these change, request the first page without `cursor` to avoid `400 invalid_cursor`.
+Pass the previous response’s `next_cursor` as `cursor` until `next_cursor` is `null`. If you change the session, run, order or filters, start without a cursor to avoid `400 invalid_cursor`.
 
 ## Responses
 

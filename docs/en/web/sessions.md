@@ -26,7 +26,7 @@ Session and run cards show the selected [service codes](../configuration/secrets
 
 Expand **Broker requests** below the conversation to see the first 50 requests for the selected run. Direct calls to services do not appear here.
 
-Select **Show more** below the list to see the next requests. Once you load the full list, new requests appear automatically at the bottom.
+Select **Show more** below the list to see the next requests. Once you load the full list, new requests appear automatically at the bottom. While the list is open, late requests can appear between rows even after the run ends.
 
 When available, the path and query parameters appear next to the HTTP method. Hover over a truncated target or expand the row to read it in full. If the row says **Address hidden**, expanding it will not reveal the target. The expanded row also shows the phase and request ID for log lookup. Recognized secrets are masked. Other query values such as search terms may contain personal data.
 
