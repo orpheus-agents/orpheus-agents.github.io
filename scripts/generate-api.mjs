@@ -56,7 +56,7 @@ for (const contract of contracts) {
         return esc(translations[text])
       }
       if (text === 'Reserved for future use; never called, including before automatic sandbox deletion.') return 'Accepted by the API but never executed, including before automatic sandbox deletion. Do not use for cleanup.'
-      return esc(text)
+      return esc(text.trimEnd())
     }
     const product = space ? 'Orpheus Space' : 'Orpheus'
     const intro = ru ? `Справочник построен из OpenAPI ${product}. Описания переведены на русский. В блоках JSON Schema сохранён исходный контракт.` : `Generated from the ${product} OpenAPI contract. Usage guidance is provided in the integration guides.`

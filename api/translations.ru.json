@@ -178,5 +178,6 @@
   "Exact case-sensitive match on the stored session profile name.": "Точное совпадение сохранённого имени профиля сессии с учётом регистра.",
   "Exact case-sensitive match on the stored session model.": "Точное совпадение сохранённой модели сессии с учётом регистра.",
   "Literal case-insensitive substring of the stored session model, combined with model using AND.": "Поиск подстроки в сохранённой модели сессии без учёта регистра. Применяется вместе с model по условию И.",
-  "List broker requests for a run": "Запросы через брокер за один запуск"
+  "List broker requests for a run in request ID order. A cursor continues\nfrom the last returned ID. Concurrent writes can commit out of order.\nRefresh loaded pages from the beginning to include late entries.\n": "Запросы отсортированы по ID. Следующая страница начинается после последнего полученного ID. Параллельные запросы могут записаться в другом порядке. Чтобы увидеть запоздавшие записи, перечитайте загруженные страницы с начала.",
+  "Order by request ID. Keep the order and filters unchanged when passing a cursor.": "Порядок сортировки по ID запроса. При передаче курсора сохраняйте порядок и фильтры."
 }

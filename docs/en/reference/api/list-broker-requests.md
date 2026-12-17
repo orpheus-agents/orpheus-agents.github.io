@@ -4,7 +4,7 @@
 GET /api/v1/sessions/{sid}/runs/{rid}/broker-requests
 ```
 
-List broker requests for a run
+List broker requests for a run in request ID order. A cursor continues from the last returned ID. Concurrent writes can commit out of order. Refresh loaded pages from the beginning to include late entries.
 
 **operationId:** `list_broker_requests`
 
@@ -21,6 +21,7 @@ See [browser access](../../operations/sso.md). Session mutations require a Beare
 | `sid` | path | Yes | string |  format: <code>"uuid"</code> |
 | `rid` | path | Yes | string |  format: <code>"uuid"</code> |
 | `limit` | query | No | integer |  default: <code>50</code><br>minimum: <code>1</code><br>maximum: <code>100</code> |
+| `order` | query | No | string | Order by request ID. Keep the order and filters unchanged when passing a cursor. enum: <code>["asc","desc"]</code><br>default: <code>"desc"</code> |
 | `cursor` | query | No | string |   |
 | `service_id` | query | No | string |  format: <code>"uuid"</code> |
 | `errors_only` | query | No | boolean |  default: <code>false</code> |
