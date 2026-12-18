@@ -25,6 +25,8 @@ trigger_bot_ids:
 
 [`start_on_mention: false`](../../reference/mattermost.md#workflow-start-on-mention) меняет запуск нового треда. Для следующих обращений в канале упоминайте бота или используйте [настроенное имя](workflow.md#trigger-names). Личные сообщения обрабатываются без упоминания, если включён [`direct_messages`](../../reference/mattermost.md#workflow-direct-messages).
 
+Если в публичном треде пишет только один человек, после ответа бота он может продолжить без упоминания. В примерах эта возможность отключена. Чтобы включить её, задайте [`AUTO_CONTINUE_FROM`](../../reference/mattermost.md#env-auto-continue-from) в окружении коннектора и [`auto_continue_single_human_threads: true`](../../reference/mattermost.md#workflow-auto-continue-single-human-threads) в workflow. Сохраните дату включения при перезапусках.
+
 Для сбора нескольких последовательных сообщений можно задать [`message_batch_window: 3s`](../../reference/mattermost.md#workflow-message-batch-window). Окно начинается с первого ещё не принятого сообщения. При `0` запуск начинается сразу.
 
 Проверьте автоматический канал отдельной тестовой задачей и убедитесь, что он не пересекается с другими специализированными workflows.

@@ -6,8 +6,8 @@
   },
   "orpheus-mattermost": {
     "repository": "https://github.com/orpheus-agents/orpheus-mattermost",
-    "tag": "v0.10.0",
-    "commit": "d3f29136a7187ec1d65b59f0ff958c8ba138180c"
+    "tag": "v0.12.0",
+    "commit": "c71ff6ca55f0d33c95371690fc87b0f61e5df08f"
   },
   "orpheus-web": {
     "repository": "https://github.com/orpheus-agents/orpheus-web",

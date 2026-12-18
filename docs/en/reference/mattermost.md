@@ -7,6 +7,7 @@
 | <span id="env-orpheus-base-url"></span>`ORPHEUS_BASE_URL` | `required` | Orpheus API base without /api/v1 |
 | <span id="env-orpheus-api-key"></span>`ORPHEUS_API_KEY` | `required` | Service Bearer key |
 | <span id="env-workflows-dir"></span>`WORKFLOWS_DIR` | `workflows` | Flat directory of .md workflow files |
+| <span id="env-auto-continue-from"></span>`AUTO_CONTINUE_FROM` | `unset` | Fixed UTC RFC3339 activation time for replies without a mention. Required if any workflow allows them |
 | <span id="env-listen-addr"></span>`LISTEN_ADDR` | `:8080` | Health and metrics listener |
 | <span id="env-http-timeout"></span>`HTTP_TIMEOUT` | `30s` | HTTP request timeout |
 | <span id="env-max-request-bytes"></span>`MAX_REQUEST_BYTES` | `1048576` | Request budget, 4096 to 1048576 bytes |
@@ -32,6 +33,7 @@
 | <span id="workflow-direct-messages"></span>`direct_messages` | `false` | Handle direct messages |
 | <span id="workflow-private-channels"></span>`private_channels` | `false` | Handle private channels |
 | <span id="workflow-group-messages"></span>`group_messages` | `false` | Handle group messages |
+| <span id="workflow-auto-continue-single-human-threads"></span>`auto_continue_single_human_threads` | `true` | Allow the only human participant in a public thread to reply without a mention after the bot answers. Requires [`AUTO_CONTINUE_FROM`](#env-auto-continue-from) |
 | <span id="workflow-start-on-mention"></span>`start_on_mention` | `true` | Require a mention or configured name to start a thread |
 | <span id="workflow-trigger-names"></span>`trigger_names` | `[]` | Literal names accepted at the start of a post. Each entry is a nonempty single-line string with no surrounding whitespace. [Example](../integrations/mattermost/workflow.md#trigger-names) |
 | <span id="workflow-trigger-name-regex"></span>`trigger_name_regex` | `""` | Go regular expression for a name at the start of a post. It must match nonempty text. An empty field disables the rule. [Example](../integrations/mattermost/workflow.md#trigger-names) |
@@ -47,6 +49,7 @@
 | <span id="workflow-max-session-tokens"></span>`max_session_tokens` | `100000000` | Session token budget |
 | <span id="workflow-max-post-chars"></span>`max_post_chars` | `12000` | Post character limit, also capped by the server |
 | <span id="workflow-initial-context-token-budget"></span>`initial_context_token_budget` | `100000` | Approximate initial context budget |
+| <span id="workflow-files-service"></span>`files.service` | `mattermost` | Bot service code for file hooks on every run. Set agent access separately in `services` |
 | <span id="workflow-files-max-per-post"></span>`files.max_per_post` | `5` | Input files per post, 1 to 100 |
 | <span id="workflow-files-max-file-bytes"></span>`files.max_file_bytes` | `10485760` | Ordinary input file bytes |
 | <span id="workflow-files-max-image-bytes"></span>`files.max_image_bytes` | `20971520` | Input image bytes |

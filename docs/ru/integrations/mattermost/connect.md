@@ -16,9 +16,13 @@ mattermost:
   token_env: MATTERMOST_BOT_TOKEN
 ```
 
-Передайте токен коннектору и worker. Включите `MATTERMOST_BOT_TOKEN` в [сервис](../../configuration/secrets.md#services) или [`HARNESS_ENV_ALLOWLIST`](../../reference/environment.md#env-harness-env-allowlist) на API и worker: его используют файловые хуки. Каталог быстрого старта уже содержит это имя.
+Коннектор подключается к Mattermost напрямую. Передайте ему токен бота. Для скачивания и отправки файлов настройте [сервис](../../configuration/secrets.md#services) того же бота с тем же адресом сервера. В быстром старте это `mattermost`. Файловые хуки проверяют ID бота даже при запуске без вложений.
 
-Сервис быстрого старта можно выбрать и в Space: агент получит права токена бота на чтение и публикацию. Чтобы токен не появлялся в выборе сервисов, оставьте его имя в `HARNESS_ENV_ALLOWLIST` и не включайте в каталог. Это не ограничивает доверенные API-клиенты и workflows, явно выбирающие имена ENV. Подробнее об [областях запроса](../../configuration/secrets.md#hook-secrets).
+Сервис должен передавать `MATTERMOST_URL` и `MATTERMOST_BOT_TOKEN`. Для `direct` задайте токен у worker. Для [доступа через брокер](../../configuration/secrets.md#broker) передайте токен брокеру, задайте `delivery = "broker"` и `broker = { auth = "bearer" }`. Уберите имя источника из [`HARNESS_ENV_ALLOWLIST`](../../reference/environment.md#env-harness-env-allowlist) на API и worker, если добавляли его туда.
+
+Для каждого дополнительного бота создайте отдельный сервис. В его workflow укажите код сервиса в [`files.service`](../../reference/mattermost.md#workflow-files-service). Если исходная переменная называется иначе, используйте `credentials.bot = { env = "SUPPORT_BOT_TOKEN", as = "MATTERMOST_BOT_TOKEN" }`.
+
+В [Space](../../space/schedules.md#environment) сервис доступен каждому, кто может редактировать задание. Выбрав его, пользователь даст агенту права бота на чтение и публикацию независимо от настроек workflow Mattermost.
 
 Идентификатор и имя бота определяются по токену. Workflow одного бота должны использовать одно имя переменной токена. Для разных ботов можно настроить независимые наборы workflows.
 

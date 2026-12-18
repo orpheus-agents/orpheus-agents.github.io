@@ -52,6 +52,8 @@ profile_by_tag:
 services: [helpdesk]
 ```
 
-Настройте [Helpdesk](../../configuration/secrets.md#services). Для прямого доступа передайте ключ worker, для доступа через брокер — брокеру. `services` можно сочетать с [`env_from`](../../reference/mattermost.md#workflow-env-from). Токен бота для файловых хуков остаётся в области запуска, если его явно не выбрали для сессии.
+Настройте [Helpdesk](../../configuration/secrets.md#services). Для прямого доступа передайте ключ worker, для доступа через брокер — брокеру. `services` можно сочетать с [`env_from`](../../reference/mattermost.md#workflow-env-from).
+
+Файловые хуки используют [`files.service`](../../reference/mattermost.md#workflow-files-service), по умолчанию `mattermost`. Агент может работать с вложениями через файлы в песочнице. Добавьте код сервиса в `services`, только если агенту нужен доступ к API Mattermost.
 
 [Workflows по каналам](channels.md) · [Применение изменений](reload.md) · [Все параметры](../../reference/mattermost.md)

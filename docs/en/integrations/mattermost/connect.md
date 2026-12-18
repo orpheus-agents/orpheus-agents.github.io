@@ -16,9 +16,13 @@ mattermost:
   token_env: MATTERMOST_BOT_TOKEN
 ```
 
-Supply the token to both connector and worker. Include `MATTERMOST_BOT_TOKEN` in a [service definition](../../configuration/secrets.md#services) or [`HARNESS_ENV_ALLOWLIST`](../../reference/environment.md#env-harness-env-allowlist) on API and worker because file hooks use it. The quick-start catalog already defines this name.
+Supply the bot token to the connector for direct access to Mattermost. For file transfers, configure a [service](../../configuration/secrets.md#services) for the same bot and server. The quick start uses `mattermost`. File hooks check the bot ID even on runs without attachments.
 
-The quick-start service can also be selected in Space, granting that agent the bot token's read and post permissions. To keep the token out of service selectors, keep its name in `HARNESS_ENV_ALLOWLIST` and omit it from the catalog. This does not limit trusted API clients or workflows that explicitly select ENV names. See [request scopes](../../configuration/secrets.md#hook-secrets).
+The service must supply `MATTERMOST_URL` and `MATTERMOST_BOT_TOKEN`. For `direct`, set the token on the worker. For [broker delivery](../../configuration/secrets.md#broker), supply the token to the broker and set `delivery = "broker"` and `broker = { auth = "bearer" }`. Remove the source name from [`HARNESS_ENV_ALLOWLIST`](../../reference/environment.md#env-harness-env-allowlist) on the API and worker if present.
+
+Create a separate service for each additional bot. Set [`files.service`](../../reference/mattermost.md#workflow-files-service) in its workflow to the matching service code. To map a different source variable, use `credentials.bot = { env = "SUPPORT_BOT_TOKEN", as = "MATTERMOST_BOT_TOKEN" }`.
+
+Anyone who can edit a [Space schedule](../../space/schedules.md#environment) can select the service. This grants the agent the bot’s read and post permissions regardless of the Mattermost workflow settings.
 
 The connector discovers the bot ID and username from its token. Workflows sharing a bot must use the same token variable name. Different bots can have independent workflow sets.
 

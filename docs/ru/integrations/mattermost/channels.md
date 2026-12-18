@@ -7,6 +7,7 @@
 id: analysis
 revision: "1"
 reconcile_from: "2026-09-29T12:00:00Z"
+auto_continue_single_human_threads: false
 profile: deep-analysis
 sandbox_template: codex
 include_ids:
