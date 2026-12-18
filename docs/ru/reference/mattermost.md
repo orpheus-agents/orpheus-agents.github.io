@@ -7,6 +7,7 @@
 | <span id="env-orpheus-base-url"></span>`ORPHEUS_BASE_URL` | `required` | Адрес API Orpheus без /api/v1 |
 | <span id="env-orpheus-api-key"></span>`ORPHEUS_API_KEY` | `required` | Сервисный Bearer-ключ |
 | <span id="env-workflows-dir"></span>`WORKFLOWS_DIR` | `workflows` | Каталог файлов .md, без вложенных каталогов |
+| <span id="env-auto-continue-from"></span>`AUTO_CONTINUE_FROM` | `unset` | Фиксированная дата включения продолжений без упоминания в UTC RFC3339. Обязательна, если хотя бы один workflow их разрешает |
 | <span id="env-listen-addr"></span>`LISTEN_ADDR` | `:8080` | Адрес health и metrics |
 | <span id="env-http-timeout"></span>`HTTP_TIMEOUT` | `30s` | Таймаут HTTP-запроса |
 | <span id="env-max-request-bytes"></span>`MAX_REQUEST_BYTES` | `1048576` | Бюджет запроса, от 4096 до 1048576 байт |
@@ -32,6 +33,7 @@
 | <span id="workflow-direct-messages"></span>`direct_messages` | `false` | Обрабатывать личные сообщения |
 | <span id="workflow-private-channels"></span>`private_channels` | `false` | Обрабатывать закрытые каналы |
 | <span id="workflow-group-messages"></span>`group_messages` | `false` | Обрабатывать групповые сообщения |
+| <span id="workflow-auto-continue-single-human-threads"></span>`auto_continue_single_human_threads` | `true` | Разрешить единственному участнику-человеку отвечать в публичном треде без упоминания после ответа бота. Требует [`AUTO_CONTINUE_FROM`](#env-auto-continue-from) |
 | <span id="workflow-start-on-mention"></span>`start_on_mention` | `true` | Требовать упоминание или настроенное имя для нового треда |
 | <span id="workflow-trigger-names"></span>`trigger_names` | `[]` | Имена для обращения в начале сообщения. Каждый элемент — непустая однострочная строка без пробелов по краям. [Пример](../integrations/mattermost/workflow.md#trigger-names) |
 | <span id="workflow-trigger-name-regex"></span>`trigger_name_regex` | `""` | Регулярное выражение Go для имени в начале сообщения. Совпадение должно захватывать непустой текст. Пустое поле отключает правило. [Пример](../integrations/mattermost/workflow.md#trigger-names) |
@@ -47,6 +49,7 @@
 | <span id="workflow-max-session-tokens"></span>`max_session_tokens` | `100000000` | Бюджет токенов сессии |
 | <span id="workflow-max-post-chars"></span>`max_post_chars` | `12000` | Символов в сообщении с учётом лимита сервера |
 | <span id="workflow-initial-context-token-budget"></span>`initial_context_token_budget` | `100000` | Приблизительный бюджет начального контекста |
+| <span id="workflow-files-service"></span>`files.service` | `mattermost` | Код сервиса бота для файловых хуков каждого запуска. Доступ агента задаётся отдельно в `services` |
 | <span id="workflow-files-max-per-post"></span>`files.max_per_post` | `5` | Файлов на входное сообщение, от 1 до 100 |
 | <span id="workflow-files-max-file-bytes"></span>`files.max_file_bytes` | `10485760` | Байт в обычном входном файле |
 | <span id="workflow-files-max-image-bytes"></span>`files.max_image_bytes` | `20971520` | Байт во входном изображении |

@@ -2,6 +2,7 @@
 id: assistant
 revision: "1"
 reconcile_from: "RECONCILE_FROM"
+auto_continue_single_human_threads: false
 profile: default
 sandbox_template: codex
 mattermost:
