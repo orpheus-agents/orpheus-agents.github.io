@@ -1,12 +1,1 @@
-[services.mattermost]
-id = "3f476d2d-37a0-4b70-9840-beed4da04138"
-name = "Mattermost"
-description = "Read channels and publish messages through the bot."
-delivery = "direct"
-endpoint = "https://chat.example.com"
-
-[services.mattermost.credentials]
-bot = { env = "MATTERMOST_BOT_TOKEN" }
-
-[services.mattermost.environment]
-MATTERMOST_URL = { from = "endpoint" }
+# Optional configuration for credential stores. Manage services in Orpheus Web.

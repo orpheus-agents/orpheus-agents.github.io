@@ -20,7 +20,7 @@ Share the detail-page link with a colleague who has web access. History is share
 
 ## Services
 
-Session and run cards show the selected [service codes](../configuration/secrets.md#services). Open a run to see which ENV names Orpheus passed to the agent process and each hook. An empty list means Orpheus passed no variables. “No data” means there is no confirmed record for the process.
+Session and run cards show the selected [service codes](../configuration/secrets.md#services). A linked code opens the record selected at admission. Codes without a surviving database link appear as text. Open a run to see which ENV names Orpheus passed to the agent process and each hook. An empty list means Orpheus passed no variables. “No data” means there is no confirmed record for the process.
 
 ## Broker requests {#broker}
 

@@ -28,6 +28,10 @@
 | `PATCH` | `/api/v1/templates/{id}` | [Изменение шаблона](update-template.md) |
 | `DELETE` | `/api/v1/templates/{id}` | [Удаление шаблона](delete-template.md) |
 | `GET` | `/api/v1/services` | [Каталог сервисов](get-services.md) |
+| `POST` | `/api/v1/services` | [Создание сервиса](create-service.md) |
+| `GET` | `/api/v1/services/{id}` | [Получение сервиса](get-service.md) |
+| `PATCH` | `/api/v1/services/{id}` | [Изменение сервиса](update-service.md) |
+| `DELETE` | `/api/v1/services/{id}` | [Удаление сервиса](delete-service.md) |
 | `GET` | `/api/v1/accounts/limits` | [Лимиты аккаунтов](get-account-limits.md) |
 | `GET` | `/api/v1/analytics/overview` | [Обзор аналитики](get-analytics-overview.md) |
 | `GET` | `/api/v1/auth/session` | [Браузерная сессия](auth-session.md) |

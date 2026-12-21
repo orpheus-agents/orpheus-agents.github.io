@@ -29,7 +29,7 @@
 | `api_key` | Write-only provider key. Responses expose only `api_key_mask` |
 | `auth_file` | Authorization JSON supplied when creating an account-file account. Edit through the [authorization-file API](api/replace-auth-file.md) |
 
-API-key values are encrypted in the database. Account files are stored in S3. Runtime TOML contains only infrastructure such as credential stores and [services](../configuration/secrets.md#services).
+API-key values are encrypted in the database. Account files are stored in S3. Manage [services](../configuration/secrets.md#services) in Web.
 
 ## Credential store access {#store-access}
 

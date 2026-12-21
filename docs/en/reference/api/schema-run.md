@@ -13,7 +13,7 @@
 | `hooks` | Yes | array&lt;[HookResult](schema-hookresult.md)&gt; |   |
 | `harness_env_names` | Yes | array&lt;string&gt; / null | Sorted names passed by Orpheus at launch of the harness used by this run. Null if unknown, including before attachment.  |
 | `env_names` | Yes | array&lt;string&gt; | Sorted names of explicit variables supplied for this run; values are never returned.  |
-| `services` | Yes | [ServiceCodes](schema-servicecodes.md) |   |
+| `services` | Yes | array&lt;[ServiceRef](schema-serviceref.md)&gt; |   |
 | `env_from` | Yes | array&lt;string&gt; | Sorted worker variable names explicitly requested for this run.  |
 | `input_fingerprint` | Yes | string / null | Input snapshot version supplied when the run was accepted. Opaque identifier, 1–256 UTF-8 bytes; no NUL or whitespace-only value. Compared exactly, without normalization.  |
 | `cancel_requested_at` | Yes | string / null |   |
@@ -110,7 +110,10 @@
       }
     },
     "services": {
-      "$ref": "#/components/schemas/ServiceCodes"
+      "type": "array",
+      "items": {
+        "$ref": "#/components/schemas/ServiceRef"
+      }
     },
     "env_from": {
       "description": "Sorted worker variable names explicitly requested for this run.",

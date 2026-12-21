@@ -6,6 +6,7 @@
 
 | Field | Required | Type | Description and constraints |
 | --- | --- | --- | --- |
+| `id` | Yes | string |  format: <code>"uuid"</code> |
 | `code` | Yes | string |  pattern: <code>"^[a-z][a-z0-9_-]{0,63}$"</code> |
 | `name` | Yes | string |   |
 | `description` | Yes | string |   |
@@ -18,12 +19,17 @@
   "type": "object",
   "additionalProperties": false,
   "required": [
+    "id",
     "code",
     "name",
     "description",
     "env_names"
   ],
   "properties": {
+    "id": {
+      "type": "string",
+      "format": "uuid"
+    },
     "code": {
       "type": "string",
       "pattern": "^[a-z][a-z0-9_-]{0,63}$"

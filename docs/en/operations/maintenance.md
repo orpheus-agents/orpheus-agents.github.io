@@ -17,7 +17,7 @@ docker compose up -d
 2. Stop admission from custom connectors. If you use [GitLab review](../integrations/gitlab/operations.md), run `docker compose stop review` in its example directory. Accepted runs continue in Orpheus, and GitLab publication resumes after the connector restarts.
 3. Wait for active Orpheus work and Mattermost delivery to finish.
 4. Back up the database and configuration.
-5. Check the [services](../configuration/secrets.md#services) in the deployed `orpheus.toml`. Each service, including direct services, needs a unique nonzero UUID in `id`. Preserve existing IDs. Run `uuidgen` once for each missing ID. The `init.py` script preserves existing files.
+5. Check backups of the [encryption keys](backup.md) for session data and service credentials.
 6. Change image versions in [`.env`](../getting-started/launch.md#fill-in-the-settings).
 7. Stop application services, pull images, migrate and start again:
 

@@ -18,9 +18,9 @@ mattermost:
 
 Supply the bot token to the connector for direct access to Mattermost. For file transfers, configure a [service](../../configuration/secrets.md#services) for the same bot and server. The quick start uses `mattermost`. File hooks check the bot ID even on runs without attachments.
 
-The service must supply `MATTERMOST_URL` and `MATTERMOST_BOT_TOKEN`. For `direct`, set the token on the worker. For [broker delivery](../../configuration/secrets.md#broker), supply the token to the broker and set `delivery = "broker"` and `broker = { auth = "bearer" }`. Remove the source name from [`HARNESS_ENV_ALLOWLIST`](../../reference/environment.md#env-harness-env-allowlist) on the API and worker if present.
+In [Settings → Services](../../configuration/secrets.md#services), map `MATTERMOST_URL` to the endpoint. Assign the bot token to `MATTERMOST_BOT_TOKEN`. Choose direct delivery or [broker delivery](../../configuration/secrets.md#broker) with Bearer authentication.
 
-Create a separate service for each additional bot. Set [`files.service`](../../reference/mattermost.md#workflow-files-service) in its workflow to the matching service code. To map a different source variable, use `credentials.bot = { env = "SUPPORT_BOT_TOKEN", as = "MATTERMOST_BOT_TOKEN" }`.
+Create a separate service per bot and select its code in [`files.service`](../../reference/mattermost.md#workflow-files-service). Keep both client ENV names the same for every bot.
 
 Anyone who can edit a [Space schedule](../../space/schedules.md#environment) can select the service. This grants the agent the bot’s read and post permissions regardless of the Mattermost workflow settings.
 

@@ -14,9 +14,8 @@ The script creates `.env`, [`orpheus.toml`](../configuration/profiles.md) and [`
 
 1. Set [`AGENTBOX_API_KEY`](../reference/environment.md#env-agentbox-api-key) and [`MATTERMOST_BOT_TOKEN`](../integrations/mattermost/connect.md) in `.env`.
 2. Find [`mattermost.base_url`](../reference/mattermost.md#workflow-mattermost-base-url) in [`workflows/assistant.md`](../integrations/mattermost/workflow.md) and replace `https://chat.example.com` with your Mattermost server's HTTPS address. The connector uses this address to exchange messages.
-3. Set `services.mattermost.endpoint` in the [service catalog](../configuration/secrets.md#services) to the same address. [File hooks](../integrations/mattermost/connect.md) use this address to download attachments and upload results.
 
-The database starts with empty account and profile catalogs. No profile TOML is needed to apply migrations.
+The account, profile, template and service lists start empty.
 
 ```sh
 docker compose config --quiet
@@ -30,6 +29,8 @@ Open `http://localhost:8085`.
 In **Settings → LLM accounts**, create a Codex account in **API key** mode and enter the provider key. Then open **Settings → Profiles** and create an active profile named `default`, select that account and set the model to `gpt-6-sol` or another model available to your account. [Profile settings](../configuration/profiles.md).
 
 In **Settings → Templates**, choose **Add template** and register the `codex` template you built in your AgentBox project. Leave the tag empty and keep the template active. Registration checks its `default` tag. See [template registration](../configuration/templates.md#register).
+
+Before starting the connector, open [Settings → Services](../configuration/secrets.md#services). Add a direct service with code `mattermost`, name and description. Use the same HTTPS address as in the workflow. Map `MATTERMOST_URL` to the endpoint. Under **Credentials**, add field `bot` with ENV name `MATTERMOST_BOT_TOKEN` and paste the same bot token as in `.env`. The connector uses the value in `.env`. [File hooks](../integrations/mattermost/connect.md) use the saved service.
 
 Use `localhost` in the browser: the configured [public origin](../reference/environment.md#env-orpheus-public-url) is `http://localhost:8085`. Opening `127.0.0.1:8085` allows reads but rejects browser writes.
 

@@ -179,5 +179,15 @@
   "Exact case-sensitive match on the stored session model.": "Точное совпадение сохранённой модели сессии с учётом регистра.",
   "Literal case-insensitive substring of the stored session model, combined with model using AND.": "Поиск подстроки в сохранённой модели сессии без учёта регистра. Применяется вместе с model по условию И.",
   "List broker requests for a run in request ID order. A cursor continues\nfrom the last returned ID. Concurrent writes can commit out of order.\nRefresh loaded pages from the beginning to include late entries.\n": "Запросы отсортированы по ID. Следующая страница начинается после последнего полученного ID. Параллельные запросы могут записаться в другом порядке. Чтобы увидеть запоздавшие записи, перечитайте загруженные страницы с начала.",
-  "Order by request ID. Keep the order and filters unchanged when passing a cursor.": "Порядок сортировки по ID запроса. При передаче курсора сохраняйте порядок и фильтры."
+  "Order by request ID. Keep the order and filters unchanged when passing a cursor.": "Порядок сортировки по ID запроса. При передаче курсора сохраняйте порядок и фильтры.",
+  "Returns the complete catalog sorted by code from the database. No provider or credential lookups are performed.": "Возвращает все сервисы из базы данных в порядке кодов. Запрос не обращается к провайдерам и не читает секреты.",
+  "Authentication or service catalog storage temporarily unavailable": "Авторизация или хранилище сервисов временно недоступны",
+  "The service code is immutable. Browser writes require the configured Origin and X-Orpheus-CSRF header set to 1. The credentials map returns role-to-environment assignments. Only secrets are write-only.": "Код сервиса менять нельзя. При записи из браузера нужны настроенный Origin и заголовок X-Orpheus-CSRF со значением 1. В credentials указаны имена ENV для каждого поля. Значения secrets можно только записать.",
+  "Registered service": "Зарегистрированный сервис",
+  "Read a registered service": "Возвращает настройки сервиса по UUID.",
+  "Maps replace previous assignments. Secrets update individual fields. Clear broker when switching to direct. Browser writes require Origin and X-Orpheus-CSRF.": "Переданные словари заменяют предыдущие назначения. В secrets обновляются только указанные поля. При переходе в direct укажите null в broker. Для записи из браузера нужны Origin и X-Orpheus-CSRF.",
+  "Updated service": "Обновлённый сервис",
+  "Selected codes remain available in session and run history. Browser writes require Origin and X-Orpheus-CSRF.": "Коды остаются в истории сессий и запусков. Для записи из браузера нужны Origin и X-Orpheus-CSRF.",
+  "Catalog ID at admission if still available.": "UUID записи при приёме запроса, если запись сохранилась.",
+  "Sorted client environment variable names.": "Имена переменных окружения клиента в алфавитном порядке."
 }

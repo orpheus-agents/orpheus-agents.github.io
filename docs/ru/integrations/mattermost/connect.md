@@ -18,9 +18,9 @@ mattermost:
 
 Коннектор подключается к Mattermost напрямую. Передайте ему токен бота. Для скачивания и отправки файлов настройте [сервис](../../configuration/secrets.md#services) того же бота с тем же адресом сервера. В быстром старте это `mattermost`. Файловые хуки проверяют ID бота даже при запуске без вложений.
 
-Сервис должен передавать `MATTERMOST_URL` и `MATTERMOST_BOT_TOKEN`. Для `direct` задайте токен у worker. Для [доступа через брокер](../../configuration/secrets.md#broker) передайте токен брокеру, задайте `delivery = "broker"` и `broker = { auth = "bearer" }`. Уберите имя источника из [`HARNESS_ENV_ALLOWLIST`](../../reference/environment.md#env-harness-env-allowlist) на API и worker, если добавляли его туда.
+В [настройках сервиса](../../configuration/secrets.md#services) свяжите `MATTERMOST_URL` с адресом сервиса. Укажите для токена бота имя ENV `MATTERMOST_BOT_TOKEN`. Выберите прямую передачу или [брокер](../../configuration/secrets.md#broker) с авторизацией Bearer.
 
-Для каждого дополнительного бота создайте отдельный сервис. В его workflow укажите код сервиса в [`files.service`](../../reference/mattermost.md#workflow-files-service). Если исходная переменная называется иначе, используйте `credentials.bot = { env = "SUPPORT_BOT_TOKEN", as = "MATTERMOST_BOT_TOKEN" }`.
+Для каждого бота создайте отдельный сервис. В [`files.service`](../../reference/mattermost.md#workflow-files-service) выберите его код. У всех ботов имена обеих ENV клиента должны совпадать.
 
 В [Space](../../space/schedules.md#environment) сервис доступен каждому, кто может редактировать задание. Выбрав его, пользователь даст агенту права бота на чтение и публикацию независимо от настроек workflow Mattermost.
 

@@ -28,6 +28,10 @@ Generated from the Orpheus OpenAPI contract. Usage guidance is provided in the i
 | `PATCH` | `/api/v1/templates/{id}` | [Update template activity or description](update-template.md) |
 | `DELETE` | `/api/v1/templates/{id}` | [Delete an Orpheus catalog record](delete-template.md) |
 | `GET` | `/api/v1/services` | [List configured services](get-services.md) |
+| `POST` | `/api/v1/services` | [Create a service](create-service.md) |
+| `GET` | `/api/v1/services/{id}` | [Read a registered service](get-service.md) |
+| `PATCH` | `/api/v1/services/{id}` | [Update service settings or credentials](update-service.md) |
+| `DELETE` | `/api/v1/services/{id}` | [Delete an Orpheus catalog record](delete-service.md) |
 | `GET` | `/api/v1/accounts/limits` | [Current provider limits by account](get-account-limits.md) |
 | `GET` | `/api/v1/analytics/overview` | [Dashboard analytics snapshot](get-analytics-overview.md) |
 | `GET` | `/api/v1/auth/session` | [Read browser authentication state](auth-session.md) |

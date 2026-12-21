@@ -13,6 +13,7 @@ const names = {
   create_profile: 'Создание профиля', get_profile: 'Получение профиля', update_profile: 'Изменение профиля', delete_profile: 'Удаление профиля',
   get_llm_accounts: 'Каталог LLM-аккаунтов', create_llm_account: 'Создание LLM-аккаунта', get_llm_account: 'Получение LLM-аккаунта', update_llm_account: 'Изменение LLM-аккаунта', delete_llm_account: 'Удаление LLM-аккаунта',
   get_credential_stores: 'Хранилища авторизации', replace_api_key: 'Замена API-ключа аккаунта', get_auth_file: 'Файл авторизации аккаунта', replace_auth_file: 'Замена файла авторизации аккаунта',
+  create_service: 'Создание сервиса', get_service: 'Получение сервиса', update_service: 'Изменение сервиса', delete_service: 'Удаление сервиса',
   get_services: 'Каталог сервисов', get_profiles: 'Каталог профилей', get_templates: 'Каталог шаблонов',
   create_template: 'Регистрация шаблона', get_template: 'Получение шаблона',
   update_template: 'Изменение шаблона', delete_template: 'Удаление шаблона',
@@ -74,6 +75,9 @@ for (const contract of contracts) {
       const security = op.security ?? spec.security ?? []
       lines.push(security.length ? security.map(s => Object.keys(s).join(' + ') || (ru ? 'Без авторизации в режиме anonymous' : 'Public in anonymous mode')).join(' / ') : (ru ? 'Без авторизации API-ключом.' : 'No API key required.'))
       lines.push('', space ? (ru ? 'Условия доступа, браузерной записи и SAML callback: [авторизация Space](../../space/access.md).' : 'See [Space authentication](../../space/access.md) for access, browser writes and SAML callback rules.') : ru ? 'Условия браузерного доступа: [авторизация](../../operations/sso.md). Изменяющие данные запросы к сессиям требуют Bearer-ключ.' : 'See [browser access](../../operations/sso.md). Session mutations require a Bearer key.', '')
+      if (!space && ['create_service', 'update_service'].includes(op.operationId)) {
+        lines.push(ru ? '[Пример назначения полей и секретов](../../configuration/secrets.md#credential-fields)' : '[Credential fields and secret values](../../configuration/secrets.md#credential-fields)', '')
+      }
       const params = [...(item.parameters || []), ...(op.parameters || [])].map(resolve)
       if (params.length) {
         lines.push(`## ${ru ? 'Параметры' : 'Parameters'}`, '', `| ${ru ? 'Имя | Где | Обязательный | Тип | Описание и ограничения' : 'Name | In | Required | Type | Description and constraints'} |`, '| --- | --- | --- | --- | --- |')

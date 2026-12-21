@@ -4,8 +4,9 @@
 
 | Что сохранить | Зачем |
 | --- | --- |
-| PostgreSQL | История сессий, запусков и сообщений, профили, аккаунты и зашифрованные API-ключи |
-| [`ENV_ENCRYPTION_KEY`](../reference/environment.md#env-env-encryption-key) | Расшифровка сохранённых переменных и API-ключей моделей |
+| PostgreSQL | Сессии, запуски, сообщения, профили, аккаунты, настройки сервисов и зашифрованные секреты |
+| [`ENV_ENCRYPTION_KEY`](../reference/environment.md#env-env-encryption-key) | Расшифровка сохранённых переменных, API-ключей моделей и секретов direct |
+| [`BROKER_ENCRYPTION_KEY`](../reference/environment.md#env-broker-encryption-key) | Расшифровка секретов сервисов broker |
 | [`orpheus.toml`](../configuration/profiles.md) и [workflows Mattermost](../integrations/mattermost/workflow.md) | Воспроизведение настроек |
 | [Workflows ревью GitLab](../integrations/gitlab/workflows.md) и настройки коннектора | Восстановление маршрутов проектов, правил ревью и подключений |
 | Секреты и файлы SAML | Подключение сервисов и вход пользователей |

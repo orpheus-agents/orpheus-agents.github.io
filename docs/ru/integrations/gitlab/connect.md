@@ -19,32 +19,7 @@
 
 GitLab должен быть доступен по HTTPS как из коннектора, так и из песочниц AgentBox. Проверьте clone, fetch и `glab` из сети песочниц, особенно если GitLab развёрнут в закрытой сети.
 
-Например, добавьте такой сервис в [`orpheus.toml`](../../configuration/profiles.md) на API и worker:
-
-```toml
-[services.gitlab]
-id = "89eb3a50-bd04-497e-8d35-cae42ca389c0"
-name = "Чтение GitLab"
-description = "Чтение репозиториев, merge request и обсуждений."
-delivery = "direct"
-endpoint = "https://gitlab.example.com"
-
-[services.gitlab.credentials]
-key = { env = "GITLAB_TOKEN" }
-
-[services.gitlab.environment]
-GITLAB_HOST = { from = "endpoint" }
-```
-
-Укажите адрес своего GitLab в `endpoint`, а токен только для чтения передайте в `GITLAB_TOKEN` на **worker Orpheus**. Настройте шаблон, чтобы Git также использовал эти данные для доступа по HTTPS.
-
-В [Compose-комплекте быстрого старта](../../getting-started/launch.md) добавьте эти строки в существующий блок `services.worker.environment`, сохранив остальные строки:
-
-```yaml
-GITLAB_TOKEN: ${GITLAB_READ_TOKEN:?Set a read-only GitLab token}
-```
-
-Задайте `GITLAB_READ_TOKEN` в `.env` комплекта. Примените [изменения каталога](../../configuration/secrets.md#changes) и [пересоздайте контейнер worker](../../operations/maintenance.md), чтобы он получил новое окружение.
+В [настройках сервисов](../../configuration/secrets.md#services) добавьте сервис с прямой передачей, кодом `gitlab` и адресом GitLab. Задайте для `GITLAB_HOST` адрес сервиса. В учётных данных добавьте поле `key` с именем ENV `GITLAB_TOKEN` и токеном только для чтения. Настройте шаблон для доступа к Git по HTTPS с этим токеном.
 
 ## Запустите коннектор
 

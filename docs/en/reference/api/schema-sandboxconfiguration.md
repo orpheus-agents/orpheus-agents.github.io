@@ -6,7 +6,7 @@
 
 | Field | Required | Type | Description and constraints |
 | --- | --- | --- | --- |
-| `services` | Yes | [ServiceCodes](schema-servicecodes.md) |   |
+| `services` | Yes | array&lt;[ServiceRef](schema-serviceref.md)&gt; |   |
 | `env_from` | Yes | array&lt;string&gt; | Sorted worker variable names explicitly requested for the session.  |
 | `env_names` | Yes | array&lt;string&gt; | Sorted names of explicit session env values.  |
 | `template` | Yes | string |   |
@@ -18,7 +18,10 @@
   "additionalProperties": false,
   "properties": {
     "services": {
-      "$ref": "#/components/schemas/ServiceCodes"
+      "type": "array",
+      "items": {
+        "$ref": "#/components/schemas/ServiceRef"
+      }
     },
     "env_from": {
       "description": "Sorted worker variable names explicitly requested for the session.",

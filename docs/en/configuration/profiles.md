@@ -24,4 +24,4 @@ To balance spending or quotas, select another account using the same harness. Ne
 
 A deleted profile no longer admits new sessions. Existing sessions remain available. In [Mattermost](../integrations/mattermost/reload.md), use a deliberate workflow revision change to start new conversations with updated settings. In [Space](../space/schedules.md#pausing), reset reusable context when the next run should use a new session.
 
-[`orpheus.toml`](../reference/profiles.md#store-access) contains credential-store infrastructure and [service definitions](secrets.md#services). Profiles and account credentials are managed in the database catalog.
+Use [`orpheus.toml`](../reference/profiles.md#store-access) for credential stores. Manage accounts, profiles and [services](secrets.md#services) in Web.

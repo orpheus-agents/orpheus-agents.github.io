@@ -14,7 +14,7 @@ Space reads process environment and the access and execution TOML file at startu
 | `WORKER_POLL_SECONDS` | `1` | Positive worker polling interval in seconds, fractions allowed |
 | `MAX_REQUEST_BYTES` | `1048576` | Request body limit, from 4096 to 1048576 bytes |
 
-All [services in the Orpheus catalog](../configuration/secrets.md#services) are available to users who can edit a schedule. Supply secret values to the Orpheus worker. Space stores only the selected service codes.
+All [database services](../configuration/secrets.md#services) are available to schedule editors. Space stores the selected codes.
 
 ## Orpheus connection {#core}
 
@@ -89,7 +89,7 @@ Changing the effective base configuration starts fresh context on the next execu
 ## Select services {#environment}
 
 1. Define a [service](../configuration/secrets.md#services) in the Orpheus catalog.
-2. Supply the `credentials.*.env` sources on the Orpheus worker. Set the endpoint and ordinary client parameters in the service TOML.
+2. Set its URL, ENV names and credential values in Orpheus Web.
 3. Select its code in the schedule's [`services`](space-api/schema-createschedule.md).
 
 There are no default services or ENV lists in Space configuration. An omitted selection on creation is `[]`. An empty selection removes all selected services. Unknown codes return `422`. Catalog failures return `503` when validation is needed. Unchanged selections and clearing services can be saved without catalog access. Resuming a paused schedule validates its complete selection.

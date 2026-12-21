@@ -2,26 +2,37 @@
 
 ## Configure services {#services}
 
-A service defines the address and credentials that a client receives inside its sandbox. Configure the same catalog on API and worker in [`orpheus.toml`](profiles.md).
+Open **Settings → Services → Add service** or use [POST /api/v1/services](../reference/api/create-service.md). A workflow selects a service by code. Choose a stable code matching `[a-z][a-z0-9_-]{0,63}`. The code is fixed after creation. Orpheus assigns the UUID.
 
-```toml
-[services.helpdesk]
-id = "197eeb73-6ceb-42f3-aea9-9b99b0dbbac2"
-name = "Helpdesk"
-description = "Read support tickets and publish replies."
-delivery = "direct"
-endpoint = "https://helpdesk.example.com"
+For a Helpdesk client, enter a name and description, set the code to `helpdesk`, the URL to `https://helpdesk.example.com` and delivery to **Direct**.
 
-[services.helpdesk.credentials]
-key = { env = "SUPPORT_READ_TOKEN", as = "HELPDESK_TOKEN" }
+| Section | Setting | What the client receives |
+| --- | --- | --- |
+| Environment | `HELPDESK_URL` from the endpoint | Full URL including its path |
+| Environment | `HELPDESK_HOST` from the host | Host including any port |
+| Environment | `REGION` from text | A public value such as `eu` |
+| Credentials | Field `key`, ENV `HELPDESK_TOKEN`, secret value | Permanent key |
 
-[services.helpdesk.environment]
-HELPDESK_URL = { from = "endpoint" }
+Assign each ENV name once within a service. Keep secrets out of public fields. The API never returns secret values. Restrict access to trusted operators. Any signed-in Web user can redirect saved credentials or send them directly to a sandbox. Use anonymous access only in an isolated trusted deployment.
+
+### Credential fields {#credential-fields}
+
+When [creating a service](../reference/api/create-service.md) or [adding fields](../reference/api/update-service.md), include each new field in two maps in the same request. Map the field to a client ENV name in `credentials` and to its value in `secrets`. A PATCH replaces the entire `credentials` map when supplied. Send only new or rotated values in `secrets`.
+
+```json
+{
+  "code": "helpdesk",
+  "name": "Helpdesk",
+  "description": "Read support tickets",
+  "delivery": "direct",
+  "endpoint": "https://helpdesk.example.com",
+  "environment": {"HELPDESK_URL": {"from": "endpoint"}},
+  "credentials": {"key": "HELPDESK_TOKEN"},
+  "secrets": {"key": "example-only"}
+}
 ```
 
-Use a code matching `[a-z][a-z0-9_-]{0,63}`. Supply a unique nonzero UUID in `id`, a name, description, `delivery` ([broker](#broker) or direct), an HTTP(S) endpoint and at least one `environment` entry. Use `from = "endpoint"` for the full URL, `from = "endpoint.host"` for the host and optional port, or a string for an ordinary value. Broker delivery requires at least one reference to `endpoint` or `endpoint.host`. For direct delivery each optional credential names a worker ENV source. Use `as` to give the variable a different name in the sandbox.
-
-Set `SUPPORT_READ_TOKEN` on the **Orpheus worker**. The client receives its value in `HELPDESK_TOKEN` and the configured URL in `HELPDESK_URL`. Select the service in [`configuration.sandbox.services`](../reference/api/create-session.md) when creating a session:
+Select the service when [creating a session](../reference/api/create-session.md).
 
 ```json
 {
@@ -32,24 +43,21 @@ Set `SUPPORT_READ_TOKEN` on the **Orpheus worker**. The client receives its valu
 
 This JSON is the value of [`configuration.sandbox`](../reference/api/create-session.md). The agent and session hooks receive the selected variables. Registering a service alone does not grant it to every session.
 
-[`GET /api/v1/services`](../reference/api/get-services.md) returns codes, names, descriptions and client-facing `env_names`, sorted by code. Selection lists contain unique codes. An unknown code rejects the whole request with `422 unknown_service`.
+[GET /api/v1/services](../reference/api/get-services.md) lists database services by code, including UUID, delivery, broker settings and client ENV names. Send unique codes. An unknown code returns `422 unknown_service`. [Session](../reference/api/get-session.md) and [run](../reference/api/get-run.md) responses return [references](../reference/api/schema-serviceref.md) with the code and the database UUID recorded at admission. A missing or deleted link has `id: null`.
 
 [Mattermost workflows](../reference/mattermost.md#workflow-services) select codes through `services`. [GitLab review workflows](../reference/gitlab-review.md#workflow-services) also select services explicitly. In [Space](../space/schedules.md#environment), select services explicitly for each schedule. All catalog entries are available to users who can edit that schedule, including any service containing a Space API key. The external token keeps its own permissions.
 
 ## HTTP broker {#broker}
 
-If the Helpdesk client sends its key in `X-API-Key`, replace the `delivery` line under `[services.helpdesk]` above with these two lines. Keep the UUID and the endpoint reference in `environment`.
-
-```toml
-delivery = "broker"
-broker = { auth = "header", header = "X-API-Key" }
-```
-
-1. Run `orpheus migrate up`. Start `orpheus broker` with the same [database](../reference/environment.md#env-database-url) and [TOML](profiles.md) as the API and worker.
-2. Supply the permanent `SUPPORT_READ_TOKEN` to the broker. Its source name is reserved against direct services and [manual references](#individual-variables). A missing credential returns `503` for this service alone.
+1. Run `orpheus migrate up`. Configure the API, worker and broker with the same [database](../reference/environment.md#env-database-url) and [configuration file](profiles.md).
+2. Generate an independent key with `openssl rand -base64 32 | tr '+/' '-_'`. Keep the final `=`. Share this [`BROKER_ENCRYPTION_KEY`](../reference/environment.md#env-broker-encryption-key) only between the API and broker. Store a backup separately from the database.
 3. Generate a key with `openssl rand -base64 32 | tr '+/' '-_'`. Supply the result including the final `=` as [`BROKER_SIGNING_KEY`](../reference/environment.md#env-broker-signing-key) only to the worker and broker. Changing this key invalidates issued tokens.
 4. Set [`BROKER_PUBLIC_URL`](../reference/environment.md#env-broker-public-url) to `https://broker.example.com` on the worker. Route the entire origin to port 8000 on the broker. Preserve escaped paths and queries. Disable caching, raw URL logging and request and response buffering. Test trailers and early replies during uploads. Keep port 9100 private.
 5. In Kubernetes, allow the broker at least 10 seconds after `preStop` to drain transfers and record history. With a three-second hook, set `terminationGracePeriodSeconds` to at least 13.
+
+6. Restart the API and worker with these settings. Start `orpheus broker`.
+
+For Helpdesk, select **Broker**, choose header authentication and enter `X-API-Key`. Keep the real endpoint and the key in the service. Map the client URL to the endpoint so Orpheus can substitute the broker address. Save the service. Start a session with it and ask the agent to read an accessible ticket. Check the Helpdesk response in [broker requests](../web/sessions.md#broker).
 
 The client receives the broker URL with the original path in `HELPDESK_URL` and a signed session and service token in `HELPDESK_TOKEN`. The broker checks access on each request and substitutes the permanent key. Use one authentication method.
 
@@ -65,7 +73,7 @@ The broker removes `Cookie` and `Set-Cookie`. Redirects within the same scheme, 
 
 ## Individual variables {#individual-variables}
 
-Use [`env_from`](../reference/api/create-session.md) to select an additional worker ENV by name. Permitted sources are the `credentials.*.env` names from direct services and the entries in [`HARNESS_ENV_ALLOWLIST`](../reference/environment.md#env-harness-env-allowlist). Configure this list identically on API and worker.
+Select additional worker variables by name in [`env_from`](../reference/api/create-session.md). Set [`HARNESS_ENV_ALLOWLIST`](../reference/environment.md#env-harness-env-allowlist) identically on API and worker. Direct file definitions also allow their source names when no database record overrides them. Database services grant no access to worker ENV by name.
 
 When services or explicit settings in the same scope assign the same client variable, the worker combines equal values. Conflicting values prevent the process from starting. A run-scoped assignment overrides the session assignment for run hooks.
 
@@ -77,7 +85,11 @@ This scope applies to the current request, not to the service globally. Catalog 
 
 ## Apply catalog changes {#changes}
 
-Preserve service UUIDs and never reuse them. Restart the API, worker and any broker after changing the catalog. Sessions and runs store selected codes. Each new process receives values from the current catalog and worker environment. A running agent keeps its existing environment.
+Open a service by [UUID](../reference/api/get-service.md). Choose **Replace** next to one field or [update](../reference/api/update-service.md) just that field with `{"secrets":{"key":"example-only"}}`. Review the destination before saving. Changing the endpoint, delivery or variable names can reuse saved values. Removing a field deletes its secret.
+
+Each new process uses the current settings for its codes. A running direct client keeps its environment. A broker client uses the updated upstream key on its next request. [Deleting the service](../reference/api/delete-service.md) interrupts broker access for existing tokens.
+
+File-only services can run but do not appear in Web or Space. A database record with the same code replaces the entire file definition. Deleting the record restores the file definition for new processes. Each record has its own UUID. A token for a replaced service can return `403`.
 
 To start the agent with a new environment, create a new session. In Mattermost, increase the workflow's [`revision`](../integrations/mattermost/reload.md). In Space, [reset context](../space/schedules.md) for a schedule that reuses its session. Changing selected service codes also starts fresh context on the next eligible execution.
 

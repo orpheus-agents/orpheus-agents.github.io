@@ -8,10 +8,11 @@
 | <span id="env-orpheus-config-file"></span>`ORPHEUS_CONFIG_FILE` | [`orpheus.toml`](../configuration/profiles.md) | Путь к настройкам хранилищ авторизации и сервисов |
 | <span id="env-orpheus-migrations-dir"></span>`ORPHEUS_MIGRATIONS_DIR` | `migrations` | Каталог миграций. Флаг --dir имеет приоритет |
 | <span id="env-public-api-keys"></span>`PUBLIC_API_KEYS` | `[]` | JSON-массив Bearer-ключей с одинаковым доступом |
-| <span id="env-env-encryption-key"></span>`ENV_ENCRYPTION_KEY` | `required` | 32 байта в base64url для шифрования ENV |
+| <span id="env-env-encryption-key"></span>`ENV_ENCRYPTION_KEY` | `required` | Для API и worker. 32 байта в base64url с дополнением. Шифрует ENV сессий, API-ключи моделей и секреты direct |
+| <span id="env-broker-encryption-key"></span>`BROKER_ENCRYPTION_KEY` | `unset` | Обязателен на API и брокере для [сервисов broker](../configuration/secrets.md#broker) в БД. Независимый ключ из 32 случайных байт в base64url с дополнением |
 | <span id="env-broker-public-url"></span>`BROKER_PUBLIC_URL` | `unset` | Обязателен на worker для [доступа через брокер](../configuration/secrets.md#broker). HTTPS-адрес без префикса пути |
 | <span id="env-broker-signing-key"></span>`BROKER_SIGNING_KEY` | `unset` | Общий ключ worker и [брокера](../configuration/secrets.md#broker). 32 случайных байта в base64url с дополнением |
-| <span id="env-harness-env-allowlist"></span>`HARNESS_ENV_ALLOWLIST` | `[]` | JSON-массив дополнительных разрешённых имён ENV worker. Дополняет имена источников credentials [сервисов с прямым доступом](../configuration/secrets.md#services) |
+| <span id="env-harness-env-allowlist"></span>`HARNESS_ENV_ALLOWLIST` | `[]` | JSON-массив имён ENV worker для [ручных ссылок](../configuration/secrets.md#individual-variables) |
 | <span id="env-agentbox-api-key"></span>`AGENTBOX_API_KEY` | `required on worker` | Доступ к AgentBox. Также передайте API для [регистрации шаблонов](../configuration/templates.md#register) |
 | <span id="env-agentbox-api-url"></span>`AGENTBOX_API_URL` | `unset` | Явный origin API AgentBox. Используйте одинаковые настройки адреса на API и worker |
 | <span id="env-agentbox-domain"></span>`AGENTBOX_DOMAIN` | `agentbox-runtime.ru` | Домен для `https://api.<domain>`, если явный API URL не задан |
@@ -39,6 +40,6 @@
 | <span id="env-saml-sp-key-file"></span>`SAML_SP_KEY_FILE` | `unset` | Путь к приватному ключу SP |
 | <span id="env-browser-session-ttl-seconds"></span>`BROWSER_SESSION_TTL_SECONDS` | `43200` | Время браузерной сессии, 300-86400 секунд |
 
-`required` означает обязательное значение, `unset` означает отсутствие значения. SAML-поля обязательны в режиме `saml`. Для прямого доступа задайте на worker значения переменных, например `SUPPORT_READ_TOKEN` для [Helpdesk](../configuration/secrets.md#services). Разрешите дополнительные ручные ссылки через `HARNESS_ENV_ALLOWLIST`.
+`required` означает обязательное значение, `unset` означает отсутствие значения. SAML-поля обязательны в режиме `saml`.
 
 API и worker должны использовать одинаковую конфигурацию хранилищ авторизации и сервисов, список разрешённых переменных и ключ шифрования. После изменения ENV пересоздайте контейнеры. [Практическая настройка](../configuration/secrets.md).
