@@ -14,6 +14,8 @@ HTTPBearer / BrowserSession
 
 See [browser access](../../operations/sso.md). Session mutations require a Bearer key.
 
+[Credential fields and secret values](../../configuration/secrets.md#credential-fields)
+
 ## Request body
 
 `application/json`: [CreateService](schema-createservice.md)

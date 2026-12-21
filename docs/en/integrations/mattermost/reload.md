@@ -19,6 +19,8 @@ docker compose kill -s SIGHUP mattermost
 | Template catalog record, activity or description | Apply through [Web or API](../../configuration/templates.md#manage). No API or worker restart is needed. Accepted sessions keep their settings |
 | Environment, token or new connection | Recreate the connector container |
 
+When rotating the [quick-start](../../getting-started/launch.md) bot token, update both copies. Replace the `bot` secret in the [mattermost service](../../configuration/secrets.md#changes) for file hooks. Set the same token in `MATTERMOST_BOT_TOKEN` in the connector’s `.env` and run `docker compose up -d --force-recreate mattermost`. Verify an attachment transfer before revoking the old token.
+
 Existing sessions keep their accepted settings and sandbox. If a conversation needs updated settings under the same profile name, a new service definition or a new sandbox build, increase [`revision`](../../reference/mattermost.md#workflow-revision) and reload the workflow. The next request starts a new session. Ordinary template or tool updates do not require this reset.
 
 Changing instructions, the default profile or template, or the selected services changes the effective revision. Reordering service codes or editing only the hashtag mapping keeps the revision. When the revision changes, current work finishes and the next request starts a new session.

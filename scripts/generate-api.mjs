@@ -75,6 +75,9 @@ for (const contract of contracts) {
       const security = op.security ?? spec.security ?? []
       lines.push(security.length ? security.map(s => Object.keys(s).join(' + ') || (ru ? 'Без авторизации в режиме anonymous' : 'Public in anonymous mode')).join(' / ') : (ru ? 'Без авторизации API-ключом.' : 'No API key required.'))
       lines.push('', space ? (ru ? 'Условия доступа, браузерной записи и SAML callback: [авторизация Space](../../space/access.md).' : 'See [Space authentication](../../space/access.md) for access, browser writes and SAML callback rules.') : ru ? 'Условия браузерного доступа: [авторизация](../../operations/sso.md). Изменяющие данные запросы к сессиям требуют Bearer-ключ.' : 'See [browser access](../../operations/sso.md). Session mutations require a Bearer key.', '')
+      if (!space && ['create_service', 'update_service'].includes(op.operationId)) {
+        lines.push(ru ? '[Пример назначения полей и секретов](../../configuration/secrets.md#credential-fields)' : '[Credential fields and secret values](../../configuration/secrets.md#credential-fields)', '')
+      }
       const params = [...(item.parameters || []), ...(op.parameters || [])].map(resolve)
       if (params.length) {
         lines.push(`## ${ru ? 'Параметры' : 'Parameters'}`, '', `| ${ru ? 'Имя | Где | Обязательный | Тип | Описание и ограничения' : 'Name | In | Required | Type | Description and constraints'} |`, '| --- | --- | --- | --- | --- |')

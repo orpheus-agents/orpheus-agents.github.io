@@ -15,6 +15,23 @@ For a Helpdesk client, enter a name and description, set the code to `helpdesk`,
 
 Assign each ENV name once within a service. Keep secrets out of public fields. The API never returns secret values. Restrict access to trusted operators. Any signed-in Web user can redirect saved credentials or send them directly to a sandbox. Use anonymous access only in an isolated trusted deployment.
 
+### Credential fields {#credential-fields}
+
+When [creating a service](../reference/api/create-service.md) or [adding fields](../reference/api/update-service.md), include each new field in two maps in the same request. Map the field to a client ENV name in `credentials` and to its value in `secrets`. A PATCH replaces the entire `credentials` map when supplied. Send only new or rotated values in `secrets`.
+
+```json
+{
+  "code": "helpdesk",
+  "name": "Helpdesk",
+  "description": "Read support tickets",
+  "delivery": "direct",
+  "endpoint": "https://helpdesk.example.com",
+  "environment": {"HELPDESK_URL": {"from": "endpoint"}},
+  "credentials": {"key": "HELPDESK_TOKEN"},
+  "secrets": {"key": "example-only"}
+}
+```
+
 Select the service when [creating a session](../reference/api/create-session.md).
 
 ```json
@@ -32,13 +49,15 @@ This JSON is the value of [`configuration.sandbox`](../reference/api/create-sess
 
 ## HTTP broker {#broker}
 
-For Helpdesk, select **Broker**, choose header authentication and enter `X-API-Key`. Keep the real endpoint and the key in the service. Map the client URL to the endpoint so Orpheus can substitute the broker address.
-
-1. Run `orpheus migrate up`. Start `orpheus broker` with the same [database](../reference/environment.md#env-database-url) and [TOML](profiles.md) as the API and worker.
+1. Run `orpheus migrate up`. Configure the API, worker and broker with the same [database](../reference/environment.md#env-database-url) and [configuration file](profiles.md).
 2. Generate an independent key with `openssl rand -base64 32 | tr '+/' '-_'`. Keep the final `=`. Share this [`BROKER_ENCRYPTION_KEY`](../reference/environment.md#env-broker-encryption-key) only between the API and broker. Store a backup separately from the database.
 3. Generate a key with `openssl rand -base64 32 | tr '+/' '-_'`. Supply the result including the final `=` as [`BROKER_SIGNING_KEY`](../reference/environment.md#env-broker-signing-key) only to the worker and broker. Changing this key invalidates issued tokens.
 4. Set [`BROKER_PUBLIC_URL`](../reference/environment.md#env-broker-public-url) to `https://broker.example.com` on the worker. Route the entire origin to port 8000 on the broker. Preserve escaped paths and queries. Disable caching, raw URL logging and request and response buffering. Test trailers and early replies during uploads. Keep port 9100 private.
 5. In Kubernetes, allow the broker at least 10 seconds after `preStop` to drain transfers and record history. With a three-second hook, set `terminationGracePeriodSeconds` to at least 13.
+
+6. Restart the API and worker with these settings. Start `orpheus broker`.
+
+For Helpdesk, select **Broker**, choose header authentication and enter `X-API-Key`. Keep the real endpoint and the key in the service. Map the client URL to the endpoint so Orpheus can substitute the broker address. Save the service. Start a session with it and ask the agent to read an accessible ticket. Check the Helpdesk response in [broker requests](../web/sessions.md#broker).
 
 The client receives the broker URL with the original path in `HELPDESK_URL` and a signed session and service token in `HELPDESK_TOKEN`. The broker checks access on each request and substitutes the permanent key. Use one authentication method.
 
