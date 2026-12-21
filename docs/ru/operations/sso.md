@@ -2,7 +2,7 @@
 
 Режим браузерного доступа задаётся на API, а не на web.
 
-| [`ORPHEUS_BROWSER_AUTH`](../reference/environment.md#env-orpheus-browser-auth) | Чтение | Управление аккаунтами, профилями и шаблонами | Команды сессиям |
+| [`ORPHEUS_BROWSER_AUTH`](../reference/environment.md#env-orpheus-browser-auth) | Чтение | Управление аккаунтами, профилями, шаблонами и сервисами | Команды сессиям |
 | --- | --- | --- | --- |
 | `api_only` | Bearer-ключ | Bearer-ключ | Bearer-ключ |
 | `anonymous` | Без входа | Браузер или Bearer-ключ | Bearer-ключ |
@@ -38,7 +38,7 @@ BROWSER_SESSION_TTL_SECONDS=43200
 
 ## Управление каталогами из браузера {#template-writes}
 
-Все пользователи, допущенные через SAML, могут управлять [LLM-аккаунтами](../configuration/authentication.md), [профилями моделей](../configuration/profiles.md) и [шаблонами песочниц](../configuration/templates.md#manage). В том числе они могут читать и заменять файлы авторизации аккаунтов и заменять API-ключи. При анонимном доступе из браузера права те же.
+Все пользователи, допущенные через SAML, могут управлять [LLM-аккаунтами](../configuration/authentication.md), [профилями моделей](../configuration/profiles.md), [шаблонами песочниц](../configuration/templates.md#manage) и [сервисами](../configuration/secrets.md#services). Ограничьте вход доверенными операторами. Они могут перенаправлять сохранённые секреты, читать и заменять файлы авторизации аккаунтов и заменять API-ключи. При анонимном доступе из браузера права те же.
 
 Для изменений из браузера нужны точный `Origin` из [`ORPHEUS_PUBLIC_URL`](../reference/environment.md#env-orpheus-public-url) и заголовок `X-Orpheus-CSRF: 1`. Orpheus Web отправляет их сам. Для локального доступа задайте `ORPHEUS_PUBLIC_URL=http://localhost:8085` и открывайте этот адрес.
 

@@ -14,7 +14,7 @@ docker compose kill -s SIGHUP mattermost
 | Workflow instructions or policy | Validate and send SIGHUP |
 | [Hashtag mapping](workflow.md#profile-tags) | Validate and send SIGHUP. The new mapping applies when a thread first calls the bot |
 | Profile or account settings | Apply through [Settings](../../configuration/profiles.md). New sessions use the updated profile and account binding. No restart is needed |
-| Service definition in [`orpheus.toml`](../../configuration/secrets.md#services) | Recreate API and worker with the updated configuration. New sessions use the new definition |
+| [Service settings](../../configuration/secrets.md#changes) | New processes use the current settings. The broker reads a rotated key on the next request |
 | New AgentBox build under the selected template name/tag | New sandboxes use the updated build. No connector reload is needed |
 | Template catalog record, activity or description | Apply through [Web or API](../../configuration/templates.md#manage). No API or worker restart is needed. Accepted sessions keep their settings |
 | Environment, token or new connection | Recreate the connector container |

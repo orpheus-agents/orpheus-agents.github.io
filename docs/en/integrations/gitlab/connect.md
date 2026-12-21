@@ -19,32 +19,7 @@ Give the **sandbox** separate read-only repository and GitLab API credentials th
 
 GitLab must be reachable over HTTPS from both the connector and AgentBox sandboxes. Check clone, fetch and `glab` access from the sandbox network, especially for a private GitLab installation.
 
-For example, add this service to [`orpheus.toml`](../../configuration/profiles.md) on API and worker:
-
-```toml
-[services.gitlab]
-id = "89eb3a50-bd04-497e-8d35-cae42ca389c0"
-name = "GitLab read access"
-description = "Read repositories, merge requests and discussions."
-delivery = "direct"
-endpoint = "https://gitlab.example.com"
-
-[services.gitlab.credentials]
-key = { env = "GITLAB_TOKEN" }
-
-[services.gitlab.environment]
-GITLAB_HOST = { from = "endpoint" }
-```
-
-Set the endpoint to your GitLab URL and supply the read-only `GITLAB_TOKEN` on the **Orpheus worker**. Configure the template to use these credentials for HTTPS Git access too.
-
-In the [quick-start Compose stack](../../getting-started/launch.md), add these entries to the existing `services.worker.environment` block, preserving its other entries:
-
-```yaml
-GITLAB_TOKEN: ${GITLAB_READ_TOKEN:?Set a read-only GitLab token}
-```
-
-Set `GITLAB_READ_TOKEN` in the stack’s `.env`. Apply the [catalog changes](../../configuration/secrets.md#changes) and [recreate the worker container](../../operations/maintenance.md) so it receives the new environment.
+In [Settings → Services](../../configuration/secrets.md#services), add a direct service with code `gitlab` and your GitLab URL. Map `GITLAB_HOST` to the endpoint. Add a credential field `key` with ENV name `GITLAB_TOKEN` and enter a read-only token. Configure the template to use it for HTTPS Git access.
 
 ## Start the connector
 

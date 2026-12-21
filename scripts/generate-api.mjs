@@ -13,6 +13,7 @@ const names = {
   create_profile: 'Создание профиля', get_profile: 'Получение профиля', update_profile: 'Изменение профиля', delete_profile: 'Удаление профиля',
   get_llm_accounts: 'Каталог LLM-аккаунтов', create_llm_account: 'Создание LLM-аккаунта', get_llm_account: 'Получение LLM-аккаунта', update_llm_account: 'Изменение LLM-аккаунта', delete_llm_account: 'Удаление LLM-аккаунта',
   get_credential_stores: 'Хранилища авторизации', replace_api_key: 'Замена API-ключа аккаунта', get_auth_file: 'Файл авторизации аккаунта', replace_auth_file: 'Замена файла авторизации аккаунта',
+  create_service: 'Создание сервиса', get_service: 'Получение сервиса', update_service: 'Изменение сервиса', delete_service: 'Удаление сервиса',
   get_services: 'Каталог сервисов', get_profiles: 'Каталог профилей', get_templates: 'Каталог шаблонов',
   create_template: 'Регистрация шаблона', get_template: 'Получение шаблона',
   update_template: 'Изменение шаблона', delete_template: 'Удаление шаблона',

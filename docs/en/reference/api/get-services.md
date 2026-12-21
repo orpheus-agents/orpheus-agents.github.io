@@ -4,7 +4,7 @@
 GET /api/v1/services
 ```
 
-Returns the complete catalog sorted by code from local configuration. No provider or credential lookups are performed.
+Returns the complete catalog sorted by code from the database. No provider or credential lookups are performed.
 
 **operationId:** `get_services`
 
@@ -20,6 +20,6 @@ See [browser access](../../operations/sso.md). Session mutations require a Beare
 | --- | --- | --- |
 | 200 | Configured services | `application/json`: [Services](schema-services.md) |
 | 401 | Unauthorized | `application/json`: [ErrorResponse](schema-errorresponse.md) |
-| 503 | Authentication temporarily unavailable | `application/json`: [ErrorResponse](schema-errorresponse.md) |
+| 503 | Authentication or service catalog storage temporarily unavailable | `application/json`: [ErrorResponse](schema-errorresponse.md) |
 
 [HTTP API](index.md)

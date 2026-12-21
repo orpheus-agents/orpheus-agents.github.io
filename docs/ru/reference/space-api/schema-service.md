@@ -6,6 +6,7 @@
 
 | Поле | Обязательное | Тип | Описание и ограничения |
 | --- | --- | --- | --- |
+| `id` | Да | string |  format: <code>"uuid"</code> |
 | `code` | Да | string |  pattern: <code>"^[a-z][a-z0-9_-]{0,63}$"</code> |
 | `name` | Да | string |   |
 | `description` | Да | string |   |
@@ -18,12 +19,17 @@
   "type": "object",
   "additionalProperties": false,
   "required": [
+    "id",
     "code",
     "name",
     "description",
     "env_names"
   ],
   "properties": {
+    "id": {
+      "type": "string",
+      "format": "uuid"
+    },
     "code": {
       "type": "string",
       "pattern": "^[a-z][a-z0-9_-]{0,63}$"

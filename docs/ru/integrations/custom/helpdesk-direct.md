@@ -2,7 +2,7 @@
 
 Коннектор создаёт сессию по новому тикету. Агент получает токен хелпдеска и инструкцию публикации.
 
-Настройте [сервис `helpdesk`](../../configuration/secrets.md#services) на API и worker. Укажите адрес Helpdesk в `endpoint` сервиса и передайте `SUPPORT_READ_TOKEN` в окружении worker. В запросе выберите сервис:
+Создайте [сервис `helpdesk`](../../configuration/secrets.md#services) в Web. Укажите адрес Helpdesk и токен. Выберите сервис в запросе.
 
 ```json
 {

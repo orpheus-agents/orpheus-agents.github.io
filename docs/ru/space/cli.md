@@ -8,7 +8,7 @@ CLI позволяет управлять заданиями через API Spac
 
 ```sh
 set -eu
-version=v0.15.0
+version=v0.16.0
 arch=amd64
 release="https://github.com/orpheus-agents/orpheus-space/releases/download/$version"
 for file in "orpheus-space_${version}_linux_${arch}.tar.gz" "orpheus-space_${version}_skill.tar.gz" checksums.txt; do
@@ -29,7 +29,7 @@ ORPHEUS_SPACE_HOST=https://space.example.com
 ORPHEUS_SPACE_API_KEY=<space-api-key>
 ```
 
-На worker задайте `ORPHEUS_SPACE_API_KEY` из [`PUBLIC_API_KEYS` Space](../reference/space.md#access). В [конфигурации сервиса](../configuration/secrets.md#services) укажите адрес Space без суффикса `/api/v1` в `endpoint`, передайте его в `ORPHEUS_SPACE_HOST` через `{ from = "endpoint" }`. Объявите ключ в `credentials` как `key = { env = "ORPHEUS_SPACE_API_KEY" }`. Выберите сервис в workflow или сессии, когда агенту нужны права этого ключа для управления заданиями.
+В [настройках сервиса](../configuration/secrets.md#services) укажите адрес Space без `/api/v1`. Свяжите `ORPHEUS_SPACE_HOST` с адресом сервиса. В поле `key` укажите имя ENV `ORPHEUS_SPACE_API_KEY` и один из [`PUBLIC_API_KEYS`](../reference/space.md#access) Space. Выберите сервис, если агенту нужны права ключа на работу с заданиями.
 
 ## Проверка
 

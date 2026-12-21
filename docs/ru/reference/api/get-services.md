@@ -4,7 +4,7 @@
 GET /api/v1/services
 ```
 
-Возвращает полный каталог из локальной конфигурации, отсортированный по коду. Не обращается к провайдеру и не запрашивает значения секретов.
+Возвращает все сервисы из базы данных в порядке кодов. Запрос не обращается к провайдерам и не читает секреты.
 
 **operationId:** `get_services`
 
@@ -20,6 +20,6 @@ HTTPBearer / BrowserSession
 | --- | --- | --- |
 | 200 | Настроенные сервисы | `application/json`: [Services](schema-services.md) |
 | 401 | Требуется авторизация | `application/json`: [ErrorResponse](schema-errorresponse.md) |
-| 503 | Авторизация временно недоступна | `application/json`: [ErrorResponse](schema-errorresponse.md) |
+| 503 | Авторизация или хранилище сервисов временно недоступны | `application/json`: [ErrorResponse](schema-errorresponse.md) |
 
 [HTTP API](index.md)

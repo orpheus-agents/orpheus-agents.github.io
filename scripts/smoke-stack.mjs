@@ -1,3 +1,4 @@
+import assert from 'node:assert/strict'
 import { mkdtempSync, cpSync, readFileSync, writeFileSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
@@ -146,9 +147,29 @@ try {
   for (const key of ['fixture', 'space-core-fixture']) {
     if (!(await fetch(`${coreAPI}/api/v1/sessions`, { headers: { Authorization: `Bearer ${key}` } })).ok) throw Error('Core key not preserved or Space key missing')
   }
-  const coreServices = await fetch(`${coreAPI}/api/v1/services`, { headers: { Authorization: 'Bearer fixture' } }).then(r => r.json())
-  const services = await request('/api/v1/services')
-  if (JSON.stringify(services) !== JSON.stringify(coreServices) || services.items.length !== 1 || services.items[0].code !== 'mattermost' || services.items[0].env_names.join() !== 'MATTERMOST_BOT_TOKEN,MATTERMOST_URL') throw Error('Root service catalog differs from the runnable example')
+  async function catalog(body) {
+    const response = await fetch(`${coreAPI}/api/v1/services`, {
+      method: body ? 'POST' : 'GET',
+      headers: { Authorization: 'Bearer fixture', 'Content-Type': 'application/json' },
+      body: JSON.stringify(body),
+    })
+    assert.equal(response.status, body ? 201 : 200)
+    return response.json()
+  }
+  assert.deepEqual((await catalog()).items, [])
+  assert.deepEqual((await request('/api/v1/services')).items, [])
+  const service = await catalog({
+    code: 'mattermost', name: 'Mattermost', description: 'Download files and publish results.',
+    delivery: 'direct', endpoint: 'https://chat.example.com', broker: null,
+    environment: { MATTERMOST_URL: { from: 'endpoint' } },
+    credentials: { bot: 'MATTERMOST_BOT_TOKEN' }, secrets: { bot: 'fixture' },
+  })
+  assert.ok(service.id)
+  assert.equal(service.secrets, undefined)
+  const shared = ({ id, code, name, description, env_names }) => ({ id, code, name, description, env_names })
+  assert.deepEqual(service.env_names, ['MATTERMOST_BOT_TOKEN', 'MATTERMOST_URL'])
+  assert.deepEqual((await catalog()).items.map(shared), [shared(service)])
+  assert.deepEqual((await request('/api/v1/services')).items, [shared(service)])
   for (const catalog of ['profiles', 'templates']) if (!(await request(`/api/v1/${catalog}`)).items.length) throw Error(`Empty ${catalog} catalog`)
   const profiles = await request('/api/v1/profiles?available=true&name=default&limit=1')
   if (profiles.items.length !== 1 || profiles.items[0].model !== 'gpt-6-sol' || profiles.next_cursor !== null || profiles.prev_cursor !== null) throw Error('Space did not preserve the available profile page')
@@ -160,7 +181,7 @@ try {
   const schedule = await request(base, { method: 'POST', headers, body: payload }, 201)
   if (schedule.services.length || 'env_from' in schedule) throw Error('Example schedule must have explicit empty services')
   const selected = await request(`${base}/${schedule.id}`, { method: 'PATCH', headers, body: JSON.stringify({ services: ['mattermost'] }) })
-  if (selected.services.join() !== 'mattermost') throw Error('Service selection was not stored')
+  assert.deepEqual(selected.services, ['mattermost'])
   const cleared = await request(`${base}/${schedule.id}`, { method: 'PATCH', headers, body: JSON.stringify({ services: [] }) })
   if (cleared.services.length) throw Error('Service selection was not cleared')
   if (schedule.status !== 'paused' || schedule.next_run_at !== null) throw Error('Example schedule must stay paused')
@@ -185,7 +206,8 @@ try {
   }
   if (occurrence?.state !== 'accepted' || !occurrence.run_id) throw Error('Space did not submit to local core')
   const session = await fetch(`${coreAPI}/api/v1/sessions/${occurrence.session_id}`, { headers: { Authorization: 'Bearer fixture' } }).then(r => r.json())
-  if (session.configuration.sandbox.services.join() !== 'mattermost' || session.configuration.sandbox.env_from.length !== 0) throw Error('Space did not forward session service access to core')
+  assert.deepEqual(session.configuration.sandbox.services, [{ code: 'mattermost', id: service.id }])
+  assert.deepEqual(session.configuration.sandbox.env_from, [])
   await request(`${base}/${probe.id}`, { method: 'DELETE', headers }, 204)
   console.log('Persistent COMPOSE_FILE selection, dedicated bridge, distinct core keys and Space worker submission passed. Core worker stayed stopped.')
 } catch (error) {

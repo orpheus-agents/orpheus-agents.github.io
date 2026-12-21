@@ -52,7 +52,7 @@ Select [services](../../configuration/secrets.md#services) from the Orpheus cata
 services: [helpdesk]
 ```
 
-Configure [Helpdesk](../../configuration/secrets.md#services) and set its credentials on the worker for direct delivery or on the broker for broker delivery. You can combine `services` with [`env_from`](../../reference/mattermost.md#workflow-env-from).
+Configure [Helpdesk](../../configuration/secrets.md#services) in Web. You can combine `services` with [`env_from`](../../reference/mattermost.md#workflow-env-from).
 
 File hooks use [`files.service`](../../reference/mattermost.md#workflow-files-service), which defaults to `mattermost`. The agent can work with attachments in the sandbox. Add the service code to `services` only if the agent needs Mattermost API access.
 

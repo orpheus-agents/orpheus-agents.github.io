@@ -14,9 +14,8 @@ python3 init.py
 
 1. В `.env` задайте [`AGENTBOX_API_KEY`](../reference/environment.md#env-agentbox-api-key) и [`MATTERMOST_BOT_TOKEN`](../integrations/mattermost/connect.md).
 2. В [`workflows/assistant.md`](../integrations/mattermost/workflow.md) найдите параметр [`mattermost.base_url`](../reference/mattermost.md#workflow-mattermost-base-url) и замените `https://chat.example.com` на HTTPS-адрес вашего сервера Mattermost. По этому адресу коннектор обменивается сообщениями.
-3. Укажите тот же адрес в `services.mattermost.endpoint` в [каталоге сервисов](../configuration/secrets.md#services). По этому адресу [файловые хуки](../integrations/mattermost/connect.md) скачивают вложения и отправляют результаты.
 
-База запускается с пустыми каталогами аккаунтов и профилей. Для применения миграций TOML с профилями не нужен.
+После запуска списки аккаунтов, профилей, шаблонов и сервисов будут пустыми.
 
 ```sh
 docker compose config --quiet
@@ -30,6 +29,8 @@ curl -fsS http://localhost:9100/ready
 В **Настройки → LLM-аккаунты** создайте аккаунт Codex с режимом **API-ключ** и введите ключ провайдера. Затем в **Настройки → Профили** создайте активный профиль `default`, выберите этот аккаунт и укажите модель `gpt-6-sol` или другую доступную вашему аккаунту. [Настройка профилей](../configuration/profiles.md).
 
 В разделе **Настройки → Шаблоны** нажмите **Добавить шаблон** и зарегистрируйте `codex`, собранный в вашем проекте AgentBox. Оставьте тег пустым, а шаблон активным. При регистрации проверяется тег `default`. [Подробнее о регистрации](../configuration/templates.md#register).
+
+До запуска коннектора откройте [Настройки → Сервисы](../configuration/secrets.md#services). Добавьте сервис с кодом `mattermost`, названием и описанием. Выберите прямую передачу. Укажите тот же HTTPS-адрес, что и в workflow. Задайте для `MATTERMOST_URL` источник «Адрес сервиса». В учётных данных добавьте поле `bot`, имя ENV `MATTERMOST_BOT_TOKEN` и тот же токен бота, что и в `.env`. Коннектор берёт токен из `.env`, а [файловые хуки](../integrations/mattermost/connect.md) используют сохранённый сервис.
 
 Открывайте Web через `localhost`: настроенный [публичный origin](../reference/environment.md#env-orpheus-public-url) — `http://localhost:8085`. Через `127.0.0.1:8085` доступно чтение, но браузерные изменения отклоняются.
 

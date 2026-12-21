@@ -13,7 +13,7 @@
 | `hooks` | Да | array&lt;[HookResult](schema-hookresult.md)&gt; |   |
 | `harness_env_names` | Да | array&lt;string&gt; / null | Отсортированные имена ENV, переданных процессу агента, который обслуживает запуск. До подключения к процессу или при отсутствии данных возвращается null.  |
 | `env_names` | Да | array&lt;string&gt; | Отсортированные имена явных переменных запуска. Значения не возвращаются.  |
-| `services` | Да | [ServiceCodes](schema-servicecodes.md) |   |
+| `services` | Да | array&lt;[ServiceRef](schema-serviceref.md)&gt; |   |
 | `env_from` | Да | array&lt;string&gt; | Отсортированные имена ENV worker, явно запрошенных для этого запуска.  |
 | `input_fingerprint` | Да | string / null | Версия входных данных при приёме запуска. От 1 до 256 байт UTF-8. NUL и строки только из пробелов запрещены. Точное сравнение.  |
 | `cancel_requested_at` | Да | string / null |   |
@@ -110,7 +110,10 @@
       }
     },
     "services": {
-      "$ref": "#/components/schemas/ServiceCodes"
+      "type": "array",
+      "items": {
+        "$ref": "#/components/schemas/ServiceRef"
+      }
     },
     "env_from": {
       "description": "Sorted worker variable names explicitly requested for this run.",

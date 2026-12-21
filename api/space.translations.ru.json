@@ -73,5 +73,6 @@
   "Literal case-insensitive substring of the name.": "Подстрока имени без учёта регистра.",
   "Exact Orpheus profile name; creation uses the configured default when omitted. Every save except a pure pause requires an active profile and account.": "Точное имя профиля Orpheus. При создании без значения используется настроенный дефолт. Любое сохранение, кроме чистой паузы, требует активного профиля и аккаунта.",
   "Configured creation default, independent of catalog filters and pagination. Resolve the exact name before automatically selecting it.": "Настроенный дефолт для создания, независимый от фильтров и пагинации каталога. Перед автоматическим выбором проверьте точное имя.",
-  "Sorted destination variable names supplied by this service to the client.": "Отсортированные имена переменных, которые клиент получает от сервиса."
+  "Sorted destination variable names supplied by this service to the client.": "Отсортированные имена переменных, которые клиент получает от сервиса.",
+  "Lists services registered in the Orpheus database. Returns UUIDs, codes, names, descriptions and client ENV names. Submit codes in schedules.": "Возвращает UUID, коды, названия, описания и имена ENV клиента для сервисов из базы Orpheus. В заданиях передавайте коды."
 }

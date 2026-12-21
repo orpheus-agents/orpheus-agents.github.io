@@ -2,7 +2,7 @@
 
 Configure browser access on API, not web.
 
-| [`ORPHEUS_BROWSER_AUTH`](../reference/environment.md#env-orpheus-browser-auth) | Reads | Accounts, profiles and templates | Session commands |
+| [`ORPHEUS_BROWSER_AUTH`](../reference/environment.md#env-orpheus-browser-auth) | Reads | Accounts, profiles, templates and services | Session commands |
 | --- | --- | --- | --- |
 | `api_only` | Bearer key | Bearer key | Bearer key |
 | `anonymous` | No sign-in | Browser or Bearer key | Bearer key |
@@ -38,7 +38,7 @@ Logout ends the local Orpheus session. The organization-wide IdP session remains
 
 ## Manage catalogs from the browser {#template-writes}
 
-All users admitted through SAML can manage [LLM accounts](../configuration/authentication.md), [model profiles](../configuration/profiles.md) and [sandbox templates](../configuration/templates.md#manage). This includes reading and replacing account authorization files and replacing API keys. Anonymous browser access grants the same permissions.
+All users admitted through SAML can manage [LLM accounts](../configuration/authentication.md), [model profiles](../configuration/profiles.md), [sandbox templates](../configuration/templates.md#manage) and [services](../configuration/secrets.md#services). Editors can redirect saved credentials. Restrict SAML access to trusted operators. This includes reading and replacing account authorization files and replacing API keys. Anonymous browser access grants the same permissions.
 
 Browser writes require the exact `Origin` configured in [`ORPHEUS_PUBLIC_URL`](../reference/environment.md#env-orpheus-public-url) and the header `X-Orpheus-CSRF: 1`. Orpheus Web sends these automatically. For local access set `ORPHEUS_PUBLIC_URL=http://localhost:8085` and open that address.
 

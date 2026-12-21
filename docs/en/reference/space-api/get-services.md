@@ -4,7 +4,7 @@
 GET /api/v1/services
 ```
 
-All services are available to every caller with read access. Returns ENV names, never values.
+Lists services registered in the Orpheus database. Returns UUIDs, codes, names, descriptions and client ENV names. Submit codes in schedules.
 
 **operationId:** `GetServices`
 

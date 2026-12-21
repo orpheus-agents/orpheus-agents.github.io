@@ -6,7 +6,7 @@
 
 | Поле | Обязательное | Тип | Описание и ограничения |
 | --- | --- | --- | --- |
-| `services` | Да | [ServiceCodes](schema-servicecodes.md) |   |
+| `services` | Да | array&lt;[ServiceRef](schema-serviceref.md)&gt; |   |
 | `env_from` | Да | array&lt;string&gt; | Отсортированные имена ENV worker, явно запрошенных для этой сессии.  |
 | `env_names` | Да | array&lt;string&gt; | Отсортированные имена ENV, значения которых переданы явно для сессии.  |
 | `template` | Да | string |   |
@@ -18,7 +18,10 @@
   "additionalProperties": false,
   "properties": {
     "services": {
-      "$ref": "#/components/schemas/ServiceCodes"
+      "type": "array",
+      "items": {
+        "$ref": "#/components/schemas/ServiceRef"
+      }
     },
     "env_from": {
       "description": "Sorted worker variable names explicitly requested for the session.",
