@@ -43,12 +43,15 @@ done
 # PostgreSQL is a test fixture, outside the installation manifests.
 k run pg --image=postgres:16 --env=POSTGRES_PASSWORD=fixture --port=5432
 k expose pod pg --port=5432
-k wait --for=condition=Ready pod/pg --timeout=90s
-for i in {1..30}; do
-  if k exec pg -- pg_isready -h 127.0.0.1 -U postgres; then break; fi
-  sleep 1
-done
-k exec pg -- pg_isready -h 127.0.0.1 -U postgres
+# A local PostgreSQL probe can pass before DNS and service routing converge.
+k run pg-client --image=postgres:16 --restart=Never --env=PGPASSWORD=fixture --env=PGCONNECT_TIMEOUT=3 \
+  --command -- sh -ec '
+    for i in $(seq 1 30); do
+      if psql -h pg -U postgres -d postgres -c "SELECT 1"; then exit 0; fi
+      sleep 1
+    done
+    exit 1'
+k wait --for=jsonpath='{.status.phase}'=Succeeded pod/pg-client --timeout=150s || { k logs pg-client; exit 1; }
 k create secret generic orpheus --from-env-file=.env
 start_core() {
   k create -f migrate.yaml
