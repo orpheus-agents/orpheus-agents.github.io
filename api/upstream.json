@@ -1,8 +1,8 @@
 {
   "orpheus": {
     "repository": "https://github.com/orpheus-agents/orpheus",
-    "tag": "v0.24.0",
-    "commit": "297074a7592dcaff4cf5cf9b4245b53d35afd200"
+    "tag": "v0.25.0",
+    "commit": "cbe5a09611af587d0313fd52547c13d460712425"
   },
   "orpheus-mattermost": {
     "repository": "https://github.com/orpheus-agents/orpheus-mattermost",
@@ -11,8 +11,8 @@
   },
   "orpheus-web": {
     "repository": "https://github.com/orpheus-agents/orpheus-web",
-    "tag": "v0.16.0",
-    "commit": "b1fd86051bc6b57182bf068539bc7ff93123b0a0"
+    "tag": "v0.17.1",
+    "commit": "4cffadc3b79faa04e2ff933e2b06367026386b63"
   },
   "openapi_sha256": "314c052d700c8ee13ca18edbf0f200e8c2f85f769ba69485e1b4f9c27d7c18a5",
   "orpheus-space": {

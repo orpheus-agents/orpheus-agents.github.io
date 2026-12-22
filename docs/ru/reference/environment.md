@@ -5,11 +5,11 @@ Orpheus получает настройки из переменных окруж
 | Переменная | По умолчанию | Назначение |
 | --- | --- | --- |
 | <span id="env-database-url"></span>`DATABASE_URL` | `required` | PostgreSQL для API, worker, брокера и миграций |
-| <span id="env-orpheus-config-file"></span>`ORPHEUS_CONFIG_FILE` | [`orpheus.toml`](../configuration/profiles.md) | Путь к настройкам хранилищ авторизации и сервисов |
+| <span id="env-orpheus-config-file"></span>`ORPHEUS_CONFIG_FILE` | [`orpheus.toml`](../configuration/profiles.md) | Путь к настройкам хранилищ авторизации для API и worker |
 | <span id="env-orpheus-migrations-dir"></span>`ORPHEUS_MIGRATIONS_DIR` | `migrations` | Каталог миграций. Флаг --dir имеет приоритет |
 | <span id="env-public-api-keys"></span>`PUBLIC_API_KEYS` | `[]` | JSON-массив Bearer-ключей с одинаковым доступом |
 | <span id="env-env-encryption-key"></span>`ENV_ENCRYPTION_KEY` | `required` | Для API и worker. 32 байта в base64url с дополнением. Шифрует ENV сессий, API-ключи моделей и секреты direct |
-| <span id="env-broker-encryption-key"></span>`BROKER_ENCRYPTION_KEY` | `unset` | Обязателен на API и брокере для [сервисов broker](../configuration/secrets.md#broker) в БД. Независимый ключ из 32 случайных байт в base64url с дополнением |
+| <span id="env-broker-encryption-key"></span>`BROKER_ENCRYPTION_KEY` | `unset` | Обязателен на API и брокере для [сервисов broker](../configuration/secrets.md#broker). Независимый ключ из 32 случайных байт в base64url с дополнением |
 | <span id="env-broker-public-url"></span>`BROKER_PUBLIC_URL` | `unset` | Обязателен на worker для [доступа через брокер](../configuration/secrets.md#broker). HTTPS-адрес без префикса пути |
 | <span id="env-broker-signing-key"></span>`BROKER_SIGNING_KEY` | `unset` | Общий ключ worker и [брокера](../configuration/secrets.md#broker). 32 случайных байта в base64url с дополнением |
 | <span id="env-harness-env-allowlist"></span>`HARNESS_ENV_ALLOWLIST` | `[]` | JSON-массив имён ENV worker для [ручных ссылок](../configuration/secrets.md#individual-variables) |
@@ -42,4 +42,4 @@ Orpheus получает настройки из переменных окруж
 
 `required` означает обязательное значение, `unset` означает отсутствие значения. SAML-поля обязательны в режиме `saml`.
 
-API и worker должны использовать одинаковую конфигурацию хранилищ авторизации и сервисов, список разрешённых переменных и ключ шифрования. После изменения ENV пересоздайте контейнеры. [Практическая настройка](../configuration/secrets.md).
+Задайте одинаковые настройки хранилищ авторизации, [`HARNESS_ENV_ALLOWLIST`](#env-harness-env-allowlist) и [`ENV_ENCRYPTION_KEY`](#env-env-encryption-key) на API и worker. После изменения ENV пересоздайте контейнеры. [Настройка сервисов и секретов](../configuration/secrets.md).

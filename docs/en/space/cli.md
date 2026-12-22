@@ -22,14 +22,14 @@ export PATH="$HOME/.local/bin:$PATH"
 orpheus-space --version
 ```
 
-Include them in the [sandbox template](../configuration/templates.md) so new sessions can use them. Supply the [CLI environment variables](../reference/space.md#cli) to the agent:
+Include them in the [sandbox template](../configuration/templates.md) so new sessions can use them. With direct delivery the agent receives these [CLI variables](../reference/space.md#cli).
 
 ```dotenv
 ORPHEUS_SPACE_HOST=https://space.example.com
 ORPHEUS_SPACE_API_KEY=<space-api-key>
 ```
 
-Open [Settings → Services](../configuration/secrets.md#services). Set the service URL to the Space origin without `/api/v1` and map `ORPHEUS_SPACE_HOST` to the endpoint. Use field `key` with ENV `ORPHEUS_SPACE_API_KEY` and one of the Space [`PUBLIC_API_KEYS`](../reference/space.md#access). Select this service only when the agent needs the key’s schedule permissions.
+Open [Settings → Services](../configuration/secrets.md#services). Set the service URL to the Space origin without `/api/v1` and map `ORPHEUS_SPACE_HOST` to the endpoint. Under **Credentials**, enter the ENV name `ORPHEUS_SPACE_API_KEY` and one of the Space [`PUBLIC_API_KEYS`](../reference/space.md#access). For [broker delivery](../configuration/secrets.md#broker), choose **Bearer**. The CLI receives the broker URL and a session token. Select this service only when the agent needs the key’s schedule permissions.
 
 ## Verify
 
