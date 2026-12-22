@@ -104,8 +104,8 @@ for (const lang of ['ru', 'en']) {
     await expect(systems.locator('.systems-group li', { hasText: 'Redmine' })).toContainText('CLI')
     await expect(systems.locator('.systems-group li.review', { hasText: 'GitLab' })).toContainText(ru ? 'ревью MR, CLI и MCP' : 'MR review, CLI and MCP')
     await expect(systems.locator('.systems-group li.review', { hasText: 'GitHub' })).toContainText(ru ? 'ревью PR, CLI и MCP' : 'PR review, CLI and MCP')
-    await expect(systems.locator('.systems-group li', { hasText: 'MAX' })).toContainText('Bot API')
-    await expect(systems.locator('.systems-group img')).toHaveCount(15)
+    await expect(systems.locator('.systems-group li', { hasText: 'Telegram' })).toContainText('Bot API')
+    await expect(systems.locator('.systems-group img')).toHaveCount(16)
     await expect(systems.locator('.systems-api a')).toHaveAttribute('href', `/${lang}/integrations/custom/overview.html`)
 
     const observe = page.locator('#observe')

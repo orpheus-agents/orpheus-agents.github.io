@@ -11,7 +11,7 @@
 
 ## Настройте один репозиторий
 
-1. Сохраните [compose.yaml](https://github.com/orpheus-agents/orpheus-github-pr-review/blob/v0.5.0/examples/compose.yaml) в отдельном каталоге. Рядом создайте `.env` с [настройками подключения](../../reference/github-review.md#connections). Укажите доступный из контейнера адрес API и ограничьте опрос своим репозиторием, например [`GITHUB_REPOSITORIES=team/api`](../../reference/github-review.md#connections).
+1. Сохраните [compose.yaml](https://github.com/orpheus-agents/orpheus-github-pr-review/blob/v0.5.0/examples/compose.yaml) в отдельном каталоге. Рядом создайте `.env` с [настройками подключения](../../reference/github-review.md#connections). Для локального API [подключитесь к сети быстрого старта](../../operations/network.md#review). Ограничьте опрос своим репозиторием, например `GITHUB_REPOSITORIES=team/api`.
 2. Создайте рядом файл `workflows/review.md` с [параметрами workflow](../../reference/github-review.md#workflow) и правилами проверки. Подставьте имена из своего каталога Orpheus.
 
 ```markdown
@@ -27,7 +27,7 @@ language: ru
 Для каждой ошибки приведи запрос, на котором она проявится.
 ```
 
-Запустите [один экземпляр коннектора](../../operations/scaling.md). Образ собран для `linux/amd64`. На ARM потребуется эмуляция amd64. Из каталога с Compose выполните команды ниже. Повторите их после изменения workflow или окружения.
+Запустите [один экземпляр коннектора](../../operations/scaling.md). На ARM включите эмуляцию amd64 и добавьте `platform: linux/amd64` в `services.review` файла `compose.yaml` на одном уровне с `image`. Из каталога с Compose выполните команды ниже. Повторите их после изменения workflow или окружения.
 
 ```sh
 docker compose config --quiet

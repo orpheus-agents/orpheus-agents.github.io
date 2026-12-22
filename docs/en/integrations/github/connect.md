@@ -11,7 +11,7 @@ In [Orpheus](../../getting-started/launch.md), create a `review` [profile](../..
 
 ## Set up one repository
 
-1. Save [compose.yaml](https://github.com/orpheus-agents/orpheus-github-pr-review/blob/v0.5.0/examples/compose.yaml) in a separate directory. Create a `.env` file alongside it with the [connection settings](../../reference/github-review.md#connections). Use an API address reachable from the container and restrict polling to your repository, for example [`GITHUB_REPOSITORIES=team/api`](../../reference/github-review.md#connections).
+1. Save [compose.yaml](https://github.com/orpheus-agents/orpheus-github-pr-review/blob/v0.5.0/examples/compose.yaml) in a separate directory. Create a `.env` file alongside it with the [connection settings](../../reference/github-review.md#connections). For a local API, [join the quick-start network](../../operations/network.md#review). Restrict polling to your repository, for example `GITHUB_REPOSITORIES=team/api`.
 2. In the same directory, create `workflows/review.md` with [workflow settings](../../reference/github-review.md#workflow) and review instructions. Use the names from your Orpheus catalog.
 
 ```markdown
@@ -27,7 +27,7 @@ Check API response compatibility with existing clients.
 For each bug, give a request that reproduces it.
 ```
 
-Run [one connector instance](../../operations/scaling.md). The image targets `linux/amd64`. ARM hosts need amd64 emulation. Run these commands from the Compose directory. Repeat them after editing workflows or environment settings.
+Run [one connector instance](../../operations/scaling.md). On ARM, enable amd64 emulation and add `platform: linux/amd64` alongside `image` under `services.review` in `compose.yaml`. Run these commands from the Compose directory. Repeat them after editing workflows or environment settings.
 
 ```sh
 docker compose config --quiet

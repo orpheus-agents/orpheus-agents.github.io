@@ -47,7 +47,7 @@ const ru: CaseCopy = {
   quote: 'Раньше посмотреть в код, релизы и логи могли только инженеры. Сейчас такой анализ делает даже первая линия поддержки вместе с Orpheus.',
   author: 'Ильяс Салихов',
   role: 'CTO RetailCRM',
-  post: 'Читать пост о внедрении',
+  post: 'Читать пост в Telegram',
 }
 
 const en: CaseCopy = {
@@ -65,7 +65,7 @@ const en: CaseCopy = {
   quote: 'Only engineers could look into code, releases and logs before. Now even the first line of support does this analysis together with Orpheus.',
   author: 'Ilyas Salikhov',
   role: 'CTO of RetailCRM',
-  post: 'Read the case study in Russian',
+  post: 'Read the post on Telegram, in Russian',
 }
 
 export const caseCopy = { ru, en }

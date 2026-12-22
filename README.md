@@ -83,7 +83,7 @@ Logos are black SVG files in `docs/public/brand/systems/`. The dark theme invert
 
 | Files | Source |
 | --- | --- |
-| `systems/mattermost.svg`, `redmine.svg`, `gitlab.svg`, `github.svg`, `sentry.svg`, `grafana.svg` | [Simple Icons](https://simpleicons.org), CC0 |
+| `systems/telegram.svg`, `mattermost.svg`, `redmine.svg`, `gitlab.svg`, `github.svg`, `sentry.svg`, `grafana.svg` | [Simple Icons](https://simpleicons.org), CC0 |
 | `systems/retailcrm.svg` | Official black icon of RetailCRM, unchanged |
 | `systems/yandex-tracker.svg`, `systems/yandex-messenger.svg` | One-colour icons from the [Yandex 360 brand system](https://360.yandex.ru/brand/), converted from PDF |
 | `systems/bitrix24.svg` | Icon of [bitrix24.ru](https://www.bitrix24.ru/), in one colour |
@@ -123,7 +123,7 @@ Every system in `systems.ts` carries a label with the ready way to connect. Chec
 | MCP | Bitrix24 | [Bitrix24 MCP](https://mcp.bitrix24.ru/) |
 | MCP | Yandex Tracker | [MCP Hub templates of Yandex AI Studio](https://aistudio.yandex.ru/docs/ru/ai-studio/concepts/mcp-hub/templates.html) |
 | Community MCP | RetailCRM, amoCRM, 1C, YCLIENTS | Servers by community authors. The vendors publish none |
-| Bot API | Yandex Messenger, MAX | [Yandex Messenger](https://yandex.ru/dev/messenger/doc/ru/), [MAX](https://dev.max.ru/docs-api) |
+| Bot API | Telegram, Yandex Messenger, MAX | [Telegram](https://core.telegram.org/bots/api), [Yandex Messenger](https://yandex.ru/dev/messenger/doc/ru/), [MAX](https://dev.max.ru/docs-api) |
 
 ## Update the API reference
 

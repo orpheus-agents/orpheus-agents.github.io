@@ -2,7 +2,7 @@
 
 The web interface shows current load and agent results. Open your installation's web address. In the quick start, it is `http://localhost:8085`.
 
-In **Analytics**, choose a period and time zone. Group runs by hour or day for the last 24 hours, 7 days or 30 days. The chart uses daily totals for the last 3 months, 6 months or year.
+Choose the time zone in the page header and the period in **Analytics**. Group runs by hour or day for the last 24 hours, 7 days or 30 days. The chart uses daily totals for the last 3 months, 6 months or year.
 
 [Namespace](../reference/api/get-analytics-overview.md) breakdowns help compare processes such as Mattermost and helpdesk work. Click a namespace to filter the page.
 

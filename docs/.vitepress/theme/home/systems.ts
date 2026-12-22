@@ -42,6 +42,7 @@ const groups = (names: Names): Group[] => [
     title: names.messengers,
     systems: [
       { name: 'Mattermost', logo: 'mattermost', way: 'connector' },
+      { name: 'Telegram', logo: 'telegram', way: 'bot' },
       { name: names.yandexMessenger, logo: 'yandex-messenger', way: 'bot' },
       { name: 'MAX', logo: 'max', way: 'bot' },
     ],
