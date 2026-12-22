@@ -25,4 +25,4 @@ Enable Docker on boot. The stack uses `restart: unless-stopped` for long-running
 
 To use an external PostgreSQL instance, set [`DATABASE_URL`](../reference/environment.md#env-database-url) for API, worker and migrations. Keep credential-store and service TOML, encryption key and environment allowlist consistent across API and worker.
 
-Run one Mattermost connector per server and bot identity. The [GitLab review connector](../integrations/gitlab/connect.md) runs separately and also requires one instance per GitLab installation and bot identity. Preserve these rules, the separate migration step and SSE proxy settings when deploying to Kubernetes.
+Deploy [GitLab](../integrations/gitlab/connect.md) and [GitHub](../integrations/github/connect.md) review connectors separately from the quick start. Reserve a dedicated HTTPS origin for the [HTTP broker](../configuration/secrets.md#broker). In Kubernetes, observe [replica limits](scaling.md) and keep the separate migration step and SSE proxy settings.

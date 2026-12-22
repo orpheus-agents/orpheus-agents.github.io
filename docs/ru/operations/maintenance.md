@@ -14,7 +14,7 @@ docker compose up -d
 ## Обновление
 
 1. Включите [`draining: true`](../reference/mattermost.md#workflow-draining) в workflows и примените их.
-2. Остановите приём задач своими коннекторами. Если используете [ревью GitLab](../integrations/gitlab/operations.md), выполните `docker compose stop review` из каталога его примера. Принятые запуски продолжатся в Orpheus, публикация в GitLab возобновится после старта коннектора.
+2. Остановите приём задач своими коннекторами. Для ревью [GitLab](../integrations/gitlab/operations.md) и [GitHub](../integrations/github/connect.md#results) выполните `docker compose stop review` в каталоге каждого подключённого примера. Принятые запуски продолжатся в Orpheus.
 3. Дождитесь завершения активных задач Orpheus и доставки результатов Mattermost.
 4. Сделайте резервную копию БД и конфигурации.
 5. Проверьте резервные копии [ключей шифрования](backup.md) для данных сессий и секретов сервисов.
@@ -28,7 +28,7 @@ docker compose run --rm migrate
 docker compose up -d --force-recreate api worker mattermost web
 ```
 
-8. Проверьте [`/ready`](monitoring.md), [`/readyz`](monitoring.md), вход в web и тестовую задачу. Снимите [`draining`](../reference/mattermost.md#workflow-draining) и возобновите приём событий. Если используете коннектор GitLab, запустите его командой `docker compose up -d review` из каталога его примера.
+8. Проверьте [`/ready`](monitoring.md), [`/readyz`](monitoring.md), вход в web и тестовую задачу. Снимите [`draining`](../reference/mattermost.md#workflow-draining) и возобновите приём событий. В каждом каталоге ревью выполните `docker compose up -d review` и проверьте публикацию результатов.
 
 Обычный `restart` не перечитывает изменённое окружение Compose. Для этого пересоздайте контейнеры. При обновлении настроек профиля или шаблона учтите [ревизию workflow](../integrations/mattermost/reload.md).
 

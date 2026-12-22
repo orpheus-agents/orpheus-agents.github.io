@@ -30,7 +30,7 @@ cd examples/gitlab-review
 cp .env.example .env
 ```
 
-Fill in the [connection settings](../../reference/gitlab-review.md#connections) in `.env`. Use addresses reachable from the connector container. Set the Orpheus API key to a value accepted by [`PUBLIC_API_KEYS`](../../reference/environment.md#env-public-api-keys). Set the web address to the URL your reviewers can open.
+Fill in the [connection settings](../../reference/gitlab-review.md#connections) in `.env`. For a local API, [join the quick-start network](../../operations/network.md#review). Set the Orpheus API key to a value accepted by [`PUBLIC_API_KEYS`](../../reference/environment.md#env-public-api-keys). Set the web address to the URL your reviewers can open.
 
 Edit `workflows/review.md`: replace project ID `123` with your GitLab project ID, select an existing [profile, template and services](../../reference/gitlab-review.md#workflow), and write your review rules. The example names `review`, `gitlab-review` and `gitlab` must match your Orpheus setup.
 

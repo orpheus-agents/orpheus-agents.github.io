@@ -30,7 +30,7 @@ cd examples/gitlab-review
 cp .env.example .env
 ```
 
-Заполните [настройки подключения](../../reference/gitlab-review.md#connections) в `.env`. Адреса должны быть доступны из контейнера коннектора. Укажите ключ API Orpheus, разрешённый в [`PUBLIC_API_KEYS`](../../reference/environment.md#env-public-api-keys). Для веб-интерфейса задайте адрес, который смогут открыть ревьюеры.
+Заполните [настройки подключения](../../reference/gitlab-review.md#connections) в `.env`. Для локального API [подключитесь к сети быстрого старта](../../operations/network.md#review). Укажите ключ API Orpheus, разрешённый в [`PUBLIC_API_KEYS`](../../reference/environment.md#env-public-api-keys). Для веб-интерфейса задайте адрес, который смогут открыть ревьюеры.
 
 Отредактируйте `workflows/review.md`: замените ID проекта `123` своим ID из GitLab, выберите существующие [профиль, шаблон и сервисы](../../reference/gitlab-review.md#workflow), запишите правила ревью. Имена `review`, `gitlab-review` и `gitlab` в примере должны соответствовать вашей конфигурации Orpheus.
 

@@ -2,17 +2,17 @@
 
 The web interface shows current load and agent results. Open your installation's web address. In the quick start, it is `http://localhost:8085`.
 
-Select a period on the analytics page. Metrics include run count, currently active sessions, tokens and total run time. The chart groups activity by hour or day.
+Choose the time zone in the page header and the period in **Analytics**. Group runs by hour or day for the last 24 hours, 7 days or 30 days. The chart uses daily totals for the last 3 months, 6 months or year.
 
 [Namespace](../reference/api/get-analytics-overview.md) breakdowns help compare processes such as Mattermost and helpdesk work. Click a namespace to filter the page.
 
 ## Read the metrics
 
-- A period includes runs accepted during that period.
+- The report includes runs accepted during the period. Their status and token counts also reflect work after the period ended.
 - Current active sessions show load now, independently of the date range.
 - Total run time adds durations across runs. Parallel work can exceed the period's wall-clock duration.
-- Token totals reflect stored agent reports. Monetary cost is not calculated here.
+- Input tokens include cached tokens. Output tokens include reasoning tokens. Add only input and output to calculate the total.
 
-In **Settings**, check quotas and manage [LLM accounts](limits.md), [model profiles](../configuration/profiles.md) and [sandbox templates](../configuration/templates.md#manage). Create tasks through Mattermost, [Space](../space/overview.md) or your integration's API calls. Space schedule sessions use the `schedule` namespace.
+In **Settings**, check quotas and manage [LLM accounts](limits.md), [profiles](../configuration/profiles.md), [sandbox templates](../configuration/templates.md#manage) and [services](../configuration/secrets.md#services). To [start tasks](../integrations/custom/overview.md), choose a connector, Space or the HTTP API.
 
 [Sessions and runs](sessions.md) · [Analytics API](../reference/api/get-analytics-overview.md)

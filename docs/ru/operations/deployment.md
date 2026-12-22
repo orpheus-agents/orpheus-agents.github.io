@@ -25,4 +25,4 @@ ssh -L 8085:127.0.0.1:8085 user@your-server
 
 Вместо встроенной БД можно указать внешний PostgreSQL в [`DATABASE_URL`](../reference/environment.md#env-database-url) на API, worker и миграциях. Сохраните одинаковые TOML с хранилищами авторизации и сервисами, ключ шифрования и список разрешённых переменных для API и worker.
 
-Запускайте один Mattermost-коннектор на сервер и бота. [Коннектор ревью GitLab](../integrations/gitlab/connect.md) запускается отдельно и тоже требует одного экземпляра на инсталляцию GitLab и бота. При переносе в Kubernetes сохраняйте эти правила, отдельный шаг миграций и настройки проксирования SSE.
+Коннекторы ревью [GitLab](../integrations/gitlab/connect.md) и [GitHub](../integrations/github/connect.md) запускайте отдельно от быстрого старта. Для [HTTP-брокера](../configuration/secrets.md#broker) выделите отдельный HTTPS-домен. При переносе в Kubernetes соблюдайте [ограничения на число реплик](scaling.md), сохраните отдельный шаг миграций и настройки проксирования SSE.

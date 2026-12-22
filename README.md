@@ -9,7 +9,7 @@
 
 # Orpheus documentation
 
-Bilingual documentation for the company AI agent platform, built with VitePress. It covers evaluation, deployment, agent configuration, Mattermost, GitLab MR review, custom integrations, web inspection, Space schedules and operations. The helpdesk guide demonstrates direct agent publication and Markdown delivery through `after_run`.
+Bilingual documentation for the company AI agent platform, built with VitePress. It covers evaluation, deployment, agent configuration, Mattermost, GitLab MR and GitHub PR review, custom integrations, web inspection, Space schedules and operations. The helpdesk guide demonstrates direct agent publication and Markdown delivery through `after_run`.
 
 ## Work locally
 
@@ -117,7 +117,7 @@ Every system in `systems.ts` carries a label with the ready way to connect. Chec
 | Ready-made connector | Mattermost | [orpheus-mattermost](https://github.com/orpheus-agents/orpheus-mattermost) |
 | CLI | Redmine | [muxx/redmine-cli](https://github.com/muxx/redmine-cli) |
 | MR review, CLI and MCP | GitLab | [Orpheus connector](https://github.com/orpheus-agents/orpheus-gitlab-mr-review), [glab](https://docs.gitlab.com/cli/), [GitLab MCP server](https://docs.gitlab.com/user/model_context_protocol/mcp_server/) |
-| CLI and MCP | GitHub | [gh](https://cli.github.com), [github-mcp-server](https://github.com/github/github-mcp-server) |
+| PR review, CLI and MCP | GitHub | [Orpheus connector](https://github.com/orpheus-agents/orpheus-github-pr-review), [gh](https://cli.github.com), [github-mcp-server](https://github.com/github/github-mcp-server) |
 | CLI and MCP | Sentry | [sentry-cli](https://docs.sentry.io/cli/), [Sentry MCP](https://docs.sentry.io/product/mcp-servers/getting-started/) |
 | MCP | Grafana | [mcp-grafana](https://github.com/grafana/mcp-grafana) |
 | MCP | Bitrix24 | [Bitrix24 MCP](https://mcp.bitrix24.ru/) |

@@ -39,11 +39,23 @@ curl -fsS http://localhost:8081/readyz
 
 Собирайте этот счётчик **с каждого API pod**. Балансируемый адрес нельзя опрашивать как один счётчик. После перезапуска значение обнуляется, поэтому сначала применяйте `rate()`, затем суммируйте:
 
-```promql
+```text
 sum by (method, route, status) (rate(orpheus_http_requests_total[5m]))
 ```
 
 Ограничьте запрос метками job/cluster/namespace своей установки. Метод читает память процесса и доступен без PostgreSQL. Авторизация не требуется, поэтому системный порт должен оставаться в доверенной сети.
+
+## Мониторинг HTTP-брокера {#broker}
+
+Проверяйте `/health` и `/ready` на [системном порту](../reference/environment.md#env-orpheus-system-port) самого брокера. Готовность процесса не гарантирует, что он может получить ключ сервиса. После настройки или ротации ключей выполните [тестовый запрос из сессии](../configuration/secrets.md#broker).
+
+Собирайте `/metrics` с каждой реплики брокера. Счётчик `orpheus_broker_requests_total` и гистограмма `orpheus_broker_request_duration_seconds` имеют метки `service` и `outcome`. Например, чтобы найти источник отказов, сравните частоту запросов по сервисам и результатам за пять минут.
+
+```text
+sum by (service, outcome) (rate(orpheus_broker_requests_total[5m]))
+```
+
+При результате `upstream` ответил внешний сервис. Это может быть и HTTP 500. Для разбора [сопоставьте результат и HTTP-статус](troubleshooting.md#broker).
 
 ## Сервисные метрики {#service-metrics}
 

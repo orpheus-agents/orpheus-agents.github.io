@@ -1,35 +1,50 @@
 # Connect GitHub PR review
 
-Request review from a dedicated GitHub user in **Reviewers**. Orpheus checks the diff and delivers
-a GitHub review with inline findings. Request review again to check a new commit or revisit
-the same commit.
+Select the bot under **Reviewers** on an open pull request. The [connector](https://github.com/orpheus-agents/orpheus-github-pr-review) finds the personal request through GitHub Search, verifies the assignment and creates a single-run Orpheus session. The result appears in the PR. No inbound webhook is required.
 
-## Configure access
+## Separate credentials
 
-1. Grant the technical user **Write** for each repository you want to review. Give the
-   connector a token with **Pull requests: Read and write** for those repositories.
-2. Set up an Orpheus review profile and a sandbox with Git, GitHub CLI and HTTPS credentials.
-   The sandbox needs read access to repository contents and pull requests.
-3. Set `GITHUB_TOKEN`, `ORPHEUS_BASE_URL` and `ORPHEUS_API_KEY` in the connector environment.
+- **The connector** publishes reviews. Give a dedicated GitHub user **Write** access to the target repositories and grant its [token](../../reference/github-review.md#connections) **Pull requests: Read and write**.
+- **The agent** reads code and discussions. Create a `github` [service](../../configuration/secrets.md#services) that delivers a separate token directly as `GH_TOKEN`. Grant it **Contents: Read-only** and **Pull requests: Read-only**. Keep the connector token outside the sandbox.
 
-The connector discovers writable repositories accessible to the token on every poll. Set
-`GITHUB_REPOSITORIES` to a comma-separated list of `owner/repo` names to limit the discovery.
+In [Orpheus](../../getting-started/launch.md), create a `review` [profile](../../configuration/profiles.md) and a `github-review` [template](../../configuration/templates.md). Diff verification requires Git, `gh`, Python 3, `base64`, `gzip` and `sha256sum`. Leave the working directory empty for the repository clone. Configure Git to use the `gh` credentials over HTTPS. Verify that the sandbox can read both the PR and the repository.
 
-See the [connector configuration](https://github.com/orpheus-agents/orpheus-github-pr-review/blob/v0.3.0/docs/configuration.md)
-and [Compose example](https://github.com/orpheus-agents/orpheus-github-pr-review/blob/v0.3.0/examples/compose.yaml).
+## Set up one repository
 
-## Set review instructions
+1. Save [compose.yaml](https://github.com/orpheus-agents/orpheus-github-pr-review/blob/v0.5.0/examples/compose.yaml) in a separate directory. Create a `.env` file alongside it with the [connection settings](../../reference/github-review.md#connections). For a local API, [join the quick-start network](../../operations/network.md#review). Restrict polling to your repository, for example `GITHUB_REPOSITORIES=team/api`.
+2. In the same directory, create `workflows/review.md` with [workflow settings](../../reference/github-review.md#workflow) and review instructions. Use the names from your Orpheus catalog.
 
-Start with the [default workflow](https://github.com/orpheus-agents/orpheus-github-pr-review/blob/v0.3.0/examples/workflows/default.md).
-Set the profile, sandbox template and service codes from your Orpheus configuration, then add
-the review rules below the YAML. For repository-specific rules, put the `owner/repo` names in
-[`repositories`](https://github.com/orpheus-agents/orpheus-github-pr-review/blob/v0.3.0/examples/workflows/projects.md),
-for example `repositories: [team/api, team/web]`. A workflow without this field applies to the
-remaining repositories in the polling scope. The failure template can include <code v-pre>{{ .Reason }}</code> and
-<code v-pre>{{ .SessionURL }}</code>. Restart the connector after editing a workflow.
+```markdown
+---
+id: api-review
+profile: review
+sandbox_template: github-review
+services: [github]
+language: en
+---
 
-## Run a pilot
+Check API response compatibility with existing clients.
+For each bug, give a request that reproduces it.
+```
 
-Make a small change in an open PR and choose the technical user in **Reviewers**. The connector
-polls every 30 seconds by default. After it submits the review, GitHub clears that user's
-request. Run one connector per Orpheus instance and reviewer identity.
+Run [one connector instance](../../operations/scaling.md). On ARM, enable amd64 emulation and add `platform: linux/amd64` alongside `image` under `services.review` in `compose.yaml`. Run these commands from the Compose directory. Repeat them after editing workflows or environment settings.
+
+```sh
+docker compose config --quiet
+docker compose up -d --force-recreate review
+docker compose logs --tail=100 review
+```
+
+To set project-specific rules, add a [workflow with a repository list](https://github.com/orpheus-agents/orpheus-github-pr-review/blob/v0.5.0/examples/workflows/projects.md) and expand the polling scope. For a PR from a fork, specify the base repository. The general workflow above handles the remaining repositories in scope.
+
+## Verify the result {#results}
+
+Request a review from the user directly. A team assignment alone does not trigger a review. If no [session](../../web/sessions.md) appears under the `github/pr-review` namespace, check permissions and polling scope. GitHub Search may take time to index a new assignment.
+
+The connector posts findings on diff lines. If a line cannot receive a comment, the review body includes the finding with its path and line number. GitHub clears the request upon publication. Request another review to check the same commit or subsequent fixes.
+
+On a repeat review, the bot considers its own discussions. It can resolve a fixed finding or revisit an outstanding issue in the same thread. If the original line is outdated, the bot posts a new finding with a link to the previous discussion.
+
+If the diff changes during review, the connector cancels the outdated run. Request a fresh review. After a restart, the connector checks active sessions against GitHub even if a request has disappeared from search.
+
+[Connector and workflow settings](../../reference/github-review.md) · [GitLab review](../gitlab/connect.md)

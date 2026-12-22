@@ -12,12 +12,23 @@
 | `sandbox_provision_timeout` | Доступность AgentBox и логи worker. [Дедлайн первоначальной подготовки](../reference/environment.md#env-sandbox-provision-timeout-seconds) действует отдельно от таймаута запуска |
 | `sandbox_cleanup_pending` / `sandbox_provision_conflict` | Проверьте [`sandbox.error`](../reference/api/get-session.md), логи worker и ресурсы в AgentBox. Пустой поиск не доказывает отсутствие ресурса. Слот занят до подтверждения удаления. Состояние песочницы остаётся `unavailable` и после удаления |
 | Ошибка авторизации модели | Авторизация аккаунта, доступ API/worker к его S3-хранилищу и доступ к модели |
-| Ошибка подготовки файлов | Доступ к Mattermost из AgentBox, Python, размер файлов |
-| Ответ есть, файла нет | Инструкцию outbox, ошибки [`after_run`](../configuration/hooks.md#hook-after-run), ограничения файлов |
+| Ошибка подготовки файлов | Доступ к Mattermost из AgentBox, Python, размер файлов и [этап ошибки](../integrations/mattermost/files.md#delivery) |
+| Ответ есть, файла нет | [Правила для outbox и доставку вложений](../integrations/mattermost/files.md) |
 | Web сообщает об отсутствии доступа | [`ORPHEUS_BROWSER_AUTH`](../reference/environment.md#env-orpheus-browser-auth), SSO и публичный origin |
 | Обновления приходят с задержкой | SSE-буферизацию reverse proxy и состояние подключения |
 | SAML callback возвращает 401 | Подписи, ACS, время, AuthnStatement и метаданные |
 | Старые модель или инструменты | Сохранённую конфигурацию сессии и [`revision`](../reference/mattermost.md#workflow-revision) workflow |
+
+## Ошибка запроса через брокер {#broker}
+
+Откройте [вкладку **Брокер**](../web/sessions.md#broker) нужного запуска. Найдите ID запроса в логе брокера по полю `broker_request_id`. Если брокер отклонил запрос до определения запуска, записи в карточке не будет. Тогда ищите в логах по времени и сверяйте [метрики](monitoring.md#broker).
+
+| [Результат](../reference/api/schema-brokerrequest.md) | Что проверить |
+| --- | --- |
+| `upstream` | Статус вернул внешний сервис. При 401 или 403 проверьте его ключ и права |
+| `denied` | При 401 проверьте подпись токена и способ авторизации. Передавайте токен один раз. При 403 проверьте, что сервис по-прежнему выбран и доступен [на этом этапе запуска](../configuration/secrets.md#broker) |
+| `unavailable` | При 503 проверьте соединение с БД и доступ брокера к [ключу расшифровки](../reference/environment.md#env-broker-encryption-key). Для сервиса из файла проверьте переменные окружения брокера |
+| `timeout`, `transport_error`, `client_disconnected` | Сверьте таймауты клиента и запуска, проверьте сеть и логи прокси. Если передача оборвалась после отправки заголовков, в истории может остаться HTTP 200 |
 
 ## Как собрать данные для разбора
 

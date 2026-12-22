@@ -12,6 +12,8 @@ Add [`direct_messages: true`](../../reference/mattermost.md#workflow-direct-mess
 
 The file body is the assistant's complete instruction set. The example includes attachment reading and file delivery rules. Adapt them to the assistant's role.
 
+Use the full bot username. For `orpheus_helper`, the message `@orpheus_helper. Check the logs` starts a task, while `@orpheus_helper.team` addresses another user. The connector ignores mentions in code and link destinations but accepts them in link labels.
+
 ## Address the bot by name {#trigger-names}
 
 Add [literal names](../../reference/mattermost.md#workflow-trigger-names), a [regular expression](../../reference/mattermost.md#workflow-trigger-name-regex), or both to the workflow YAML.
@@ -23,7 +25,7 @@ trigger_name_regex: 'orpheus-[0-9]+'
 
 `Orphy, check the logs` matches the list. `ORPHEUS-42: check the logs` matches the expression. Either form can start or continue work in a thread, just like `@orpheus`. One post is accepted once even if both rules match.
 
-Start the first line of the post with the name in plain text. End the name with whitespace, a comma, colon, period, exclamation mark, question mark, ellipsis, or the end of the line. Literal names are case-insensitive. The regular expression uses Go syntax and is case-insensitive by default.
+Start the first line with the name. Follow it with whitespace, a comma, colon, exclamation mark, question mark, ellipsis `…` or the end of the line. One or more periods must be followed by whitespace or the end of the line. For example, `Orpheus. Check the logs` works and `orpheus.example.com` does not. Names may contain spaces. Literal names and Go regular expressions ignore case by default.
 
 ## Let users choose a profile by hashtag {#profile-tags}
 

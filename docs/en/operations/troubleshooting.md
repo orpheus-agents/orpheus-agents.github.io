@@ -12,12 +12,23 @@ Start with `docker compose ps -a`, run details and the relevant service logs.
 | `sandbox_provision_timeout` | AgentBox availability and worker logs. The [initial provisioning deadline](../reference/environment.md#env-sandbox-provision-timeout-seconds) expires separately from the run timeout |
 | `sandbox_cleanup_pending` / `sandbox_provision_conflict` | Check [`sandbox.error`](../reference/api/get-session.md), worker logs and resources in AgentBox. An empty search does not prove absence. The execution slot stays occupied until deletion is confirmed. The sandbox state remains `unavailable` afterwards |
 | Model authentication error | Account authorization, API/worker access to its S3 store, and model access |
-| File preparation error | Mattermost access from AgentBox, Python and file size |
-| Answer arrives without file | Outbox instructions, [`after_run`](../configuration/hooks.md#hook-after-run) errors and file limits |
+| File preparation error | Mattermost access from AgentBox, Python, file size and [failure stage](../integrations/mattermost/files.md#delivery) |
+| Answer arrives without file | [Outbox instructions and file delivery](../integrations/mattermost/files.md) |
 | Web reports no access | [`ORPHEUS_BROWSER_AUTH`](../reference/environment.md#env-orpheus-browser-auth), SSO and public origin |
 | Updates arrive late | Reverse-proxy SSE buffering and connection state |
 | SAML callback returns 401 | Signatures, ACS, time, AuthnStatement and metadata |
 | Old model or tools used | Saved session configuration and workflow [`revision`](../reference/mattermost.md#workflow-revision) |
+
+## A broker request failed {#broker}
+
+Open the run's [**Broker** tab](../web/sessions.md#broker). Look up the request ID under `broker_request_id` in the broker logs. Requests rejected before the broker identifies a run have no entry in that run. Search the logs by time and check the [metrics](monitoring.md#broker).
+
+| [Outcome](../reference/api/schema-brokerrequest.md) | What to check |
+| --- | --- |
+| `upstream` | The service returned the status. For 401 or 403, check its credential and permissions |
+| `denied` | For 401, check token signing and the authentication method. Send the token only once. For 403, check that the service is still selected and available [during this run phase](../configuration/secrets.md#broker) |
+| `unavailable` | For 503, check database connectivity and broker access to the [decryption key](../reference/environment.md#env-broker-encryption-key). For a file-defined service, check the broker environment |
+| `timeout`, `transport_error`, `client_disconnected` | Check client and run timeouts, connectivity and proxy logs. An interrupted transfer can still show HTTP 200 if headers were already sent |
 
 ## Collect diagnostic context
 

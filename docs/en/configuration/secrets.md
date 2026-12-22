@@ -45,16 +45,15 @@ This JSON is the value of [`configuration.sandbox`](../reference/api/create-sess
 
 [GET /api/v1/services](../reference/api/get-services.md) lists database services by code, including UUID, delivery, broker settings and client ENV names. Send unique codes. An unknown code returns `422 unknown_service`. [Session](../reference/api/get-session.md) and [run](../reference/api/get-run.md) responses return [references](../reference/api/schema-serviceref.md) with the code and the database UUID recorded at admission. A missing or deleted link has `id: null`.
 
-[Mattermost workflows](../reference/mattermost.md#workflow-services) select codes through `services`. [GitLab review workflows](../reference/gitlab-review.md#workflow-services) also select services explicitly. In [Space](../space/schedules.md#environment), select services explicitly for each schedule. All catalog entries are available to users who can edit that schedule, including any service containing a Space API key. The external token keeps its own permissions.
+List codes in the `services` field of a [Mattermost](../reference/mattermost.md#workflow-services), [GitLab](../reference/gitlab-review.md#workflow-services) or [GitHub](../reference/github-review.md#workflow-services) workflow. In [Space](../space/schedules.md#environment), select services per schedule. Schedule editors can select any catalog entry, including a service with a Space API key. The external token retains its permissions.
 
 ## HTTP broker {#broker}
 
 1. Run `orpheus migrate up`. Configure the API, worker and broker with the same [database](../reference/environment.md#env-database-url) and [configuration file](profiles.md).
 2. Generate an independent key with `openssl rand -base64 32 | tr '+/' '-_'`. Keep the final `=`. Share this [`BROKER_ENCRYPTION_KEY`](../reference/environment.md#env-broker-encryption-key) only between the API and broker. Store a backup separately from the database.
 3. Generate a key with `openssl rand -base64 32 | tr '+/' '-_'`. Supply the result including the final `=` as [`BROKER_SIGNING_KEY`](../reference/environment.md#env-broker-signing-key) only to the worker and broker. Changing this key invalidates issued tokens.
-4. Set [`BROKER_PUBLIC_URL`](../reference/environment.md#env-broker-public-url) to `https://broker.example.com` on the worker. Route the entire origin to port 8000 on the broker. Preserve escaped paths and queries. Disable caching, raw URL logging and request and response buffering. Test trailers and early replies during uploads. Keep port 9100 private.
+4. Set [`BROKER_PUBLIC_URL`](../reference/environment.md#env-broker-public-url) to `https://broker.example.com` on the worker. Route the entire origin to port 8000 on the broker. Preserve escaped paths and queries. Disable caching, raw URL logging and request and response buffering. Test trailers and early replies during uploads. The broker closes idle connections after 90 seconds. Set a shorter idle timeout on the proxy, for example 60 seconds. Keep the [broker system port](../operations/monitoring.md#broker) private.
 5. In Kubernetes, allow the broker at least 10 seconds after `preStop` to drain transfers and record history. With a three-second hook, set `terminationGracePeriodSeconds` to at least 13.
-
 6. Restart the API and worker with these settings. Start `orpheus broker`.
 
 For Helpdesk, select **Broker**, choose header authentication and enter `X-API-Key`. Keep the real endpoint and the key in the service. Map the client URL to the endpoint so Orpheus can substitute the broker address. Save the service. Start a session with it and ask the agent to read an accessible ticket. Check the Helpdesk response in [broker requests](../web/sessions.md#broker).
@@ -69,7 +68,7 @@ The client receives the broker URL with the original path in `HELPDESK_URL` and 
 
 Access requires a ready sandbox and an authorized agent launch, agent execution or hook. Launch access lasts up to five minutes. Pausing suspends access. Anyone with a copy of the token can use it outside the sandbox during authorized periods, including future runs of this session. Access covers every path on the service. The service itself may return secrets in its response.
 
-The broker removes `Cookie` and `Set-Cookie`. Redirects within the same scheme, host and port become paths on the broker. For other destinations the broker keeps the 3xx status and body but removes `Location`. Handle file downloads that depend on such redirects separately. Send the token only to the configured HTTPS broker origin. Check the scheme, host and port before forwarding any credentials on redirects. [Inspect requests in Web](../web/sessions.md#broker).
+The broker removes `Cookie` and `Set-Cookie`. Redirects within the same scheme, host and port become paths on the broker. For other destinations the broker keeps the 3xx status and body but removes `Location`. Handle file downloads that depend on such redirects separately. Send the token only to the configured HTTPS broker origin. Check the scheme, host and port before forwarding any credentials on redirects.
 
 ## Individual variables {#individual-variables}
 
@@ -86,6 +85,8 @@ This scope applies to the current request, not to the service globally. Catalog 
 ## Apply catalog changes {#changes}
 
 Open a service by [UUID](../reference/api/get-service.md). Choose **Replace** next to one field or [update](../reference/api/update-service.md) just that field with `{"secrets":{"key":"example-only"}}`. Review the destination before saving. Changing the endpoint, delivery or variable names can reuse saved values. Removing a field deletes its secret.
+
+When [updating via API](../reference/api/update-service.md), each supplied map except `secrets` replaces the previous map in full. To switch from broker to direct delivery, send `{"delivery":"direct","broker":null}`.
 
 Each new process uses the current settings for its codes. A running direct client keeps its environment. A broker client uses the updated upstream key on its next request. [Deleting the service](../reference/api/delete-service.md) interrupts broker access for existing tokens.
 
