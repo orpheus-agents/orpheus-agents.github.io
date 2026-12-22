@@ -2,7 +2,7 @@
 
 **Settings → LLM accounts** lists accounts as quota cards. Search by name, filter by activity and use pagination. Each card shows the account name, harness, authorization mode, activity and related profiles alongside all available quota windows, reset times and observation freshness.
 
-Open a card to edit the name or authorization, enable or disable the account, or delete it. Deletion is blocked while a profile or session references the account. API keys appear only as masks. [Configure authorization](../configuration/authentication.md).
+Open a card to edit the name or [authentication](../configuration/authentication.md), enable or disable the account, or delete it.
 
 The provider and [authorization mode](../configuration/authentication.md) determine which quotas appear.
 
@@ -26,10 +26,6 @@ Use the observation state and timestamp to distinguish a missing measurement fro
 
 An account is identified by [`account_id`](../reference/profiles.md#profile-auth-account-id). Usage percentages belong to provider quota windows. Check the window duration and reset time.
 
-## Token breakdown
-
-Input tokens include cached input. Output tokens include reasoning output. Do not add these subcategories to their totals again.
-
 Account limits are observations and do not replace the [session budget](../configuration/limits.md). A missing fresh observation does not mean unlimited capacity.
 
-[Account configuration](../configuration/authentication.md) · [Limits API](../reference/api/get-account-limits.md)
+[Settings](settings.md#accounts) · [Token usage](overview.md) · [Limits API](../reference/api/get-account-limits.md)
