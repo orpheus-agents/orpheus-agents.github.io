@@ -12,7 +12,7 @@ export interface DeployCopy {
 
 const ru: DeployCopy = {
   title: 'Работает в вашей инфраструктуре',
-  lead: 'Orpheus, база данных и веб-интерфейс запускаются на вашем сервере. Агенты исполняются в песочницах AgentBox.',
+  lead: 'Запустите Orpheus на сервере с Docker Compose или в кластере Kubernetes. Агенты исполняются в песочницах AgentBox.',
   needs: 'Что потребуется для пилота',
   columns: ['Компонент', 'Зачем нужен', 'Кто управляет'],
   parts: [
@@ -28,6 +28,7 @@ const ru: DeployCopy = {
   links: [
     { text: 'Быстрый старт', link: '/getting-started/requirements' },
     { text: 'Развёртывание на сервере', link: '/operations/deployment' },
+    { text: 'Развёртывание в Kubernetes', link: '/operations/kubernetes' },
     { text: 'Запуск Space', link: '/space/setup' },
     { text: 'Ревью GitLab MR', link: '/integrations/gitlab/connect' },
     { text: 'Ревью GitHub PR', link: '/integrations/github/connect' },
@@ -41,7 +42,7 @@ const ru: DeployCopy = {
 
 const en: DeployCopy = {
   title: 'Runs in your infrastructure',
-  lead: 'Orpheus, its database and the web interface run on your server. Agents work inside AgentBox sandboxes.',
+  lead: 'Run Orpheus on a server with Docker Compose or in a Kubernetes cluster. Agents work inside AgentBox sandboxes.',
   needs: 'What a pilot needs',
   columns: ['Component', 'Purpose', 'Managed by'],
   parts: [
@@ -57,6 +58,7 @@ const en: DeployCopy = {
   links: [
     { text: 'Quick start', link: '/getting-started/requirements' },
     { text: 'Server deployment', link: '/operations/deployment' },
+    { text: 'Deploy on Kubernetes', link: '/operations/kubernetes' },
     { text: 'Start Space', link: '/space/setup' },
     { text: 'GitLab MR review', link: '/integrations/gitlab/connect' },
     { text: 'GitHub PR review', link: '/integrations/github/connect' },

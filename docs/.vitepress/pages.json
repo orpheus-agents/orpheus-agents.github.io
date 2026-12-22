@@ -26,13 +26,18 @@
   ],
   [
     "getting-started/launch",
-    "Запуск Orpheus и веб-интерфейса",
-    "Start Orpheus and the web interface"
+    "Запуск через Docker Compose",
+    "Start with Docker Compose"
+  ],
+  [
+    "getting-started/kubernetes",
+    "Запуск в Kubernetes",
+    "Start in Kubernetes"
   ],
   [
     "getting-started/mattermost",
-    "Запуск бота Mattermost",
-    "Start the Mattermost bot"
+    "Настройка агента и запуск бота",
+    "Configure the agent and start the bot"
   ],
   [
     "getting-started/first-task",
@@ -243,6 +248,11 @@
     "operations/deployment",
     "Развёртывание на сервере",
     "Deploy on a server"
+  ],
+  [
+    "operations/kubernetes",
+    "Развёртывание в Kubernetes",
+    "Deploy on Kubernetes"
   ],
   [
     "operations/network",

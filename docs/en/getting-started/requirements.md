@@ -1,19 +1,21 @@
+---
+next: false
+---
+
 # Prepare your environment
 
 The quick start ends with a bot answering in Mattermost and its work visible in the Orpheus web interface.
 
-## Install the tools
+## Choose a deployment method {#choose}
 
-On a computer or Linux server, install [Docker with Compose](https://docs.docker.com/engine/install/), Git and Python 3. Check:
+Install Git and Python 3 for either option. Run the commands on the computer you use to manage the installation.
 
-```sh
-docker version
-docker compose version
-git --version
-python3 --version
-```
+| Method | Requirements |
+| --- | --- |
+| [Docker Compose](launch.md) | A running [Docker installation with Compose](https://docs.docker.com/engine/install/) 2.24 or later. The stack includes PostgreSQL |
+| [Kubernetes](kubernetes.md) | An isolated test cluster, [kubectl with Kustomize](https://kubernetes.io/docs/tasks/manage-kubernetes-objects/kustomization/) and a dedicated PostgreSQL 16 database with `pg_trgm` |
 
-Docker must be running. Use Docker Desktop on a workstation or Docker Engine with the Compose plugin on a server. Use Compose 2.24 or newer.
+Compose is the simplest option for a local trial. If your team has a cluster, the Kubernetes path lets you check connectivity to your database and external services without setting up a domain.
 
 ## Prepare the services
 
@@ -22,7 +24,26 @@ Docker must be running. Use Docker Desktop on a workstation or Docker Engine wit
 3. Prepare a Mattermost server with an HTTPS address. The connector needs access to this server to exchange messages. AgentBox sandboxes need access to download attachments and upload files created by the agent. If you need to deploy Mattermost, follow the [instructions below](#if-mattermost-is-not-installed).
 4. Create a bot using the [connection guide](../integrations/mattermost/connect.md) and save its token.
 
-You will use the Mattermost address and bot token in the next step, when you [fill in the Orpheus settings](launch.md#fill-in-the-settings).
+## Download the example {#download}
+
+```sh
+git clone https://github.com/orpheus-agents/orpheus-agents.github.io.git
+cd orpheus-agents.github.io/examples/quickstart
+```
+
+Choose one option. Run subsequent commands from its working directory.
+
+| Method | Initialization | Working directory | Workflow file |
+| --- | --- | --- | --- |
+| Docker Compose | `python3 init.py` | `examples/quickstart` | `workflows/assistant.md` |
+| Kubernetes | `python3 init.py --kubernetes`, then `cd kubernetes` | `examples/quickstart/kubernetes` | `bot/workflows/assistant.md` |
+
+The script creates `.env`, [`orpheus.toml`](../configuration/profiles.md) and a [workflow](../integrations/mattermost/workflow.md). It generates an Orpheus API key and an encryption key. For Compose it also generates a database password. Existing files are preserved.
+
+## Fill in the settings {#settings}
+
+1. Set [`AGENTBOX_API_KEY`](../reference/environment.md#env-agentbox-api-key) and [`MATTERMOST_BOT_TOKEN`](../integrations/mattermost/connect.md) in `.env`. Keep a backup of the [encryption key](../operations/backup.md) in secure storage. Keep `.env` private.
+2. In the workflow file, replace `https://chat.example.com` in [`mattermost.base_url`](../reference/mattermost.md#workflow-mattermost-base-url) with your Mattermost HTTPS address.
 
 ## If Mattermost is not installed
 
@@ -44,4 +65,4 @@ docker compose -f docker-compose.yml -f docker-compose.without-nginx.yml up -d
 
 Point your domain's HTTPS reverse proxy to port 8065 and preserve WebSocket connections. Open the site and create an administrator, team and test channel. Then create the bot using the connection guide. See the [Mattermost guide](https://docs.mattermost.com/deployment-guide/server/deploy-containers) for TLS and network details.
 
-Next: [start the services](launch.md).
+Continue with [Docker Compose](launch.md) or [Kubernetes](kubernetes.md).

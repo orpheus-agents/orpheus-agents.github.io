@@ -13,7 +13,7 @@ Bilingual documentation for the company AI agent platform, built with VitePress.
 
 ## Work locally
 
-Requirements: Node.js 22+, Python 3.11+ and Docker Compose 2.24+. Python is used for example validation and the local static preview. Docker Compose is required by the configuration check. A running Docker daemon is only needed for `test:stack`.
+Requirements: Node.js 22+, Python 3.11+ and Docker Compose 2.24+. Python is used for example validation and the local static preview. Docker Compose is required by the configuration check. The two stack tests require a Docker daemon. The Kubernetes test also needs kind and kubectl on PATH.
 
 ```sh
 npm ci
@@ -27,11 +27,13 @@ npm run check
 npx playwright install chromium
 npm run test:browser
 npm run test:stack
+npm run test:kubernetes
 ```
 
 - `check` audits dependencies for moderate or higher vulnerabilities and verifies OpenAPI checksums and generated content, language parity, code blocks, request schemas, initializer behavior, hook publication, Compose configuration, production build, local links and anchors.
 - `test:browser` checks both languages on desktop and mobile: the project site and its interactive sections, navigation, theme, search, API links and language switching.
 - `test:stack` starts isolated, disposable Orpheus and Space PostgreSQL/API/web stacks from the documented published images. It loads the GitLab review workflow with networking disabled, validates the Mattermost workflow offline and verifies readiness, web proxying, Space CRUD and browser-write protection. It checks the local connection with a Space worker and confirms submission to Orpheus. It does not start the Orpheus worker or call model providers, AgentBox or Mattermost. It removes its own containers and volumes on exit.
+- `test:kubernetes` creates a disposable kind cluster with its own kubeconfig, runs migrations against a temporary PostgreSQL instance, starts API, worker and Web, checks the proxied sessions endpoint and validates the connector workflow offline.
 
 To inspect the static build:
 
@@ -136,7 +138,7 @@ npm run api:generate
 npm run check
 ```
 
-The synchronization command exports a committed Git object and updates the selected component’s provenance. Update the Russian description map when the contract gains descriptions. Update Compose image pins and related guide text deliberately when adopting another release. The generator fails on untranslated descriptions and the checks reject stale output.
+The synchronization command exports a committed Git object and updates the selected component’s provenance. Update the Russian description map when the contract gains descriptions. Update Compose and Kubernetes image pins and related guide text deliberately when adopting another release. The generator fails on untranslated descriptions and the checks reject stale output.
 
 ## GitHub Pages
 

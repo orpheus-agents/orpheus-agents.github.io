@@ -17,6 +17,7 @@
     "audit": "npm audit --audit-level=moderate",
     "check": "npm run audit && npm run api:check && npm run examples:check && npm run build && python3 scripts/check-site.py",
     "test:browser": "playwright test",
+    "test:kubernetes": "bash scripts/smoke-kubernetes.sh",
     "test:stack": "node scripts/smoke-stack.mjs"
   },
   "devDependencies": {

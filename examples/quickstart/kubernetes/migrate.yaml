@@ -1,0 +1,19 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: orpheus-migrate
+spec:
+  backoffLimit: 0
+  template:
+    spec:
+      automountServiceAccountToken: false
+      enableServiceLinks: false
+      restartPolicy: Never
+      containers:
+        - name: migrate
+          image: retailcrm/orpheus:0.24.0
+          args: [migrate, up]
+          env:
+            - name: DATABASE_URL
+              valueFrom:
+                secretKeyRef: {name: orpheus, key: DATABASE_URL}

@@ -1,6 +1,6 @@
 # Apply configuration changes
 
-Validate the workflow directory before applying changes:
+In Kubernetes, [update the ConfigMap through Kustomize](../../operations/kubernetes.md#config). In Docker Compose, validate the workflow directory and signal the connector.
 
 ```sh
 docker compose run --rm --no-deps mattermost validate
@@ -19,7 +19,7 @@ docker compose kill -s SIGHUP mattermost
 | Template catalog record, activity or description | Apply through [Web or API](../../configuration/templates.md#manage). No API or worker restart is needed. Accepted sessions keep their settings |
 | Environment, token or new connection | Recreate the connector container |
 
-When rotating the [quick-start](../../getting-started/launch.md) bot token, update both copies. Replace the `bot` secret in the [mattermost service](../../configuration/secrets.md#changes) for file hooks. Set the same token in `MATTERMOST_BOT_TOKEN` in the connector’s `.env` and run `docker compose up -d --force-recreate mattermost`. Verify an attachment transfer.
+When rotating the [quick-start](../../getting-started/requirements.md#settings) bot token, update both copies. Replace the `bot` secret in the [mattermost service](../../configuration/secrets.md#changes) for file hooks. Set the same token in `MATTERMOST_BOT_TOKEN` in the connector’s `.env`. In Compose, run `docker compose up -d --force-recreate mattermost`. In Kubernetes, [replace the Secret and restart the connector](../../operations/kubernetes.md#config). Verify an attachment transfer.
 
 Changing [`files.service`](../../reference/mattermost.md#workflow-files-service) starts a new session on the next request. Pending submissions retry with their original workflow. [`draining`](../../reference/mattermost.md#workflow-draining) pauses these retries. Keep the previous service, token and required worker variables until admission resumes and retries, hooks and [file delivery](files.md#delivery) finish. Then revoke the old token.
 

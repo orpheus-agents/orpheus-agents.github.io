@@ -1,6 +1,6 @@
 # Analytics
 
-Open the Orpheus web interface. The [quick start](../getting-started/launch.md) uses `http://localhost:8085`. The top navigation has three sections.
+Open the Orpheus web interface. The [quick start](../getting-started/requirements.md#choose) uses `http://localhost:8085`. The top navigation has three sections.
 
 - **Analytics** shows workload, run outcomes and token usage.
 - [**Sessions**](sessions.md) lets you find a task and inspect the agent’s actions.

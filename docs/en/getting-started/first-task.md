@@ -12,10 +12,16 @@ A clarification sent while the agent works goes to the current run. A new task a
 
 ## Stop the stack
 
+### Docker Compose
+
 ```sh
 docker compose down
 ```
 
 The database remains in its volume. Run `docker compose up -d` to start again. Do not add `-v` when stopping if you want to preserve history.
+
+### Kubernetes
+
+Stopping `port-forward` only closes local access. To stop the applications and keep the database and Secret, [drain tasks and stop the services](../operations/kubernetes.md#stop).
 
 Next, configure [profiles](../configuration/profiles.md) and [channel workflows](../integrations/mattermost/channels.md).

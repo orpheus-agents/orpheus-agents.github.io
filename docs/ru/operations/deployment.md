@@ -1,6 +1,6 @@
 # Развёртывание на сервере
 
-Для одной инсталляции используйте [Compose-комплект быстрого старта](../getting-started/launch.md). Он запускает PostgreSQL, миграции, API, worker, Mattermost-коннектор и веб-интерфейс.
+Для установки на одном сервере используйте [Compose-комплект быстрого старта](../getting-started/launch.md). Он запускает PostgreSQL, миграции, API, worker, Mattermost-коннектор и веб-интерфейс. Для установки в кластере см. [развёртывание в Kubernetes](kubernetes.md).
 
 ## Подготовьте сервер
 
@@ -23,6 +23,6 @@ ssh -L 8085:127.0.0.1:8085 user@your-server
 
 Включите запуск Docker после перезагрузки. Комплект использует `restart: unless-stopped` для постоянных сервисов. Миграции должны успешно завершиться до запуска API и worker.
 
-Вместо встроенной БД можно указать внешний PostgreSQL в [`DATABASE_URL`](../reference/environment.md#env-database-url) на API, worker и миграциях. Сохраните одинаковые TOML с хранилищами авторизации и сервисами, ключ шифрования и список разрешённых переменных для API и worker.
+Вместо встроенной БД можно указать внешний PostgreSQL в [`DATABASE_URL`](../reference/environment.md#env-database-url) на API, worker и миграциях. Сохраните одинаковые TOML с хранилищами авторизации, ключ шифрования и список разрешённых переменных для API и worker.
 
-Коннекторы ревью [GitLab](../integrations/gitlab/connect.md) и [GitHub](../integrations/github/connect.md) запускайте отдельно от быстрого старта. Для [HTTP-брокера](../configuration/secrets.md#broker) выделите отдельный HTTPS-домен. При переносе в Kubernetes соблюдайте [ограничения на число реплик](scaling.md), сохраните отдельный шаг миграций и настройки проксирования SSE.
+Коннекторы ревью [GitLab](../integrations/gitlab/connect.md) и [GitHub](../integrations/github/connect.md) запускайте отдельно от быстрого старта. Для [HTTP-брокера](../configuration/secrets.md#broker) выделите отдельный HTTPS-домен.

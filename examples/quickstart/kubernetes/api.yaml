@@ -1,0 +1,67 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: orpheus-api
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: orpheus-api
+  template:
+    metadata:
+      labels:
+        app: orpheus-api
+    spec:
+      automountServiceAccountToken: false
+      enableServiceLinks: false
+      containers:
+        - name: api
+          image: retailcrm/orpheus:0.24.0
+          args: [serve]
+          env:
+            - name: DATABASE_URL
+              valueFrom:
+                secretKeyRef: {name: orpheus, key: DATABASE_URL}
+            - name: ENV_ENCRYPTION_KEY
+              valueFrom:
+                secretKeyRef: {name: orpheus, key: ENV_ENCRYPTION_KEY}
+            - name: AGENTBOX_API_KEY
+              valueFrom:
+                secretKeyRef: {name: orpheus, key: AGENTBOX_API_KEY}
+            - name: ORPHEUS_API_KEY
+              valueFrom:
+                secretKeyRef: {name: orpheus, key: ORPHEUS_API_KEY}
+            - name: PUBLIC_API_KEYS
+              value: '["$(ORPHEUS_API_KEY)"]'
+            - name: ORPHEUS_BROWSER_AUTH
+              value: anonymous
+            - name: ORPHEUS_PUBLIC_URL
+              value: http://localhost:8085
+          readinessProbe:
+            httpGet: {path: /ready, port: 9100}
+            periodSeconds: 5
+            timeoutSeconds: 3
+          livenessProbe:
+            httpGet: {path: /health, port: 9100}
+            timeoutSeconds: 3
+          envFrom:
+            - configMapRef:
+                name: orpheus-env
+          volumeMounts:
+            - {name: config, mountPath: /etc/orpheus, readOnly: true}
+      volumes:
+        - name: config
+          configMap:
+            name: orpheus-config
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: orpheus-api
+spec:
+  type: ClusterIP
+  selector:
+    app: orpheus-api
+  ports:
+    - port: 8000
+      targetPort: 8000

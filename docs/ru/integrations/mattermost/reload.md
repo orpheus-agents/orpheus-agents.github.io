@@ -1,6 +1,6 @@
 # Применение настроек
 
-Проверяйте каталог workflows перед применением:
+В Kubernetes [обновите ConfigMap через Kustomize](../../operations/kubernetes.md#config). В Docker Compose проверьте каталог workflows и отправьте сигнал коннектору.
 
 ```sh
 docker compose run --rm --no-deps mattermost validate
@@ -19,7 +19,7 @@ docker compose kill -s SIGHUP mattermost
 | Запись каталога шаблонов, активность или описание | Изменить через [Web или API](../../configuration/templates.md#manage). Перезапуск API и worker не нужен. Принятые сессии сохраняют настройки |
 | ENV, токен или новое подключение | Пересоздать контейнер коннектора |
 
-При ротации токена бота из [быстрого старта](../../getting-started/launch.md) обновите обе копии. В [сервисе](../../configuration/secrets.md#changes) `mattermost` замените секрет поля `bot` для файловых хуков. Для коннектора задайте этот же токен в `MATTERMOST_BOT_TOKEN` в `.env` и выполните `docker compose up -d --force-recreate mattermost`. Проверьте отправку вложения.
+При ротации токена из [быстрого старта](../../getting-started/requirements.md#settings) обновите обе копии. В [сервисе](../../configuration/secrets.md#changes) `mattermost` замените секрет поля `bot` для файловых хуков. Для коннектора задайте тот же токен в `MATTERMOST_BOT_TOKEN` в `.env`. В Compose выполните `docker compose up -d --force-recreate mattermost`. В Kubernetes [замените Secret и перезапустите коннектор](../../operations/kubernetes.md#config). Проверьте отправку вложения.
 
 При смене [`files.service`](../../reference/mattermost.md#workflow-files-service) следующий запрос начнёт новую сессию. Ожидающие отправки повторяются с исходным workflow. Режим [`draining`](../../reference/mattermost.md#workflow-draining) приостанавливает эти повторы. Сохраните прежний сервис, токен и необходимые переменные worker до возобновления приёма, завершения повторов, хуков и [доставки файлов](files.md#delivery). Только после этого отзывайте старый токен.
 

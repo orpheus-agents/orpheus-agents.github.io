@@ -1,6 +1,6 @@
 # Service management and updates
 
-Run these commands from the example Compose directory.
+Run these commands from the example Compose directory. For a cluster, follow the [Kubernetes upgrade procedure](kubernetes.md#upgrade).
 
 ```sh
 docker compose ps -a
@@ -18,7 +18,7 @@ docker compose up -d
 3. Wait for active Orpheus work and Mattermost delivery to finish.
 4. Back up the database and configuration.
 5. Check backups of the [encryption keys](backup.md) for session data and service credentials.
-6. Change image versions in [`.env`](../getting-started/launch.md#fill-in-the-settings).
+6. Change image versions in [`.env`](../getting-started/requirements.md#settings).
 7. Stop application services, pull images, migrate and start again:
 
 ```sh

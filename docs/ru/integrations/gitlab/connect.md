@@ -6,7 +6,7 @@
 
 ## Подготовьте доступы
 
-Потребуются [работающий Orpheus](../../getting-started/launch.md), [профиль](../../configuration/profiles.md) для ревью и [шаблон песочницы](../../configuration/templates.md), в котором есть:
+Потребуются [работающий Orpheus](../../getting-started/requirements.md#choose), [профиль](../../configuration/profiles.md) для ревью и [шаблон песочницы](../../configuration/templates.md), в котором есть:
 
 - Среда агента и инструменты для проверок из ваших правил ревью.
 - Git, Python 3, `base64`, `gzip` и `sha256sum`.

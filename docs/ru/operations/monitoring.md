@@ -2,7 +2,7 @@
 
 Проверяйте отдельно API, коннектор и выполнение задач.
 
-| Проверка | Адрес в быстром старте | Что означает |
+| Проверка | Адрес в Docker Compose | Что означает |
 | --- | --- | --- |
 | API health | `http://localhost:9100/health` | Процесс отвечает |
 | API ready | `http://localhost:9100/ready` | API готов принимать запросы |
@@ -11,7 +11,7 @@
 | Mattermost ready | `http://localhost:8081/readyz` | Состояние последней сверки коннектора |
 | Mattermost metrics | `http://localhost:8081/metrics` | Метрики обработки, ошибок и задержек |
 
-У worker нет HTTP healthcheck. Проверяйте процесс, его логи и продвижение задач.
+В Kubernetes используйте [события и логи подов](kubernetes.md#check). У worker нет HTTP healthcheck. Проверяйте процесс, его логи и продвижение задач.
 
 ```sh
 docker compose logs --since=10m api worker mattermost

@@ -7,7 +7,7 @@
 - **Коннектор** публикует ревью. Дайте отдельному пользователю GitHub право **Write** в нужных репозиториях, а его [токену](../../reference/github-review.md#connections) — **Pull requests: Read and write**.
 - **Агент** читает код и обсуждения. Создайте [сервис](../../configuration/secrets.md#services) `github` с прямой передачей отдельного токена в `GH_TOKEN`. Выдайте ему **Contents: Read-only** и **Pull requests: Read-only**. Токен коннектора оставьте вне песочницы.
 
-В [Orpheus](../../getting-started/launch.md) создайте [профиль](../../configuration/profiles.md) `review` и [шаблон](../../configuration/templates.md) `github-review`. Для проверки diff нужны Git, `gh`, Python 3, `base64`, `gzip` и `sha256sum`. Оставьте рабочий каталог пустым для клонирования репозитория. Настройте Git для доступа по HTTPS с учётными данными `gh`. Проверьте чтение PR и репозитория из песочницы.
+В [Orpheus](../../getting-started/requirements.md#choose) создайте [профиль](../../configuration/profiles.md) `review` и [шаблон](../../configuration/templates.md) `github-review`. Для проверки diff нужны Git, `gh`, Python 3, `base64`, `gzip` и `sha256sum`. Оставьте рабочий каталог пустым для клонирования репозитория. Настройте Git для доступа по HTTPS с учётными данными `gh`. Проверьте чтение PR и репозитория из песочницы.
 
 ## Настройте один репозиторий
 

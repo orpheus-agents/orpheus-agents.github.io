@@ -6,7 +6,7 @@
 
 1. Включите создание bot accounts в настройках интеграций Mattermost.
 2. Откройте Integrations → Bot Accounts и создайте бота с понятным именем, например `orpheus`.
-3. Сохраните выданный токен в [`.env`](../../getting-started/launch.md#заполните-настроики) как `MATTERMOST_BOT_TOKEN`.
+3. Сохраните выданный токен в [`.env`](../../getting-started/requirements.md#settings) как `MATTERMOST_BOT_TOKEN`.
 4. Укажите адрес Mattermost и имя переменной токена в workflow.
 5. Добавьте бота в нужную команду и каналы. Для приватных каналов сначала настройте и загрузите [подходящий workflow](channels.md#приватные-каналы).
 
