@@ -39,11 +39,23 @@ Codex and OpenCode Console require an active session on the account to update qu
 
 Collect this counter from **every API pod**. Do not scrape a load-balanced address as one counter. Restarts reset the counter, so apply `rate()` before summing:
 
-```promql
+```text
 sum by (method, route, status) (rate(orpheus_http_requests_total[5m]))
 ```
 
 Restrict the query to your installation's job/cluster/namespace labels. The endpoint reads process memory and remains available without PostgreSQL. It needs no authentication, so keep the system port private.
+
+## Monitor the HTTP broker {#broker}
+
+Check `/health` and `/ready` on the broker's own [system port](../reference/environment.md#env-orpheus-system-port). A ready process may still be unable to retrieve a service credential. After setup or key rotation, [send a test request from a session](../configuration/secrets.md#broker).
+
+Scrape `/metrics` from each broker replica. The `orpheus_broker_requests_total` counter and `orpheus_broker_request_duration_seconds` histogram carry `service` and `outcome` labels. To locate failing services, compare the request rates by service and outcome over five minutes.
+
+```text
+sum by (service, outcome) (rate(orpheus_broker_requests_total[5m]))
+```
+
+An `upstream` outcome means the service replied. It can include HTTP 500. To investigate, [compare the outcome and HTTP status](troubleshooting.md#broker).
 
 ## Service metrics {#service-metrics}
 

@@ -13,6 +13,8 @@ Example clarification: `@orpheus Include only active customers in the report.` I
 
 The connector publishes completed progress messages and final answers. Set [`send_commentary_messages: false`](../../reference/mattermost.md#workflow-send-commentary-messages) to omit progress messages.
 
+The connector preserves edits to bot replies in Mattermost. An edit does not start a run or change the current session history. The agent can see the revised text through a [link to the post](files.md) or when rebuilding context for a new session.
+
 Limit initial context with [`initial_context_token_budget`](../../reference/mattermost.md#workflow-initial-context-token-budget). This is an approximate budget. API request-size limits also apply. Repeat a critical requirement in the current request.
 
 After budget exhaustion, sandbox deletion, workspace loss or a revision change, the next request creates a replacement session. Paused sandboxes expire under the core's [retention policy](../../configuration/sandbox-retention.md), by default after 14 days since the latest run finished. The connector rebuilds available thread context and attachments. Files created only inside the old workspace cannot be restored. Reattach or link any document essential to the task.

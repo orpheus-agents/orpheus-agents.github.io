@@ -88,13 +88,13 @@ Changing the effective base configuration starts fresh context on the next execu
 
 ## Select services {#environment}
 
-1. Define a [service](../configuration/secrets.md#services) in the Orpheus catalog.
-2. Set its URL, ENV names and credential values in Orpheus Web.
-3. Select its code in the schedule's [`services`](space-api/schema-createschedule.md).
+The [service catalog](space-api/get-services.md) returns an `items` list with each service’s [UUID and code](space-api/schema-service.md). Supply codes in the schedule’s [`services`](space-api/schema-createschedule.md) field. If an administrator deletes and recreates a service with the same code, its UUID changes. See [how to apply changes to a reused session](../space/schedules.md#environment).
 
 There are no default services or ENV lists in Space configuration. An omitted selection on creation is `[]`. An empty selection removes all selected services. Unknown codes return `422`. Catalog failures return `503` when validation is needed. Unchanged selections and clearing services can be saved without catalog access. Resuming a paused schedule validates its complete selection.
 
-The root [services endpoint](space-api/get-services.md) returns `{items: [...]}`. The [profile](space-api/get-profiles.md) and [template](space-api/get-templates.md) catalogs return pages with `items`, `next_cursor` and `prev_cursor`. [Schedule settings](space-api/get-settings.md) return `browser_auth`, `default_profile` and `default_template`. Resolve defaults by exact `name` without activity or availability filters: they may be missing or inactive.
+## Profiles and templates {#catalogs}
+
+The [profile](space-api/get-profiles.md) and [template](space-api/get-templates.md) catalogs return pages with `items`, `next_cursor` and `prev_cursor`. [Schedule settings](space-api/get-settings.md) return `browser_auth`, `default_profile` and `default_template`. Resolve defaults by exact `name` without activity or availability filters: they may be missing or inactive.
 
 Creating a schedule, editing it or resuming validates the effective template, even when the template field is unchanged. Only a pause patch containing exactly `{"status":"paused"}` skips this check. Pause and deletion work without Orpheus. Unknown or inactive templates return `422` with a detail at `body.template`.
 

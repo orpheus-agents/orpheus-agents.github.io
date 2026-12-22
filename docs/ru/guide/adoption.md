@@ -5,7 +5,8 @@
 | Компонент | Зачем нужен | Кто управляет |
 | --- | --- | --- |
 | Orpheus, PostgreSQL, веб-интерфейс | Запуск задач, история и просмотр результатов | Ваша команда |
-| Mattermost и коннектор | Общение с агентом | Ваша команда |
+| [Коннектор Mattermost](../integrations/mattermost/connect.md) | Общение с агентом в чате | Ваша команда |
+| Коннектор [GitLab](../integrations/gitlab/connect.md) или [GitHub](../integrations/github/connect.md) | Ревью кода по запросу | Ваша команда |
 | [Space, отдельная БД и Space Web](../space/setup.md) | Регулярные поручения сотрудников, если нужны расписания | Ваша команда |
 | AgentBox | Окружение исполнения агентов | Ваш проект AgentBox |
 | [Доступ к модели](../configuration/authentication.md) | Работа агентов с Codex или OpenCode | Владелец API-ключа или аккаунта |

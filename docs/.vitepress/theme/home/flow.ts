@@ -73,7 +73,7 @@ export interface FlowCopy {
 
 const ru: FlowCopy = {
   title: 'Как проходит задача',
-  sub: 'Сотрудник пишет в чат или назначает бота ревьюером в GitLab, событие приходит из вашей системы или наступает время регулярного задания. Агент собирает контекст, выполняет действия и возвращает результат.',
+  sub: 'Сотрудник пишет в чат или запрашивает ревью в GitLab или GitHub, событие приходит из вашей системы или наступает время регулярного задания. Агент собирает контекст, выполняет действия и возвращает результат.',
   scenarios: 'Сценарии',
   access: 'Что подключить',
   lanes: { orpheus: 'Orpheus', sandbox: 'Песочница', model: 'AI-модель', systems: 'Системы компании' },
@@ -509,7 +509,7 @@ const ru: FlowCopy = {
 
 const en: FlowCopy = {
   title: 'The path of a task',
-  sub: 'A colleague asks in chat or assigns the bot as a reviewer in GitLab, an event arrives from your system, or a scheduled time comes. An agent gathers context, performs actions and returns a result.',
+  sub: 'A colleague asks in chat or requests a review in GitLab or GitHub, an event arrives from your system, or a scheduled time comes. An agent gathers context, performs actions and returns a result.',
   scenarios: 'Scenarios',
   access: 'Required access',
   lanes: { orpheus: 'Orpheus', sandbox: 'Sandbox', model: 'AI model', systems: 'Company systems' },

@@ -1,10 +1,10 @@
 // Systems of a company that connect to Orpheus. A label names the ready way to connect.
-// Mattermost and GitLab MR review have Orpheus connectors. A command line tool or an MCP server gives
+// Mattermost, GitLab MR review and GitHub PR review have Orpheus connectors. A command line tool or an MCP server gives
 // an agent access to a system. Messengers offer a Bot API for a connector of your own.
 // Any other system connects through the HTTP API. Logos are files in /brand/systems.
 
 /** Ready way to connect. `community` means MCP servers made by the community. */
-export type Way = 'review' | 'connector' | 'cli' | 'mcp' | 'both' | 'community' | 'bot'
+export type Way = 'review' | 'prReview' | 'connector' | 'cli' | 'mcp' | 'both' | 'community' | 'bot'
 
 export interface System {
   name: string
@@ -42,7 +42,6 @@ const groups = (names: Names): Group[] => [
     title: names.messengers,
     systems: [
       { name: 'Mattermost', logo: 'mattermost', way: 'connector' },
-      { name: 'Telegram', logo: 'telegram', way: 'bot' },
       { name: names.yandexMessenger, logo: 'yandex-messenger', way: 'bot' },
       { name: 'MAX', logo: 'max', way: 'bot' },
     ],
@@ -69,7 +68,7 @@ const groups = (names: Names): Group[] => [
     title: names.engineering,
     systems: [
       { name: 'GitLab', logo: 'gitlab', way: 'review' },
-      { name: 'GitHub', logo: 'github', way: 'both' },
+      { name: 'GitHub', logo: 'github', way: 'prReview' },
       { name: 'Sentry', logo: 'sentry', way: 'both' },
       { name: 'Grafana', logo: 'grafana', way: 'mcp' },
     ],
@@ -82,6 +81,7 @@ const ru: SystemsCopy = {
   ways: {
     connector: 'готовый коннектор',
     review: 'ревью MR, CLI и MCP',
+    prReview: 'ревью PR, CLI и MCP',
     cli: 'CLI',
     mcp: 'MCP',
     both: 'CLI и MCP',
@@ -115,6 +115,7 @@ const en: SystemsCopy = {
   ways: {
     connector: 'ready-made connector',
     review: 'MR review, CLI and MCP',
+    prReview: 'PR review, CLI and MCP',
     cli: 'CLI',
     mcp: 'MCP',
     both: 'CLI and MCP',

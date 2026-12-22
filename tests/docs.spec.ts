@@ -103,8 +103,9 @@ for (const lang of ['ru', 'en']) {
     await expect(systems.locator('.systems-group li.connector', { hasText: 'Mattermost' })).toContainText('Mattermost')
     await expect(systems.locator('.systems-group li', { hasText: 'Redmine' })).toContainText('CLI')
     await expect(systems.locator('.systems-group li.review', { hasText: 'GitLab' })).toContainText(ru ? 'ревью MR, CLI и MCP' : 'MR review, CLI and MCP')
-    await expect(systems.locator('.systems-group li', { hasText: 'Telegram' })).toContainText('Bot API')
-    await expect(systems.locator('.systems-group img')).toHaveCount(16)
+    await expect(systems.locator('.systems-group li.review', { hasText: 'GitHub' })).toContainText(ru ? 'ревью PR, CLI и MCP' : 'PR review, CLI and MCP')
+    await expect(systems.locator('.systems-group li', { hasText: 'MAX' })).toContainText('Bot API')
+    await expect(systems.locator('.systems-group img')).toHaveCount(15)
     await expect(systems.locator('.systems-api a')).toHaveAttribute('href', `/${lang}/integrations/custom/overview.html`)
 
     const observe = page.locator('#observe')
@@ -122,8 +123,9 @@ for (const lang of ['ru', 'en']) {
     const deploy = page.locator('#deploy')
     await expect(deploy.locator('tbody tr')).toHaveCount(7)
     await expect(deploy.locator('tbody tr', { hasText: 'Orpheus Space' })).toHaveCount(1)
-    await expect(deploy.locator('tbody tr', { hasText: ru ? 'Коннектор GitLab' : 'GitLab connector' })).toHaveCount(1)
+    await expect(deploy.locator('tbody tr', { hasText: ru ? 'Коннектор GitLab или GitHub' : 'GitLab or GitHub connector' })).toHaveCount(1)
     await expect(deploy.locator('.home-links a', { hasText: ru ? 'Ревью GitLab MR' : 'GitLab MR review' })).toHaveAttribute('href', `/${lang}/integrations/gitlab/connect.html`)
+    await expect(deploy.locator('.home-links a', { hasText: ru ? 'Ревью GitHub PR' : 'GitHub PR review' })).toHaveAttribute('href', `/${lang}/integrations/github/connect.html`)
     await expect(deploy.locator('.home-links a').first()).toHaveAttribute('href', `/${lang}/getting-started/requirements.html`)
 
     const start = page.locator('#start')

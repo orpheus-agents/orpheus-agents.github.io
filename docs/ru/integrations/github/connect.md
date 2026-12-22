@@ -1,37 +1,50 @@
 # Подключение ревью GitHub PR
 
-Запросите ревью у технического пользователя в разделе **Reviewers**. Orpheus проверит diff,
-а в GitHub появится review с построчными замечаниями. Запросите ревью повторно, чтобы проверить
-новый коммит или снова проверить тот же коммит.
+В открытом pull request выберите бота в **Reviewers**. [Коннектор](https://github.com/orpheus-agents/orpheus-github-pr-review) найдёт личный запрос через GitHub Search, проверит назначение и создаст сессию Orpheus на один запуск. Результат появится в PR. Входящий webhook не нужен.
 
-## Настройте доступ
+## Разделите доступы
 
-1. Дайте техническому пользователю право **Write** в каждом репозитории для ревью. Передайте
-   коннектору токен с правом **Pull requests: Read and write** в этих репозиториях.
-2. Настройте в Orpheus профиль ревью и песочницу с Git, GitHub CLI и доступом по HTTPS.
-   Песочнице нужны права на чтение содержимого репозитория и pull requests.
-3. Задайте `GITHUB_TOKEN`, `ORPHEUS_BASE_URL` и `ORPHEUS_API_KEY` в окружении коннектора.
+- **Коннектор** публикует ревью. Дайте отдельному пользователю GitHub право **Write** в нужных репозиториях, а его [токену](../../reference/github-review.md#connections) — **Pull requests: Read and write**.
+- **Агент** читает код и обсуждения. Создайте [сервис](../../configuration/secrets.md#services) `github` с прямой передачей отдельного токена в `GH_TOKEN`. Выдайте ему **Contents: Read-only** и **Pull requests: Read-only**. Токен коннектора оставьте вне песочницы.
 
-На каждом опросе коннектор обнаруживает доступные токену репозитории с правом **Write**.
-Задайте `GITHUB_REPOSITORIES` списком `owner/repo` через запятую, чтобы ограничить опрос.
+В [Orpheus](../../getting-started/launch.md) создайте [профиль](../../configuration/profiles.md) `review` и [шаблон](../../configuration/templates.md) `github-review`. Для проверки diff нужны Git, `gh`, Python 3, `base64`, `gzip` и `sha256sum`. Оставьте рабочий каталог пустым для клонирования репозитория. Настройте Git для доступа по HTTPS с учётными данными `gh`. Проверьте чтение PR и репозитория из песочницы.
 
-См. [настройки коннектора](https://github.com/orpheus-agents/orpheus-github-pr-review/blob/v0.3.0/docs/configuration.md)
-и [пример Compose](https://github.com/orpheus-agents/orpheus-github-pr-review/blob/v0.3.0/examples/compose.yaml).
+## Настройте один репозиторий
 
-## Задайте правила ревью
+1. Сохраните [compose.yaml](https://github.com/orpheus-agents/orpheus-github-pr-review/blob/v0.5.0/examples/compose.yaml) в отдельном каталоге. Рядом создайте `.env` с [настройками подключения](../../reference/github-review.md#connections). Укажите доступный из контейнера адрес API и ограничьте опрос своим репозиторием, например [`GITHUB_REPOSITORIES=team/api`](../../reference/github-review.md#connections).
+2. Создайте рядом файл `workflows/review.md` с [параметрами workflow](../../reference/github-review.md#workflow) и правилами проверки. Подставьте имена из своего каталога Orpheus.
 
-Начните с [workflow по умолчанию](https://github.com/orpheus-agents/orpheus-github-pr-review/blob/v0.3.0/examples/workflows/default.md).
-Укажите профиль, шаблон песочницы и коды сервисов из настроек Orpheus. Добавьте под YAML правила
-ревью. Чтобы задать отдельные правила, перечислите имена `owner/repo` в поле
-[`repositories`](https://github.com/orpheus-agents/orpheus-github-pr-review/blob/v0.3.0/examples/workflows/projects.md),
-например `repositories: [team/api, team/web]`. Workflow без этого поля применяется к остальным
-репозиториям в области опроса.
-В шаблоне ошибки доступны <code v-pre>{{ .Reason }}</code> и <code v-pre>{{ .SessionURL }}</code>. После правки workflow
-перезапустите коннектор.
+```markdown
+---
+id: api-review
+profile: review
+sandbox_template: github-review
+services: [github]
+language: ru
+---
 
-## Проверьте на одном PR
+Проверь совместимость ответов API с существующими клиентами.
+Для каждой ошибки приведи запрос, на котором она проявится.
+```
 
-Сделайте небольшое изменение в открытом PR и выберите технического пользователя в **Reviewers**.
-По умолчанию коннектор опрашивает GitHub каждые 30 секунд. После публикации review GitHub
-закроет запрос к этому пользователю. Запускайте один экземпляр коннектора на инсталляцию
-Orpheus и учётную запись ревьюера.
+Запустите [один экземпляр коннектора](../../operations/scaling.md). Образ собран для `linux/amd64`. На ARM потребуется эмуляция amd64. Из каталога с Compose выполните команды ниже. Повторите их после изменения workflow или окружения.
+
+```sh
+docker compose config --quiet
+docker compose up -d --force-recreate review
+docker compose logs --tail=100 review
+```
+
+Чтобы разделить правила между проектами, добавьте [workflow со списком репозиториев](https://github.com/orpheus-agents/orpheus-github-pr-review/blob/v0.5.0/examples/workflows/projects.md) и расширьте область опроса. Для PR из форка указывайте репозиторий, в который предлагают изменения. Общий workflow из примера выше обслужит остальные репозитории в области опроса.
+
+## Проверьте результат {#results}
+
+Запросите ревью у пользователя лично. Назначение команды не подходит. Если [сессия](../../web/sessions.md) с namespace `github/pr-review` не появилась, проверьте доступы и область опроса. Новое назначение может попасть в поиск с задержкой.
+
+Коннектор публикует замечания у строк diff. Если строку нельзя прокомментировать, замечание попадёт в итоговый текст с путём и номером строки. После публикации GitHub снимает запрос ревью. Чтобы проверить тот же коммит или исправления, запросите ревью ещё раз.
+
+При повторной проверке бот учитывает свои обсуждения. Он может закрыть исправленное замечание или вернуться к нерешённой проблеме в существующем обсуждении. Если прежняя строка устарела, бот оставит новое замечание со ссылкой на старое.
+
+Если diff изменился во время проверки, коннектор отменяет устаревший запуск. Запросите ревью заново. После перезапуска коннектор сверяет активные сессии с GitHub, даже если запрос исчез из поиска.
+
+[Настройки коннектора и workflow](../../reference/github-review.md) · [Ревью в GitLab](../gitlab/connect.md)

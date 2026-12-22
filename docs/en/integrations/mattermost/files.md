@@ -10,7 +10,9 @@ Move each completed output file atomically into its outbox directory.
 Then send the final answer.
 ```
 
-Files are attached to the run's last answer.
+The bot attaches files to the first part of the final answer. With no text it posts the files alone. With neither text nor files it skips the empty post. Failure notices still appear.
+
+## Limits
 
 | Limit | Default |
 | --- | --- |
@@ -23,8 +25,14 @@ Files are attached to the run's last answer.
 
 Configure these in the workflow's [`files`](../../reference/mattermost.md#workflow-files-max-per-post) mapping. The input batch limit cannot exceed 100 MiB.
 
-Links to messages in another channel or thread are expanded, explicitly adding their content to the agent's context. Defaults are up to 5 links and 20 posts. Configure [`link_expansion.enabled`](../../reference/mattermost.md#workflow-link-expansion-enabled), [`max_links`](../../reference/mattermost.md#workflow-link-expansion-max-links) and [`max_posts`](../../reference/mattermost.md#workflow-link-expansion-max-posts).
+## Context and clarifications
 
-To deliver attachment clarifications to a running agent, supply [`AGENTBOX_API_KEY`](../../reference/mattermost.md#env-agentbox-api-key) to the connector. Without it, file-containing batches wait for the next run. Text clarifications remain immediate. A run accepts up to 32 clarification batches containing files.
+The connector expands links to posts on the same Mattermost server. It includes the linked post even deep in another thread. A link within the current thread does not repeat the conversation. The connector restores a linked file from Mattermost if the sandbox copy is missing or changed. Defaults are up to 5 links and 20 posts. Configure [`link_expansion.enabled`](../../reference/mattermost.md#workflow-link-expansion-enabled), [`max_links`](../../reference/mattermost.md#workflow-link-expansion-max-links) and [`max_posts`](../../reference/mattermost.md#workflow-link-expansion-max-posts).
 
-If a file cannot be read or delivered, check sandbox connectivity to Mattermost, file size and hook results.
+To deliver files to a [running agent](conversation.md), give the connector an [`AGENTBOX_API_KEY`](../../reference/mattermost.md#env-agentbox-api-key). Each run accepts up to 32 batches with files. Without a key or after reaching the limit, the entire batch, including text, waits for the next run. Later messages in the thread wait behind it. Text-only clarifications need no key.
+
+## If a file is missing {#delivery}
+
+Open the [run details](../../web/sessions.md). Check [`before_run`](../../configuration/hooks.md#hook-before-run) for inputs and [`after_run`](../../configuration/hooks.md#hook-after-run) for outputs. Look for the failure stage and cause in the hook output. For example, `stage=bot_verification; HTTPError: HTTP 401` points to the [file service](connect.md) token. For clarification uploads during a run, search the connector logs by run ID.
+
+If only some files were attached, the bot can deliver the rest in a separate post without repeating the answer. If recovery fails, the bot sends the available text and a failure notice.

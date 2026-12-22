@@ -18,7 +18,7 @@ const copy = computed(() => lang.value === 'ru' ? systemsCopy.ru : systemsCopy.e
         <div v-for="group in copy.groups" :key="group.title" class="systems-group">
           <h3>{{ group.title }}</h3>
           <ul>
-            <li v-for="system in group.systems" :key="system.name" :class="system.way">
+            <li v-for="system in group.systems" :key="system.name" :class="system.way === 'prReview' ? 'review' : system.way">
               <img class="home-logo" :src="`/brand/systems/${system.logo}.svg`" alt="" width="32" height="28" loading="lazy">
               <span>{{ system.name }}<small>{{ copy.ways[system.way] }}</small></span>
             </li>

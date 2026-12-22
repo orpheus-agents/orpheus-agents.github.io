@@ -14,7 +14,7 @@ docker compose up -d
 ## Update
 
 1. Set [`draining: true`](../reference/mattermost.md#workflow-draining) on workflows and reload them.
-2. Stop admission from custom connectors. If you use [GitLab review](../integrations/gitlab/operations.md), run `docker compose stop review` in its example directory. Accepted runs continue in Orpheus, and GitLab publication resumes after the connector restarts.
+2. Stop admission from custom connectors. For [GitLab](../integrations/gitlab/operations.md) and [GitHub](../integrations/github/connect.md#results) reviews, run `docker compose stop review` in each deployed example directory. Accepted runs continue in Orpheus.
 3. Wait for active Orpheus work and Mattermost delivery to finish.
 4. Back up the database and configuration.
 5. Check backups of the [encryption keys](backup.md) for session data and service credentials.
@@ -28,7 +28,7 @@ docker compose run --rm migrate
 docker compose up -d --force-recreate api worker mattermost web
 ```
 
-8. Verify [`/ready`](monitoring.md), [`/readyz`](monitoring.md), web sign-in and a test task. Disable draining and resume event admission. Restart the GitLab connector from its example directory with `docker compose up -d review` when used.
+8. Verify [`/ready`](monitoring.md), [`/readyz`](monitoring.md), web sign-in and a test task. Disable draining and resume event admission. Run `docker compose up -d review` in each review directory and verify publication.
 
 A plain `restart` does not apply changed Compose environment settings. Recreate containers instead. When updating a profile or template, account for the [workflow revision](../integrations/mattermost/reload.md).
 

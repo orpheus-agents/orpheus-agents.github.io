@@ -305,6 +305,11 @@
     "GitLab MR review configuration"
   ],
   [
+    "reference/github-review",
+    "Конфигурация ревью GitHub PR",
+    "GitHub PR review configuration"
+  ],
+  [
     "reference/space",
     "Конфигурация Space",
     "Space configuration"

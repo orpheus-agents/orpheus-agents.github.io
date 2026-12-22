@@ -10,7 +10,7 @@ export interface HomeCopy {
     lead: string
     docs: string
     help: string
-    /** Draft of the first message in Telegram. */
+    /** Draft of the first message. */
     message: string
     routes: string
     list: { title: string, text: string, link: string }[]
