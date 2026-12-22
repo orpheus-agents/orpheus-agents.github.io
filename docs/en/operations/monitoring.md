@@ -27,11 +27,35 @@ A healthy process does not confirm model access. Verify that separately with a c
 
 ## Quotas and available resets
 
-Monitor quota windows for global Kimi Coding Plan keys and for Codex and OpenCode Console accounts. The [limits API](../reference/api/get-account-limits.md) and service metrics expose the percentages and reset times that the provider reports. See [account types and windows](../web/limits.md).
+Check the [LLM account card](../web/settings.md#accounts) for remaining capacity. Use [`account_id`](../reference/profiles.md#profile-auth-account-id) to find the account in the [limits API](../reference/api/get-account-limits.md) and [metrics](#service-metrics). Compare percentages for the same quota window.
 
 The [`reset_credits_available`](../reference/api/schema-accountlimititem.md) field contains the available reset count for the whole account: `0` means none are available, while `null` means the count is unknown. Resets belong to the account rather than an individual quota window and are separate from monetary credits. Orpheus reports their count without consuming them.
 
-Codex and OpenCode Console require an active session on the account to update quota observations. Kimi Coding Plan usage can be read with the subscription key independently of a running sandbox. Reading the API or metrics does not refresh the observation or start a sandbox. A snapshot becomes `stale` after five minutes without an update, an unrecovered read failure or a passed window reset time. The last percentages and reset count remain available, but are no longer confirmed as current. [Limit states](../web/limits.md) distinguish fresh, stale and unknown data.
+### Quota windows {#quota-windows}
+
+The provider and [authorization mode](../configuration/authentication.md) determine which quotas appear.
+
+| Account | Quota windows |
+| --- | --- |
+| Codex with account authorization | Provider windows and the available reset count when reported |
+| Global Kimi Coding Plan key (`kimi-code-plan-global`) | Five-hour, weekly, monthly coding and monthly total windows. The card shows each reported window and its reset time |
+| OpenCode Console account with Go | Rolling five-hour, weekly and monthly windows when reported by the workspace |
+| OpenCode Console workspace with credits only | A successful observation can have no windows. Monetary credits are outside the quota display |
+
+Other API keys remain in the catalog without quota windows.
+
+### Data freshness {#quota-states}
+
+| State | Meaning |
+| --- | --- |
+| `fresh` | A current observation is available |
+| `stale` | Saved data is outdated. Check observation time |
+| `unknown` | No successful observation |
+| `unavailable` | Data could not be obtained |
+
+Codex and OpenCode Console require an active session on the account to update quota observations. Kimi Coding Plan usage can be read with the subscription key independently of a running sandbox. Reading the API or metrics does not refresh the observation or start a sandbox. A snapshot becomes `stale` after five minutes without an update, an unrecovered read failure or a passed window reset time. The last percentages and reset count remain available, but are no longer confirmed as current.
+
+Without fresh data, remaining capacity is unknown. Only a current reading confirms a zero balance.
 
 ## HTTP request metrics {#http-metrics}
 

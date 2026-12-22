@@ -165,6 +165,16 @@ for (const lang of ['ru', 'en']) {
     await page.reload()
     await expect(page.locator('h1')).toHaveText('CreateSession')
   })
+  test(`${lang}: previous web guide links open the corresponding section`, async ({ page }) => {
+    for (const [old, target, anchor] of [
+      ['limits', 'settings', 'accounts'],
+      ['history', 'sessions', 'conversation'],
+    ]) {
+      await page.goto(`/${lang}/web/${old}.html`)
+      await expect(page).toHaveURL(`/${lang}/web/${target}.html#${anchor}`)
+      await expect(page.locator(`h2#${anchor}`)).toBeInViewport()
+    }
+  })
   test(`${lang}: nested pages highlight their navigation sections`, async ({ page }, testInfo) => {
     const mobile = testInfo.project.name === 'mobile'
     const guide = lang === 'ru' ? 'Руководство' : 'Guide'
@@ -181,7 +191,9 @@ for (const lang of ['ru', 'en']) {
       ['configuration/secrets', guide],
       ['reference/profiles', guide],
       ['operations/backup', guide],
-      ['web/limits', guide],
+      ['web/overview', guide],
+      ['web/sessions', guide],
+      ['web/settings', guide],
       ['space/overview', guide],
       ['space/setup', guide],
       ['reference/space', guide],

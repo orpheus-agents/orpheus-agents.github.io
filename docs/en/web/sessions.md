@@ -1,10 +1,9 @@
-# Sessions and runs
-
+# Sessions
 In **Sessions**, choose **Current** for unfinished runs or **Past** for finished ones. Sessions with the newest runs appear first. Status and period refer to the latest run. For past sessions, you can specify up to 31 days by the creation time of that run.
 
 [Filters](../reference/api/list-sessions.md) apply together. Enter part of a namespace or model name in any case, select a profile or supply an exact external key. For example, to find [Space](../space/overview.md) sessions whose latest run failed in the last week, choose **Past**, enter `schedule` under Namespace, select the failed status and choose the last 7 days.
 
-Open a session and select a run by number. [**Conversation**](history.md) shows messages and tool calls. [**Broker**](#broker) shows requests to services. The same tab stays open when you switch runs. To share a specific run, click its number and copy the page URL. Your colleague needs web access.
+Open a session and select a run by number. [**Conversation**](#conversation) shows messages and tool calls. [**Broker**](#broker) shows requests to services. The same tab stays open when you switch runs. To share a specific run, click its number and copy the page URL. Your colleague needs web access.
 
 ## Configuration and sandbox {#configuration}
 
@@ -15,6 +14,26 @@ Under **Configuration**, check the session mode, profile, model, [token budget a
 ## Services
 
 Session and run cards show the selected [service codes](../configuration/secrets.md#services). A linked code opens the record selected at admission. File-only and deleted services appear as plain codes. Recreating the same code does not restore the link. Open the [run details](../reference/api/schema-run.md) to see which ENV names Orpheus passed to the agent process and each hook. An empty list means Orpheus passed no variables. “No data” means there is no confirmed record for the process.
+
+## Conversation {#conversation}
+
+Use the run history to trace an answer or locate a failed step.
+
+| Item | Inspect |
+| --- | --- |
+| User message | Task text and supplied context |
+| Agent message | Progress explanation or final answer |
+| Tool call | Arguments, command, result and exit code |
+| Hook | Data preparation or result publication |
+| **Context compacted** | The agent shortened its working context. Saved history remains available. The time shows when Orpheus [recorded the compaction](../reference/api/schema-compaction.md) |
+
+Tool inputs appear before the call completes. Expand the output separately. Large messages and results may need expansion. Truncated output is marked explicitly.
+
+If the agent produced an answer but delivery failed, inspect [`after_run`](../configuration/hooks.md#hook-after-run). If the agent never started, inspect workspace preparation and [`before_run`](../configuration/hooks.md#hook-before-run).
+
+On the **Conversation** tab, select **Load next messages** to continue reading. If earlier entries have scrolled out of the displayed window, refresh the history on this tab to return to the start of the run. Markdown images appear as links to avoid automatic requests to external servers.
+
+[History and events via API](../integrations/custom/results.md#history) · [Troubleshooting](../operations/troubleshooting.md)
 
 ## Broker requests {#broker}
 

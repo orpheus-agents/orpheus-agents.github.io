@@ -8,7 +8,11 @@ The template, profile and account lists show only active records by default. To 
 
 ## LLM accounts {#accounts}
 
-Choose the identity the agent uses to access the model. Select **Add account** and [configure authentication](../configuration/authentication.md). Before disabling an account, check its card for linked profiles. They share the account and its [quotas](limits.md).
+Select **Add account** and [configure authentication](../configuration/authentication.md). The card shows the name, harness, authentication mode, status and linked profiles. Open it to rename the account, update credentials, enable, disable or delete the account.
+
+Before disabling an account, check the linked profiles. They all use the same identity to access the model and share its quotas.
+
+The large percentage in each [quota window](../operations/monitoring.md#quota-windows) shows how much remains. If usage exceeds 100%, the card also shows the usage percentage. Check the reset time for each window and the [freshness indicator](../operations/monitoring.md#quota-states) in the corner of the card. Opening the page leaves paused sandboxes asleep. The [session budget](../configuration/limits.md) is independent of account quotas.
 
 ## Profiles {#profiles}
 
