@@ -21,7 +21,7 @@ curl -N "http://localhost:8000/api/v1/sessions/$SESSION_ID/events/stream" \
 
 Читайте [страницы истории](../../reference/api/schema-historypage.md) по `next_cursor` до `null`. Чтобы получить только один запуск, задайте [`run_id`](../../reference/api/get-history.md). Обновления доступны по SSE и через [HTTP](../../reference/api/get-events.md). Поток относится ко всей сессии, поэтому для одного запуска проверяйте его ID в данных события.
 
-1. Обрабатывайте [`message.updated`](../../reference/api/schema-messageevent.md), [`tool_call.updated`](../../reference/api/schema-toolcallevent.md) и [`compaction.updated`](../../reference/api/schema-compactionevent.md). Последнее событие отмечает [сжатие контекста](../../web/history.md).
+1. Обрабатывайте [`message.updated`](../../reference/api/schema-messageevent.md), [`tool_call.updated`](../../reference/api/schema-toolcallevent.md) и [`compaction.updated`](../../reference/api/schema-compactionevent.md). Последнее событие отмечает [сжатие контекста](../../web/sessions.md#conversation).
 2. По `data.id` добавьте или замените запись. Если после обновления пришла страница снимка со старой версией, сохраните новую. ID самого события нужен для продолжения потока.
 3. Сортируйте записи по [`sort_key`](../../reference/api/schema-historysortkey.md) как строки ASCII по возрастанию. При уточнении позиции ключ может измениться. Например, отметка сжатия может переместиться между сообщениями.
 

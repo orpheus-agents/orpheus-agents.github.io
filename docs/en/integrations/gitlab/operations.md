@@ -2,7 +2,7 @@
 
 ## Read the result
 
-The connector publishes confirmed findings in MR discussions and a completion note. Review the full [session history](../../web/history.md) to inspect the agent's checks, tool output and hook errors. The agent's final response is part of that history, not a comment automatically copied to GitLab.
+The connector publishes confirmed findings in MR discussions and a completion note. Review the full [session history](../../web/sessions.md#conversation) to inspect the agent's checks, tool output and hook errors. The agent's final response is part of that history, not a comment automatically copied to GitLab.
 
 On later reviews, the connector can update its own discussions, resolve addressed findings and report recurring problems. It leaves human discussions and other reviewers unchanged.
 

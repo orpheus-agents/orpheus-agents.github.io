@@ -43,7 +43,7 @@ Open **Edit authorization** to load or replace the file. This action reveals its
 
 Orpheus synchronizes refreshed tokens back to S3. A replacement agent process reads the current file. A process that is already running does not automatically reload a manual replacement. The account identity in existing sessions stays fixed when a profile is moved to another account.
 
-You can delete an account only when no profile or session references it. Deletion removes its database record and API-key secret, but leaves its S3 file. [Account cards and quotas](../web/limits.md).
+You can delete an account only when no profile or session references it. Deletion removes its database record and API-key secret, but leaves its S3 file. [Account cards and quotas](../web/settings.md#accounts).
 
 ## Network proxy {#network-proxy}
 

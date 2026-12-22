@@ -191,23 +191,13 @@
   ],
   [
     "web/sessions",
-    "Сессии и запуски",
-    "Sessions and runs"
-  ],
-  [
-    "web/history",
-    "Сообщения, инструменты и хуки",
-    "Messages, tools and hooks"
+    "Сессии",
+    "Sessions"
   ],
   [
     "web/settings",
     "Настройки",
     "Settings"
-  ],
-  [
-    "web/limits",
-    "LLM-аккаунты и лимиты",
-    "LLM accounts and quotas"
   ],
   [
     "space/overview",
