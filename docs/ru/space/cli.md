@@ -29,7 +29,9 @@ ORPHEUS_SPACE_HOST=https://space.example.com
 ORPHEUS_SPACE_API_KEY=<space-api-key>
 ```
 
-В [настройках сервиса](../configuration/secrets.md#services) укажите адрес Space без `/api/v1`. Свяжите `ORPHEUS_SPACE_HOST` с адресом сервиса. В разделе **Учётные данные** укажите имя ENV `ORPHEUS_SPACE_API_KEY` и один из [`PUBLIC_API_KEYS`](../reference/space.md#access) Space. Для [доступа через брокер](../configuration/secrets.md#broker) выберите **Bearer**. CLI получит адрес брокера и токен сессии. Выберите сервис, если агенту нужны права ключа на работу с заданиями.
+В [настройках сервиса](../configuration/secrets.md#services) выберите **Напрямую** и укажите адрес Space без `/api/v1`. Свяжите `ORPHEUS_SPACE_HOST` с адресом сервиса. В разделе **Учётные данные** укажите имя ENV `ORPHEUS_SPACE_API_KEY` и один из [`PUBLIC_API_KEYS`](../reference/space.md#access) Space.
+
+Если [брокер настроен](../configuration/secrets.md#broker), можно выбрать **Брокер** и авторизацию **Bearer**. CLI получит адрес брокера и токен сессии. Выберите сервис, если агенту нужны права ключа на работу с заданиями.
 
 ## Проверка
 

@@ -4,7 +4,9 @@
 
 Open **Settings → Services → Add service** or use [POST /api/v1/services](../reference/api/create-service.md). Orpheus stores service settings and encrypted secrets in PostgreSQL. Workflows and Space schedules select services by code. Choose a stable code matching `[a-z][a-z0-9_-]{0,63}`. The code is fixed after creation. Orpheus assigns the UUID.
 
-New services default to [**Broker**](#broker). In this example the Helpdesk client receives a permanent key. Enter a name, the code `helpdesk`, a description and the endpoint `https://helpdesk.example.com`. Choose **Direct** delivery.
+The Web form defaults to [**Broker**](#broker). In an API request, set [`delivery`](../reference/api/schema-createservice.md) explicitly to `direct` or `broker`.
+
+In this example the Helpdesk client receives a permanent key. Enter a name, the code `helpdesk`, a description and the endpoint `https://helpdesk.example.com`. Choose **Direct** delivery.
 
 | Section | Setting | What the client receives |
 | --- | --- | --- |
@@ -92,7 +94,9 @@ When [updating via API](../reference/api/update-service.md), each supplied map e
 
 Each new process uses the current settings for its codes. A running direct client keeps its environment. A broker client uses the updated upstream key on its next request. [Deleting the service](../reference/api/delete-service.md) interrupts broker access for existing tokens.
 
-Before deleting a service, remove its code from workflows, file hook settings and Space schedules. Recreating the same code assigns a new UUID. Requests with the old broker tokens return `403`.
+Before deleting a service, remove its code from workflows, file hook settings and Space schedules. Wait for queued and active runs and their hooks to finish. Include [pending Mattermost submissions](../integrations/mattermost/reload.md) that retry with the original workflow.
+
+Recreating the same code assigns a new UUID. Requests with the old broker tokens return `403`.
 
 To start the agent with a new environment, create a new session. In Mattermost, increase the workflow's [`revision`](../integrations/mattermost/reload.md). In Space, [reset context](../space/schedules.md) for a schedule that reuses its session. Changing selected service codes also starts fresh context on the next eligible execution.
 
