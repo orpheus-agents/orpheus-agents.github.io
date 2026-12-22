@@ -6,6 +6,12 @@ In **Sessions**, choose **Current** for unfinished runs or **Past** for finished
 
 Open a session and select a run by number. [**Conversation**](history.md) shows messages and tool calls. [**Broker**](#broker) shows requests to services. The same tab stays open when you switch runs. To share a specific run, click its number and copy the page URL. Your colleague needs web access.
 
+## Configuration and sandbox {#configuration}
+
+Under **Configuration**, check the session mode, profile, model, [token budget and run timeout](../configuration/limits.md). Select **View configuration** to see the [session settings](../reference/api/schema-configuration.md) as JSON.
+
+**Sandbox** shows the state, template, sandbox ID and workspace. If the agent used an unexpected model or lacked a tool, compare the profile and template with the [current settings](settings.md). Editing a profile leaves existing sessions unchanged.
+
 ## Services
 
 Session and run cards show the selected [service codes](../configuration/secrets.md#services). A linked code opens the record selected at admission. File-only and deleted services appear as plain codes. Recreating the same code does not restore the link. Open the [run details](../reference/api/schema-run.md) to see which ENV names Orpheus passed to the agent process and each hook. An empty list means Orpheus passed no variables. “No data” means there is no confirmed record for the process.

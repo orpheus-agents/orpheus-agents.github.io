@@ -186,8 +186,8 @@
   ],
   [
     "web/overview",
-    "Обзор активности",
-    "Activity overview"
+    "Аналитика",
+    "Analytics"
   ],
   [
     "web/sessions",
@@ -200,9 +200,14 @@
     "Messages, tools and hooks"
   ],
   [
+    "web/settings",
+    "Настройки",
+    "Settings"
+  ],
+  [
     "web/limits",
     "LLM-аккаунты и лимиты",
-    "LLM accounts and limits"
+    "LLM accounts and quotas"
   ],
   [
     "space/overview",
