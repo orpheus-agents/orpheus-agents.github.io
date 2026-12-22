@@ -1,6 +1,6 @@
 # Conversations and commands
 
-Each private chat, group and topic has its own current conversation. Group participants share it. In private, send the task directly. In a group, mention the bot or reply to one of its messages, including a progress comment.
+Each private chat, group and topic has its own current conversation. Group participants share it. In private, send the task directly. In a group, reply to any bot message, including a progress comment. Before using an `@mention`, [check Privacy Mode](workflow.md#privacy). A non-admin bot in this mode may miss the message.
 
 ## Discuss a task with colleagues {#discussion}
 
@@ -8,7 +8,7 @@ Each private chat, group and topic has its own current conversation. Group parti
 2. Send “@YourBot, build a timeline”. The agent receives the request and as much of the visible discussion as fits the [context budget](../../reference/telegram.md#workflow-initial-context-token-budget).
 3. Keep discussing details. The next time you address the bot it includes the intervening messages. You can start a new message without replying to a previous one. If the agent is still working, it may receive the follow-up in the same run.
 
-If a reply to the bot starts with a colleague’s mention, it stays in the discussion unless you explicitly mention the bot too. With [names configured](../../reference/telegram.md#workflow-trigger-names), you can start the first line with “Orpheus, …”. Mentions in quotes and code do not invoke the agent. [Check message visibility](workflow.md#privacy).
+If a reply to the bot starts with a colleague’s mention, it stays in the discussion unless you explicitly mention the bot too. With [names configured](../../reference/telegram.md#workflow-trigger-names), you can start the first line with “Orpheus, …”. Mentions in quotes and code do not invoke the agent.
 
 Edits count until the request is first sent to Orpheus. After that, send a separate follow-up. For forwarded messages, permissions apply to the person forwarding the message.
 

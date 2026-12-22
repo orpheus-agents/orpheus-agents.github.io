@@ -57,6 +57,8 @@ The preview binds to `127.0.0.1`. Production assets are in `docs/.vitepress/dist
 - `examples/helpdesk/` contains short illustrative Python scripts, not a production connector. Adapt the hypothetical helpdesk API before use.
 - `api/openapi.yaml` and `api/space.openapi.yaml` are the reviewed Orpheus and Space contracts. `api/upstream.json` records released revisions and checksums. The corresponding `translations.ru.json` and `space.translations.ru.json` translate descriptions. Literal JSON Schema retains the original contracts.
 
+In Compose examples, check readiness over the transport the dependent service uses. For PostgreSQL migrations over TCP, use `pg_isready -h 127.0.0.1` to avoid accepting the temporary socket-only server during initialization.
+
 Update both languages together. Use links to AgentBox for its own procedures. Keep public documentation focused on existing behavior and user tasks. Follow [AGENTS.md](AGENTS.md).
 
 ## Project site
@@ -127,7 +129,7 @@ Every system in `systems.ts` carries a label with the ready way to connect. Chec
 | MCP | Bitrix24 | [Bitrix24 MCP](https://mcp.bitrix24.ru/) |
 | MCP | Yandex Tracker | [MCP Hub templates of Yandex AI Studio](https://aistudio.yandex.ru/docs/ru/ai-studio/concepts/mcp-hub/templates.html) |
 | Community MCP | RetailCRM, amoCRM, 1C, YCLIENTS | Servers by community authors. The vendors publish none |
-| Bot API | Telegram, Yandex Messenger, MAX | [Telegram](https://core.telegram.org/bots/api), [Yandex Messenger](https://yandex.ru/dev/messenger/doc/ru/), [MAX](https://dev.max.ru/docs-api) |
+| Bot API | Yandex Messenger, MAX | [Yandex Messenger](https://yandex.ru/dev/messenger/doc/ru/), [MAX](https://dev.max.ru/docs-api) |
 
 ## Update the API reference
 

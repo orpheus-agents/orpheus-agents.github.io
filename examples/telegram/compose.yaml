@@ -10,7 +10,7 @@ services:
     volumes:
       - telegram-data:/var/lib/postgresql/data
     healthcheck:
-      test: [CMD, pg_isready, -U, telegram, -d, telegram]
+      test: [CMD, pg_isready, -h, 127.0.0.1, -U, telegram, -d, telegram]
       interval: 5s
       timeout: 5s
       retries: 12

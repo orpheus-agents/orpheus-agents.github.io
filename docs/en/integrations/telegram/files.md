@@ -1,6 +1,6 @@
 # Incoming files
 
-Send a document, photo, audio or video. In a group, include the bot mention and task in the caption, for example “@YourBot, compare the figures in these screenshots”. The connector groups files from one album. Attach or forward the file itself. A reply quote only describes the attachment.
+Send a document, photo, audio or video. In a group, [check Privacy Mode](workflow.md#privacy) first so the bot receives mentions. Include the bot mention and task in the caption, for example “@YourBot, compare the figures in these screenshots”. The connector groups files from one album. Attach or forward the file itself. A reply quote only describes the attachment.
 
 Audio and video arrive as files without transcription. Provide analysis tools in the [template](../../configuration/templates.md). Voice messages and video notes do not start a run. Answers arrive as text. To share a generated file, give the agent a publishing tool and ask for a link.
 

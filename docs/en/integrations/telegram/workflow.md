@@ -54,7 +54,7 @@ The `chat_id` and `topic_id` pair takes priority. A denial in the topic cannot f
 
 ## Control which messages the bot sees {#privacy}
 
-For full discussion context, disable [Privacy Mode](https://core.telegram.org/bots/features#privacy-mode) in BotFather and add the bot to the group again. With privacy enabled it receives addressed commands and replies to its own messages, but may miss ordinary discussion and calls by name.
+To receive ordinary `@mentions` and the full discussion, disable [Privacy Mode](https://core.telegram.org/bots/features#privacy-mode) in BotFather and add the bot to the group again. With privacy enabled a non-admin bot receives addressed commands and replies to its own messages, but may miss ordinary discussion and calls by name.
 
 To receive ordinary messages from other bots, enable [Bot-to-Bot Communication Mode](https://core.telegram.org/bots/features#bot-to-bot-communication) and either disable Privacy Mode or make the bot a group administrator. Then [assign roles](../../reference/telegram.md#workflow-trigger-bot-ids). For example, a monitoring bot can trigger an investigation while a deployment bot only supplies release context.
 

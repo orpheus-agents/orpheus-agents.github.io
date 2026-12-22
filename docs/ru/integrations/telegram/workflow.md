@@ -54,7 +54,7 @@ Summarize the incident timeline. Separate observations from hypotheses.
 
 ## Настройте видимость сообщений {#privacy}
 
-Для полного контекста отключите [Privacy Mode](https://core.telegram.org/bots/features#privacy-mode) у BotFather и заново добавьте бота в группу. При включённом режиме бот получает адресованные ему команды и ответы на его сообщения, но может пропустить обычное обсуждение и обращение по имени.
+Чтобы бот видел обычные `@упоминания` и обсуждение целиком, отключите [Privacy Mode](https://core.telegram.org/bots/features#privacy-mode) у BotFather и заново добавьте бота в группу. При включённом режиме бот без прав администратора получает адресованные ему команды и ответы на его сообщения, но может пропустить обычное обсуждение и обращение по имени.
 
 Для обычных сообщений других ботов включите [Bot-to-Bot Communication Mode](https://core.telegram.org/bots/features#bot-to-bot-communication) и отключите Privacy Mode либо назначьте бота администратором группы. Затем [разделите роли](../../reference/telegram.md#workflow-trigger-bot-ids). Например, бот мониторинга может запустить разбор, а бот деплоя только добавляет сведения о релизах.
 
