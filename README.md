@@ -9,7 +9,7 @@
 
 # Orpheus documentation
 
-Bilingual documentation for the company AI agent platform, built with VitePress. It covers evaluation, deployment, agent configuration, Mattermost, GitLab MR and GitHub PR review, custom integrations, web inspection, Space schedules and operations. The helpdesk guide demonstrates direct agent publication and Markdown delivery through `after_run`.
+Bilingual documentation for the company AI agent platform, built with VitePress. It covers evaluation, deployment, agent configuration, Mattermost, Telegram, GitLab MR and GitHub PR review, custom integrations, web inspection, Space schedules and operations. The helpdesk guide demonstrates direct agent publication and Markdown delivery through `after_run`.
 
 ## Work locally
 
@@ -51,10 +51,13 @@ The preview binds to `127.0.0.1`. Production assets are in `docs/.vitepress/dist
 - `docs/.vitepress/theme/` extends VitePress with the Orpheus visual identity. Brand assets come from Orpheus Web. The bundled fonts are distributed under their included SIL OFL licenses.
 - `docs/.vitepress/theme/home/` is the project site shown on the home pages. See [Project site](#project-site).
 - `examples/quickstart/` contains the minimal runnable deployment.
+- `examples/telegram/` connects a Telegram bot to an existing Orpheus installation and runs its own PostgreSQL database.
 - `examples/gitlab-review/` contains a connector deployment and a project-specific review workflow.
 - `examples/space/` contains a separate Space deployment and a paused schedule payload.
 - `examples/helpdesk/` contains short illustrative Python scripts, not a production connector. Adapt the hypothetical helpdesk API before use.
 - `api/openapi.yaml` and `api/space.openapi.yaml` are the reviewed Orpheus and Space contracts. `api/upstream.json` records released revisions and checksums. The corresponding `translations.ru.json` and `space.translations.ru.json` translate descriptions. Literal JSON Schema retains the original contracts.
+
+In Compose examples, check readiness over the transport the dependent service uses. For PostgreSQL migrations over TCP, use `pg_isready -h 127.0.0.1` to avoid accepting the temporary socket-only server during initialization.
 
 Update both languages together. Use links to AgentBox for its own procedures. Keep public documentation focused on existing behavior and user tasks. Follow [AGENTS.md](AGENTS.md).
 
@@ -117,6 +120,7 @@ Every system in `systems.ts` carries a label with the ready way to connect. Chec
 | Label | Systems | Source |
 | --- | --- | --- |
 | Ready-made connector | Mattermost | [orpheus-mattermost](https://github.com/orpheus-agents/orpheus-mattermost) |
+| Ready-made connector | Telegram | [orpheus-telegram](https://github.com/orpheus-agents/orpheus-telegram) |
 | CLI | Redmine | [muxx/redmine-cli](https://github.com/muxx/redmine-cli) |
 | MR review, CLI and MCP | GitLab | [Orpheus connector](https://github.com/orpheus-agents/orpheus-gitlab-mr-review), [glab](https://docs.gitlab.com/cli/), [GitLab MCP server](https://docs.gitlab.com/user/model_context_protocol/mcp_server/) |
 | PR review, CLI and MCP | GitHub | [Orpheus connector](https://github.com/orpheus-agents/orpheus-github-pr-review), [gh](https://cli.github.com), [github-mcp-server](https://github.com/github/github-mcp-server) |
@@ -125,7 +129,7 @@ Every system in `systems.ts` carries a label with the ready way to connect. Chec
 | MCP | Bitrix24 | [Bitrix24 MCP](https://mcp.bitrix24.ru/) |
 | MCP | Yandex Tracker | [MCP Hub templates of Yandex AI Studio](https://aistudio.yandex.ru/docs/ru/ai-studio/concepts/mcp-hub/templates.html) |
 | Community MCP | RetailCRM, amoCRM, 1C, YCLIENTS | Servers by community authors. The vendors publish none |
-| Bot API | Telegram, Yandex Messenger, MAX | [Telegram](https://core.telegram.org/bots/api), [Yandex Messenger](https://yandex.ru/dev/messenger/doc/ru/), [MAX](https://dev.max.ru/docs-api) |
+| Bot API | Yandex Messenger, MAX | [Yandex Messenger](https://yandex.ru/dev/messenger/doc/ru/), [MAX](https://dev.max.ru/docs-api) |
 
 ## Update the API reference
 

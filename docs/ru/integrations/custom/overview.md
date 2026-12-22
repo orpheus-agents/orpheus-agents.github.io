@@ -1,6 +1,6 @@
 # Подключение своей системы
 
-Для чата подключите [Mattermost](../mattermost/connect.md), для ревью кода — [GitLab](../gitlab/connect.md) или [GitHub](../github/connect.md). Для задач по расписанию используйте [Space](../../space/overview.md).
+Для чата подключите [Mattermost](../mattermost/connect.md) или [Telegram](../telegram/connect.md), для ревью кода — [GitLab](../gitlab/connect.md) или [GitHub](../github/connect.md). Для задач по расписанию используйте [Space](../../space/overview.md).
 
 Коннектор переводит события вашей системы в задачи для Orpheus. Он может быть небольшим сервисом, обработчиком webhook или периодическим заданием.
 

@@ -1,5 +1,5 @@
 // Systems of a company that connect to Orpheus. A label names the ready way to connect.
-// Mattermost, GitLab MR review and GitHub PR review have Orpheus connectors. A command line tool or an MCP server gives
+// Mattermost, Telegram, GitLab MR review and GitHub PR review have Orpheus connectors. A command line tool or an MCP server gives
 // an agent access to a system. Messengers offer a Bot API for a connector of your own.
 // Any other system connects through the HTTP API. Logos are files in /brand/systems.
 
@@ -10,6 +10,7 @@ export interface System {
   name: string
   logo: string
   way: Way
+  guide?: string
 }
 
 export interface Group {
@@ -41,8 +42,8 @@ const groups = (names: Names): Group[] => [
   {
     title: names.messengers,
     systems: [
-      { name: 'Mattermost', logo: 'mattermost', way: 'connector' },
-      { name: 'Telegram', logo: 'telegram', way: 'bot' },
+      { name: 'Mattermost', logo: 'mattermost', way: 'connector', guide: '/integrations/mattermost/connect' },
+      { name: 'Telegram', logo: 'telegram', way: 'connector', guide: '/integrations/telegram/connect' },
       { name: names.yandexMessenger, logo: 'yandex-messenger', way: 'bot' },
       { name: 'MAX', logo: 'max', way: 'bot' },
     ],

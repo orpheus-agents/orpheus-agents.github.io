@@ -10,7 +10,7 @@
 Не отправляй сообщение клиенту и не меняй статус тикета.
 ```
 
-Общие инструкции можно задать строкой [`instructions`](../reference/profiles.md#profile-instructions) в профиле. В API поле [`configuration.agent.instructions`](../reference/api/create-session.md) заменяет инструкции профиля, если передано. В Mattermost тело Markdown-файла workflow передаётся как инструкции: включайте в него все правила, необходимые этому помощнику.
+Общие инструкции можно задать строкой [`instructions`](../reference/profiles.md#profile-instructions) в профиле. В API поле [`configuration.agent.instructions`](../reference/api/create-session.md) заменяет инструкции профиля, если передано. В Mattermost и [Telegram](../integrations/telegram/workflow.md) тело Markdown-файла workflow заменяет инструкции профиля. Поэтому включайте в него все правила, необходимые этому помощнику.
 
 ## Что включить
 

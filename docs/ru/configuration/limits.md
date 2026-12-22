@@ -17,7 +17,7 @@
 }
 ```
 
-Это значение [`configuration.limits`](../reference/api/create-session.md). В Mattermost аналогичные поля задаются в workflow. [`max_concurrent_runs`](../reference/mattermost.md#workflow-max-concurrent-runs) дополнительно ограничивает одновременную работу конкретного workflow.
+Это значение [`configuration.limits`](../reference/api/create-session.md). В Mattermost и [Telegram](../reference/telegram.md#limits) аналогичные поля задаются в workflow. [`max_concurrent_runs`](../reference/mattermost.md#workflow-max-concurrent-runs) дополнительно ограничивает одновременную работу конкретного workflow.
 
 При исчерпании глобальной ёмкости новый запрос получает `503 capacity_exhausted`. Коннектор должен повторить его позже с тем же ключом идемпотентности. Бюджет токенов измеряется по отчётам агента, поэтому не служит точным денежным лимитом. Исчерпанная сессия не принимает новые запуски.
 

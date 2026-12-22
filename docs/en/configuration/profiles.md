@@ -22,6 +22,6 @@ The list supports search, activity filters and pagination. Open a profile to edi
 
 To balance spending or quotas, select another account using the same harness. New sessions use the new account. Existing sessions retain their account and execution settings, including model and instructions. Changes take effect without restarting API or worker.
 
-A deleted profile no longer admits new sessions. Existing sessions remain available. In [Mattermost](../integrations/mattermost/reload.md), use a deliberate workflow revision change to start new conversations with updated settings. In [Space](../space/schedules.md#pausing), reset reusable context when the next run should use a new session.
+A deleted profile no longer admits new sessions. Existing sessions remain available. In [Mattermost](../integrations/mattermost/reload.md), use a deliberate workflow revision change to start new conversations with updated settings. In Telegram, send [`/new`](../integrations/telegram/conversation.md#commands). In [Space](../space/schedules.md#pausing), reset reusable context when the next run should use a new session.
 
 Use [`orpheus.toml`](../reference/profiles.md#store-access) for credential stores. Manage accounts, profiles and [services](secrets.md#services) in Web.

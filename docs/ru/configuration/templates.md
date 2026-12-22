@@ -4,8 +4,9 @@
 
 1. Опишите и соберите окружение по [инструкции AgentBox](https://docs.agentbox.ru/ru/templates/).
 2. Для аккаунтов Codex установите Codex CLI, для OpenCode — OpenCode 2.3.2 и Python 3. Новую версию OpenCode проверьте в отдельной песочнице перед обновлением шаблона workflow. Добавьте инструменты для ваших workflow. Если OpenCode использует собственного провайдера, настройте ID интеграции и модели в шаблоне. Для Mattermost также нужны Linux и Python 3.9 или новее. Скрипты работы с вложениями коннектор устанавливает сам.
+   Для [Telegram](../integrations/telegram/connect.md#bot) нужны Linux, Python 3 и доступ к Telegram Bot API.
 3. Зарегистрируйте шаблон в Orpheus по инструкции ниже.
-4. Укажите точное имя из каталога в [`configuration.sandbox.template`](../reference/api/create-session.md), поле [`sandbox_template`](../reference/mattermost.md#workflow-sandbox-template) workflow Mattermost или [задании Space](../space/schedules.md).
+4. Укажите точное имя из каталога в [`configuration.sandbox.template`](../reference/api/create-session.md), поле [`sandbox_template`](../reference/mattermost.md#workflow-sandbox-template) workflow Mattermost, [`sandbox_template` в Telegram](../reference/telegram.md#workflow-sandbox-template) или [задании Space](../space/schedules.md).
 5. Создайте новую сессию и проверьте доступность инструментов.
 
 ## Регистрация шаблона {#register}

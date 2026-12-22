@@ -1,0 +1,43 @@
+name: orpheus-telegram
+
+services:
+  telegram-db:
+    image: postgres:16.10
+    environment:
+      POSTGRES_DB: telegram
+      POSTGRES_USER: telegram
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set a hex password in .env}
+    volumes:
+      - telegram-data:/var/lib/postgresql/data
+    healthcheck:
+      test: [CMD, pg_isready, -h, 127.0.0.1, -U, telegram, -d, telegram]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+    restart: unless-stopped
+
+  telegram:
+    image: retailcrm/orpheus-telegram:0.2.0
+    environment:
+      DATABASE_URL: postgres://telegram:${POSTGRES_PASSWORD:?Set a hex password in .env}@telegram-db:5432/telegram
+      ORPHEUS_BASE_URL: ${ORPHEUS_BASE_URL:?Set ORPHEUS_BASE_URL in .env}
+      ORPHEUS_API_KEY: ${ORPHEUS_API_KEY:?Set ORPHEUS_API_KEY in .env}
+      TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN:?Set TELEGRAM_BOT_TOKEN in .env}
+      TELEGRAM_LANGUAGE: ${TELEGRAM_LANGUAGE:-en}
+      WORKFLOWS_DIR: /app/workflows
+      # Uncomment for attachment imports during active runs.
+      # AGENTBOX_API_KEY: ${AGENTBOX_API_KEY:-}
+      # AGENTBOX_API_URL: ${AGENTBOX_API_URL:-}
+      TELEGRAM_PROXY_URL: ${TELEGRAM_PROXY_URL:-}
+      LOG_LEVEL: ${LOG_LEVEL:-info}
+    volumes:
+      - ./workflows:/app/workflows:ro
+    ports:
+      - 127.0.0.1:8082:8080
+    depends_on:
+      telegram-db:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  telegram-data:

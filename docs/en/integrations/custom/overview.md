@@ -1,6 +1,6 @@
 # Connect your own system
 
-Connect [Mattermost](../mattermost/connect.md) for chat, [GitLab](../gitlab/connect.md) or [GitHub](../github/connect.md) for code review, and [Space](../../space/overview.md) for scheduled tasks.
+Connect [Mattermost](../mattermost/connect.md) or [Telegram](../telegram/connect.md) for chat, [GitLab](../gitlab/connect.md) or [GitHub](../github/connect.md) for code review, and [Space](../../space/overview.md) for scheduled tasks.
 
 A connector turns events from your system into Orpheus assignments. It can be a small service, webhook handler or scheduled job.
 

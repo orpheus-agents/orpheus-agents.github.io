@@ -2,6 +2,8 @@
 
 For a single server, use the [quick-start Compose stack](../getting-started/launch.md). It runs PostgreSQL, migrations, API, worker, Mattermost connector and web interface. For a cluster, see [Deploy on Kubernetes](kubernetes.md).
 
+For [Telegram](../integrations/telegram/connect.md#compose), start the separate Compose project. Allow outbound access to the Telegram Bot API from the connector and sandboxes.
+
 ## Prepare the server
 
 1. Install Docker Engine, Compose and Git.

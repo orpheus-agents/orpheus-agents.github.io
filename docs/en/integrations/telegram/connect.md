@@ -1,0 +1,65 @@
+# Connect a bot
+
+The bot answers in private chats, groups and individual topics. The connector polls Telegram for messages. It needs no public endpoint.
+
+## Prepare the bot and agent {#bot}
+
+1. Send `/newbot` to [@BotFather](https://t.me/BotFather). Save the token. Make sure the bot has no active webhook and no other application polls it.
+2. Check the [profile](../../configuration/profiles.md) and [template](../../configuration/templates.md) in your running installation of Orpheus 0.24.0 or later. The example uses the `default` profile and the `codex` template with Linux and Python 3. The sandbox needs access to `https://api.telegram.org`.
+3. Open [Settings → Services](../../configuration/secrets.md#services). Create a direct service with code `telegram`, a name and a description. Configure the fields below. The sandbox verifies the bot on every run, even for text-only requests.
+
+| Service field | Variable in the sandbox | Value |
+| --- | --- | --- |
+| Endpoint | `TELEGRAM_BOT_API_URL` | `https://api.telegram.org` |
+| Credential `bot` | `TELEGRAM_BOT_TOKEN` | Token from BotFather |
+
+Create a separate service per bot. Set its code in [`files.service`](../../reference/telegram.md#workflow-files-service). Keep this code out of the agent's [`services`](../../reference/telegram.md#workflow-services). Restrict who can select services in other integrations. The bot token allows sending messages as the bot.
+
+## Configure Docker Compose {#compose}
+
+Open the [example](https://github.com/orpheus-agents/orpheus-agents.github.io/tree/main/examples/telegram) in a local copy of the documentation repository. If you already have a copy, open `examples/telegram` and skip the first command block. Run the remaining commands there.
+
+```sh
+git clone https://github.com/orpheus-agents/orpheus-agents.github.io.git
+cd orpheus-agents.github.io/examples/telegram
+```
+
+```sh
+(umask 077 && cp -n .env.example .env)
+mkdir -p workflows
+cp -n assistant.md.example workflows/assistant.md
+chmod a+rx workflows
+chmod a+r workflows/assistant.md
+openssl rand -hex 24
+```
+
+Fill in `.env`. Use the password from the last command for the separate PostgreSQL database that Compose starts. Back it up with your settings. Keep tokens in the private `.env` file and your secret store.
+
+| Variable | Value |
+| --- | --- |
+| `POSTGRES_PASSWORD` | Generated hexadecimal password |
+| [`ORPHEUS_BASE_URL`](../../reference/telegram.md#env-orpheus-base-url) | Orpheus API URL reachable from the container. Use HTTPS outside trusted networks |
+| [`ORPHEUS_API_KEY`](../../reference/telegram.md#env-orpheus-api-key) | A key from the [API key list](../../reference/environment.md#env-public-api-keys) |
+| [`TELEGRAM_BOT_TOKEN`](../../reference/telegram.md#env-telegram-bot-token) | Same token as in the `telegram` service |
+| [`TELEGRAM_LANGUAGE`](../../reference/telegram.md#env-telegram-language) | `en` for English or `ru` for Russian connector messages |
+
+If the [Compose quick start](../../getting-started/launch.md) is running on this host, copy the key from `examples/quickstart/.env`. Set `ORPHEUS_BASE_URL=http://api:8000` and add `COMPOSE_FILE=compose.yaml:compose.quickstart.yaml` to `examples/telegram/.env`. The second file joins the connector to the quick-start network. On Windows separate the file names with a semicolon.
+
+## Test the connection {#start}
+
+```sh
+docker compose config --quiet
+docker compose up -d --wait telegram-db
+docker compose run --rm --no-deps telegram migrate up
+docker compose run --rm --no-deps telegram validate
+docker compose up -d --wait telegram
+curl -fsS http://localhost:8082/readyz
+```
+
+`validate` checks configuration, routes, the token and webhook status through the Telegram API. To test the connection to Orpheus, send your first task.
+
+1. Send `/id` in a private chat. It is the only command available without agent access.
+2. In `workflows/assistant.md` replace `allowed_user_ids: []` with `allowed_user_ids: [123456789]` using your numeric ID. [Apply the workflow](operations.md#reload).
+3. Send “Reply with the single word ready”. Check the reply in Telegram and the run under the `telegram` namespace in the [web interface](../../web/overview.md).
+
+Next, [connect a group or topic](workflow.md) and check who can invoke the agent.

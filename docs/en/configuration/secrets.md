@@ -45,7 +45,7 @@ This JSON is the value of [`configuration.sandbox`](../reference/api/create-sess
 
 [GET /api/v1/services](../reference/api/get-services.md) lists database services by code, including UUID, delivery, broker settings and client ENV names. Send unique codes. An unknown code returns `422 unknown_service`. [Session](../reference/api/get-session.md) and [run](../reference/api/get-run.md) responses return [references](../reference/api/schema-serviceref.md) with the code and the database UUID recorded at admission. A missing or deleted link has `id: null`.
 
-List codes in the `services` field of a [Mattermost](../reference/mattermost.md#workflow-services), [GitLab](../reference/gitlab-review.md#workflow-services) or [GitHub](../reference/github-review.md#workflow-services) workflow. In [Space](../space/schedules.md#environment), select services per schedule. Schedule editors can select any catalog entry, including a service with a Space API key. The external token retains its permissions.
+List codes in the `services` field of a [Mattermost](../reference/mattermost.md#workflow-services), [Telegram](../reference/telegram.md#workflow-services), [GitLab](../reference/gitlab-review.md#workflow-services) or [GitHub](../reference/github-review.md#workflow-services) workflow. In [Space](../space/schedules.md#environment), select services per schedule. Schedule editors can select any catalog entry, including a service with a Space API key. The external token retains its permissions.
 
 ## HTTP broker {#broker}
 

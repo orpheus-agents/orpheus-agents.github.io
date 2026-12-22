@@ -11,3 +11,4 @@ __pycache__/
 .DS_Store
 examples/quickstart/kubernetes/orpheus.toml
 examples/quickstart/kubernetes/bot/workflows/
+examples/telegram/workflows/

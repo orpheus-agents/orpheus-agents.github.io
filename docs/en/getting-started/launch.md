@@ -32,3 +32,5 @@ The `-a` flag includes stopped containers so you can check the result of `migrat
 The API listens on port 8000. The web interface allows local access, including template management. All published ports bind to `127.0.0.1`. For a remote server, use an SSH tunnel or configure [HTTPS and SSO](../operations/network.md).
 
 Continue to [configure the agent and start the bot](mattermost.md).
+
+You can also [connect Telegram](../integrations/telegram/connect.md#compose) to this installation. The connector runs in a separate Compose project.

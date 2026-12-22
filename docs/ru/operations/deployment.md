@@ -2,6 +2,8 @@
 
 Для установки на одном сервере используйте [Compose-комплект быстрого старта](../getting-started/launch.md). Он запускает PostgreSQL, миграции, API, worker, Mattermost-коннектор и веб-интерфейс. Для установки в кластере см. [развёртывание в Kubernetes](kubernetes.md).
 
+Для [Telegram](../integrations/telegram/connect.md#compose) запустите отдельный Compose-проект. Откройте исходящий доступ к Telegram Bot API из коннектора и песочниц.
+
 ## Подготовьте сервер
 
 1. Установите Docker Engine, Compose и Git.

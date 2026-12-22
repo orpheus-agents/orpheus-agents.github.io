@@ -6,6 +6,7 @@ A pilot needs an administrator, a process owner and access to the services used 
 | --- | --- | --- |
 | Orpheus, PostgreSQL and web interface | Run tasks, keep history and inspect results | Your team |
 | [Mattermost connector](../integrations/mattermost/connect.md) | Chat with an agent | Your team |
+| [Telegram connector](../integrations/telegram/connect.md) and a dedicated PostgreSQL database | Private chats, groups and topics | Your team |
 | [GitLab](../integrations/gitlab/connect.md) or [GitHub](../integrations/github/connect.md) connector | Code review on request | Your team |
 | [Space, its separate database and Space Web](../space/setup.md) | Employee recurring tasks, when scheduling is needed | Your team |
 | AgentBox | Execute agents in sandboxes | Your AgentBox project |

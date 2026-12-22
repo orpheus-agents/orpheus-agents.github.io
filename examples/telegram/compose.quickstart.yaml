@@ -1,0 +1,8 @@
+services:
+  telegram:
+    networks: [default, quickstart]
+
+networks:
+  quickstart:
+    external: true
+    name: orpheus-quickstart_default

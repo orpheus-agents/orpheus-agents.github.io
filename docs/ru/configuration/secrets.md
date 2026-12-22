@@ -45,7 +45,7 @@ JSON показывает значение [`configuration.sandbox`](../referenc
 
 [GET /api/v1/services](../reference/api/get-services.md) выводит сервисы из БД по коду, включая UUID, способ доставки, настройки брокера и имена ENV клиента. Передавайте коды без повторов. Неизвестный код вернёт `422 unknown_service`. В ответах для [сессии](../reference/api/get-session.md) и [запуска](../reference/api/get-run.md) приходят [ссылки](../reference/api/schema-serviceref.md) с кодом и UUID записи на момент приёма запроса. Если связи нет или сервис удалён, `id` равен `null`.
 
-Укажите коды в поле `services` workflow [Mattermost](../reference/mattermost.md#workflow-services), [GitLab](../reference/gitlab-review.md#workflow-services) или [GitHub](../reference/github-review.md#workflow-services). В [Space](../space/schedules.md#environment) сервисы выбирают для каждого задания. Редактору задания доступен весь каталог, включая сервис с API-ключом Space. Права внешнего токена сохраняются.
+Укажите коды в поле `services` workflow [Mattermost](../reference/mattermost.md#workflow-services), [Telegram](../reference/telegram.md#workflow-services), [GitLab](../reference/gitlab-review.md#workflow-services) или [GitHub](../reference/github-review.md#workflow-services). В [Space](../space/schedules.md#environment) сервисы выбирают для каждого задания. Редактору задания доступен весь каталог, включая сервис с API-ключом Space. Права внешнего токена сохраняются.
 
 ## HTTP-брокер {#broker}
 

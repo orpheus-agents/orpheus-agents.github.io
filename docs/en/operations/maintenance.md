@@ -2,6 +2,8 @@
 
 Run these commands from the example Compose directory. For a cluster, follow the [Kubernetes upgrade procedure](kubernetes.md#upgrade).
 
+For the separate Telegram project, follow the [connector update procedure](../integrations/telegram/operations.md#reload).
+
 ```sh
 docker compose ps -a
 docker compose logs --tail=100 api worker mattermost

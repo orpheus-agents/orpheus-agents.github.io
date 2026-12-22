@@ -1,0 +1,39 @@
+# Updates and troubleshooting
+
+Run a single connector instance per bot. One process can handle multiple bots. Give each process a dedicated [PostgreSQL database](../../reference/telegram.md#env-database-url). It contains messages, including group discussions. Restrict access and [protect backups](../../operations/backup.md).
+
+## Apply changes {#reload}
+
+In the [Compose example](connect.md#compose), edit `workflows/assistant.md` or `.env`. From `examples/telegram` validate the settings and recreate the container. If validation fails, fix the error before restarting.
+
+```sh
+docker compose run --rm --no-deps telegram validate
+docker compose up -d --force-recreate --no-deps --wait telegram
+```
+
+Reassigning a route to another workflow resets the conversation and requests cancellation. Removing a bot from configuration affects all its conversations. After editing a profile in Orpheus, use [`/new`](conversation.md#commands) to start with a fresh environment.
+
+Before changing the image, take a backup. Stop the old instance, update the tag in `compose.yaml` and [repeat migration, validation and startup](connect.md#start). In Kubernetes use `Recreate` and allow at least 10 seconds for termination.
+
+## Diagnose a problem {#diagnostics}
+
+```sh
+docker compose logs --since=10m telegram
+curl -fsS http://localhost:8082/readyz
+curl -fsS http://localhost:8082/metrics | grep '^orpheus_telegram_'
+```
+
+| Symptom | What to check |
+| --- | --- |
+| Startup fails | Check the token, [bot ID](../../reference/telegram.md#workflow-telegram-bot-id), PostgreSQL and Telegram connectivity, active webhooks and duplicate routes. For `409` check for another consumer of this bot’s updates |
+| Only `/id` works | Compare user, group and topic IDs with the [routes](workflow.md#access). Check that changes took effect |
+| Discussion missing | Check [Privacy Mode](workflow.md#privacy) and the [context budget](../../reference/telegram.md#workflow-initial-context-token-budget) |
+| Preparation fails even without files | Check the [bot service](connect.md#bot), matching tokens, Python and access to Telegram from the sandbox |
+| Group upgraded to a supergroup | Look for `old_chat_id` and `new_chat_id` in the warning. Explicitly route the new ID. The connector clears the queue, requests cancellation and resets the old conversation. Access and history do not transfer |
+| Duplicate answer | If a Telegram receipt is lost, the connector retries delivery a limited number of times. Match `run_id` to the Orpheus run before repeating the task |
+
+## Check service health {#probes}
+
+Keep the [service port](../../reference/telegram.md#env-listen-addr) private. `/healthz` checks the process. `/readyz` returns 200 after recovery and 503 during startup or shutdown. Both probes are local.
+
+Watch the last successful poll time `orpheus_telegram_last_poll_timestamp_seconds`, the oldest request age `orpheus_telegram_oldest_input_age_seconds` and increases in `orpheus_telegram_delivery_errors_total`. To diagnose a skipped message, temporarily set [`LOG_LEVEL=debug`](../../reference/telegram.md#env-log-level).

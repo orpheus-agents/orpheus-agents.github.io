@@ -10,6 +10,8 @@ Check API readiness, connector health and actual execution separately.
 | Account metrics | `http://localhost:9100/metrics/service` | Latest stored quotas and available resets |
 | Mattermost ready | `http://localhost:8081/readyz` | Latest connector reconciliation state |
 | Mattermost metrics | `http://localhost:8081/metrics` | Processing, errors and lag |
+| [Telegram ready](../integrations/telegram/operations.md#probes) | `http://localhost:8082/readyz` | Recovery completed, no external dependency checks |
+| Telegram metrics | `http://localhost:8082/metrics` | Telegram polling, backlog and delivery errors |
 
 In Kubernetes, check [pod events and logs](kubernetes.md#check). The worker has no HTTP healthcheck. Inspect its process, logs and task progress.
 

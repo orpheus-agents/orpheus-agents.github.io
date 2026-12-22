@@ -125,6 +125,31 @@
     "Apply configuration changes"
   ],
   [
+    "integrations/telegram/connect",
+    "Подключение бота",
+    "Connect a bot"
+  ],
+  [
+    "integrations/telegram/workflow",
+    "Чаты, темы и доступ",
+    "Chats, topics and access"
+  ],
+  [
+    "integrations/telegram/conversation",
+    "Диалог и команды",
+    "Conversations and commands"
+  ],
+  [
+    "integrations/telegram/files",
+    "Входящие файлы",
+    "Incoming files"
+  ],
+  [
+    "integrations/telegram/operations",
+    "Обновление и диагностика",
+    "Updates and troubleshooting"
+  ],
+  [
     "integrations/gitlab/connect",
     "Подключение ревью GitLab MR",
     "Connect GitLab MR review"
@@ -303,6 +328,11 @@
     "reference/mattermost",
     "Конфигурация Mattermost",
     "Mattermost configuration"
+  ],
+  [
+    "reference/telegram",
+    "Конфигурация Telegram",
+    "Telegram configuration"
   ],
   [
     "reference/gitlab-review",

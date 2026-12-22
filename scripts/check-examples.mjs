@@ -74,13 +74,14 @@ const python = spawnSync('python3', ['scripts/check-python-examples.py'], { stdi
 if (python.status !== 0) process.exit(python.status ?? 1)
 const composeExamples = [
   ['quickstart', ['orpheus', 'orpheus-mattermost', 'orpheus-web']],
+  ['telegram', ['orpheus-telegram']],
   ['space', ['orpheus-space', 'orpheus-space-web']],
   ['gitlab-review', ['orpheus-gitlab-mr-review']],
 ]
 for (const [example, components] of composeExamples) {
   const cwd = `examples/${example}`
   const env = {
-    ...process.env, POSTGRES_PASSWORD: 'fixture-password', ENV_ENCRYPTION_KEY: 'Zm9yLWxvY2FsLWRldmVsb3BtZW50LW9ubHktMzJieXQ=',
+    ...process.env, TELEGRAM_BOT_TOKEN: 'fixture', ORPHEUS_BASE_URL: 'https://orpheus.example.com', POSTGRES_PASSWORD: 'fixture-password', ENV_ENCRYPTION_KEY: 'Zm9yLWxvY2FsLWRldmVsb3BtZW50LW9ubHktMzJieXQ=',
     ORPHEUS_API_KEY: 'fixture', AGENTBOX_API_KEY: 'fixture', MATTERMOST_BOT_TOKEN: 'fixture', ORPHEUS_SPACE_API_KEY: 'space-fixture', GITLAB_TOKEN: 'gitlab-fixture',
   }
   // An empty Compose input exercises each image default independently of the example dotenv pins checked above.

@@ -1,11 +1,11 @@
 # What is Orpheus
 
-Orpheus brings company AI agents, business data and work tools together. A colleague asks for help, for example, in Mattermost. An agent gathers context, performs actions and returns a result. Connect your systems to Orpheus to start AI tasks directly from them and give agents access to their data.
+Orpheus brings company AI agents, business data and work tools together. A colleague asks for help, for example, in Mattermost or Telegram. An agent gathers context, performs actions and returns a result. Connect your systems to Orpheus to start AI tasks directly from them and give agents access to their data.
 
 ## What your company gets
 
 - **Work across sources.** An agent can combine a ticket, documentation and CRM data when you provide the required tools and access.
-- **A familiar entry point.** The Mattermost integration supports conversations, clarifications and files.
+- **A familiar entry point.** Use [Mattermost](../integrations/mattermost/connect.md) or [Telegram](../integrations/telegram/connect.md) to start tasks, attach files and send follow-ups.
 - **Code review.** Request a review from the bot in [GitLab](../integrations/gitlab/connect.md) or [GitHub](../integrations/github/connect.md). Findings appear alongside the changed lines.
 - **Task-specific setup.** Choose instructions, models and tools for different workflows.
 - **Recurring tasks.** In [Orpheus Space](../space/overview.md), employees schedule agent work and read the results.
