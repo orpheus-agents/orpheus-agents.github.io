@@ -126,6 +126,7 @@ for (const lang of ['ru', 'en']) {
     await expect(deploy.locator('tbody tr', { hasText: ru ? 'Коннектор GitLab или GitHub' : 'GitLab or GitHub connector' })).toHaveCount(1)
     await expect(deploy.locator('.home-links a', { hasText: ru ? 'Ревью GitLab MR' : 'GitLab MR review' })).toHaveAttribute('href', `/${lang}/integrations/gitlab/connect.html`)
     await expect(deploy.locator('.home-links a', { hasText: ru ? 'Ревью GitHub PR' : 'GitHub PR review' })).toHaveAttribute('href', `/${lang}/integrations/github/connect.html`)
+    await expect(deploy.locator('.home-links a', { hasText: 'Kubernetes' })).toHaveAttribute('href', `/${lang}/operations/kubernetes.html`)
     await expect(deploy.locator('.home-links a').first()).toHaveAttribute('href', `/${lang}/getting-started/requirements.html`)
 
     const start = page.locator('#start')
@@ -146,6 +147,12 @@ for (const lang of ['ru', 'en']) {
     await expect(story.locator('.case-quote img')).toHaveAttribute('src', '/brand/people/ilyas-salikhov.jpg')
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBeTruthy()
     expect(errors).toEqual([])
+  })
+  test(`${lang}: both quick starts lead to the same agent setup`, async ({ page }) => {
+    for (const method of ['launch', 'kubernetes']) {
+      await openPage(page, `/${lang}/getting-started/${method}.html`)
+      await expect(page.locator('.VPDocFooter .next')).toHaveAttribute('href', `/${lang}/getting-started/mattermost.html`)
+    }
   })
   test(`${lang}: local search`, async ({ page }) => {
     await openPage(page, `/${lang}/`)
@@ -178,6 +185,8 @@ for (const lang of ['ru', 'en']) {
       ['integrations/mattermost/workflow', lang === 'ru' ? 'Интеграции' : 'Integrations'],
       ['integrations/custom/helpdesk', lang === 'ru' ? 'Интеграции' : 'Integrations'],
       ['getting-started/launch', lang === 'ru' ? 'Быстрый старт' : 'Quick start'],
+      ['getting-started/kubernetes', lang === 'ru' ? 'Быстрый старт' : 'Quick start'],
+      ['operations/kubernetes', guide],
       ['configuration/secrets', guide],
       ['reference/profiles', guide],
       ['operations/backup', guide],

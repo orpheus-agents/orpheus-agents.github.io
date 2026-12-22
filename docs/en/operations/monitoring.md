@@ -2,7 +2,7 @@
 
 Check API readiness, connector health and actual execution separately.
 
-| Check | Quick-start address | Meaning |
+| Check | Docker Compose address | Meaning |
 | --- | --- | --- |
 | API health | `http://localhost:9100/health` | Process responds |
 | API ready | `http://localhost:9100/ready` | API can accept requests |
@@ -11,7 +11,7 @@ Check API readiness, connector health and actual execution separately.
 | Mattermost ready | `http://localhost:8081/readyz` | Latest connector reconciliation state |
 | Mattermost metrics | `http://localhost:8081/metrics` | Processing, errors and lag |
 
-The worker has no HTTP healthcheck. Inspect its process, logs and task progress.
+In Kubernetes, check [pod events and logs](kubernetes.md#check). The worker has no HTTP healthcheck. Inspect its process, logs and task progress.
 
 ```sh
 docker compose logs --since=10m api worker mattermost

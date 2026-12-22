@@ -29,6 +29,14 @@ with tempfile.TemporaryDirectory() as temporary:
     original = (script.parent / '.env').read_bytes()
     assert subprocess.run(['python3',str(script)],capture_output=True).returncode != 0
     assert (script.parent / '.env').read_bytes() == original
+    subprocess.run(['python3', str(script), '--kubernetes'], check=True, capture_output=True)
+    kubernetes = script.parent / 'kubernetes'
+    keys = dict(line.split('=', 1) for line in (kubernetes / '.env').read_text().splitlines())
+    assert keys['DATABASE_URL'] == '' and keys['ORPHEUS_API_KEY'] != env['ORPHEUS_API_KEY']
+    assert len(base64.urlsafe_b64decode(keys['ENV_ENCRYPTION_KEY'])) == 32
+    assert (kubernetes / '.env').stat().st_mode & 0o777 == 0o600
+    assert 'RECONCILE_FROM' not in (kubernetes / 'bot/workflows/assistant.md').read_text()
+    assert (script.parent / '.env').read_bytes() == original
     replies = directory / 'replies'
     replies.mkdir()
     output = replies / 'run-fixture.md'

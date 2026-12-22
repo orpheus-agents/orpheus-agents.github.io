@@ -1,11 +1,17 @@
 """Create local configuration without overwriting existing files."""
 from datetime import datetime, timezone
 from pathlib import Path
+import argparse
 import base64
 import secrets
 
-root = Path(__file__).resolve().parent
-outputs = [root / ".env", root / "orpheus.toml", root / "workflows/assistant.md"]
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("--kubernetes", action="store_true", help="Configure Kubernetes with an existing PostgreSQL database")
+args = parser.parse_args()
+source = Path(__file__).resolve().parent
+root = source / "kubernetes" if args.kubernetes else source
+bot = root / "bot" if args.kubernetes else root
+outputs = [root / ".env", root / "orpheus.toml", bot / "workflows/assistant.md"]
 if any(path.exists() for path in outputs):
     raise SystemExit("Configuration exists. Edit it in place instead of running init again.")
 
@@ -17,11 +23,12 @@ values = {
 env = (root / ".env.example").read_text()
 for name, value in values.items():
     env = env.replace(f"{name}=\n", f"{name}={value}\n")
+outputs[0].touch(mode=0o600, exist_ok=False)
 outputs[0].write_text(env)
-outputs[0].chmod(0o600)
-outputs[1].write_text((root / "orpheus.toml.example").read_text())
+outputs[1].write_text((source / "orpheus.toml.example").read_text())
 outputs[2].parent.mkdir(exist_ok=True)
-workflow = (root / "workflow.md.example").read_text()
+workflow = (source / "workflow.md.example").read_text()
 cutover = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 outputs[2].write_text(workflow.replace("RECONCILE_FROM", cutover))
-print("Created .env, orpheus.toml and workflows/assistant.md. Fill in credentials and Mattermost URL.")
+for path in outputs:
+    print("Created", path.relative_to(source))

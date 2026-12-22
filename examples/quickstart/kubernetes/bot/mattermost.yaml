@@ -1,0 +1,49 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: orpheus-mattermost
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: orpheus-mattermost
+  template:
+    metadata:
+      labels:
+        app: orpheus-mattermost
+    spec:
+      automountServiceAccountToken: false
+      enableServiceLinks: false
+      containers:
+        - name: mattermost
+          image: retailcrm/orpheus-mattermost:0.13.0
+          args: [serve]
+          env:
+            - name: ORPHEUS_BASE_URL
+              value: http://orpheus-api:8000
+            - name: WORKFLOWS_DIR
+              value: /etc/orpheus-mattermost/workflows
+            - name: ORPHEUS_API_KEY
+              valueFrom:
+                secretKeyRef: {name: orpheus, key: ORPHEUS_API_KEY}
+            - name: MATTERMOST_BOT_TOKEN
+              valueFrom:
+                secretKeyRef: {name: orpheus, key: MATTERMOST_BOT_TOKEN}
+            - name: AGENTBOX_API_KEY
+              valueFrom:
+                secretKeyRef: {name: orpheus, key: AGENTBOX_API_KEY}
+          readinessProbe:
+            httpGet: {path: /readyz, port: 8080}
+            periodSeconds: 5
+            timeoutSeconds: 3
+          livenessProbe:
+            httpGet: {path: /healthz, port: 8080}
+            timeoutSeconds: 3
+          volumeMounts:
+            - {name: workflows, mountPath: /etc/orpheus-mattermost/workflows, readOnly: true}
+      volumes:
+        - name: workflows
+          configMap:
+            name: orpheus-workflows

@@ -1,6 +1,6 @@
 # Orpheus configuration
 
-Process settings are supplied through ENV. The application does not load [`.env`](../getting-started/launch.md#fill-in-the-settings) itself. Compose does. The `serve` command flags take precedence for listener addresses.
+Orpheus reads settings from environment variables. In the quick start, Docker Compose reads [`.env`](../getting-started/requirements.md#settings) or [`kubectl` reads it when creating a Secret](../getting-started/kubernetes.md#database). The `serve` command flags take precedence for listener addresses.
 
 | Variable | Default | Purpose |
 | --- | --- | --- |

@@ -1,6 +1,6 @@
 # Deploy on a server
 
-For one installation, use the [quick-start Compose stack](../getting-started/launch.md). It runs PostgreSQL, migrations, API, worker, Mattermost connector and web interface.
+For a single server, use the [quick-start Compose stack](../getting-started/launch.md). It runs PostgreSQL, migrations, API, worker, Mattermost connector and web interface. For a cluster, see [Deploy on Kubernetes](kubernetes.md).
 
 ## Prepare the server
 
@@ -23,6 +23,6 @@ Then open `http://localhost:8085` on your computer.
 
 Enable Docker on boot. The stack uses `restart: unless-stopped` for long-running services. Migrations must finish successfully before API and worker start.
 
-To use an external PostgreSQL instance, set [`DATABASE_URL`](../reference/environment.md#env-database-url) for API, worker and migrations. Keep credential-store and service TOML, encryption key and environment allowlist consistent across API and worker.
+To use an external PostgreSQL instance, set [`DATABASE_URL`](../reference/environment.md#env-database-url) for API, worker and migrations. Keep credential-store TOML, encryption key and environment allowlist consistent across API and worker.
 
-Deploy [GitLab](../integrations/gitlab/connect.md) and [GitHub](../integrations/github/connect.md) review connectors separately from the quick start. Reserve a dedicated HTTPS origin for the [HTTP broker](../configuration/secrets.md#broker). In Kubernetes, observe [replica limits](scaling.md) and keep the separate migration step and SSE proxy settings.
+Deploy [GitLab](../integrations/gitlab/connect.md) and [GitHub](../integrations/github/connect.md) review connectors separately from the quick start. Reserve a dedicated HTTPS origin for the [HTTP broker](../configuration/secrets.md#broker).

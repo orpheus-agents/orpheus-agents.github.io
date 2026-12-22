@@ -29,9 +29,24 @@ jobs:
       - uses: actions/upload-pages-artifact@v5
         with:
           path: docs/.vitepress/dist
+  kubernetes:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install kind and kubectl
+        working-directory: ${{ runner.temp }}
+        run: |
+          curl -fsSL --retry 3 https://kind.sigs.k8s.io/dl/v0.33.0/kind-linux-amd64 -o kind
+          curl -fsSL --retry 3 https://dl.k8s.io/release/v1.34.11/bin/linux/amd64/kubectl -o kubectl
+          echo "aee6151561422756b764a4ae28e7f44cda5af5a9eead3cc9985112b1de8d8e0d  kind" | sha256sum -c -
+          echo "8efbb9435132a190920eb65a47a8c1ecf755ad85ab57a600c9bedbab460bb7a8  kubectl" | sha256sum -c -
+          chmod +x kind kubectl
+          echo "$RUNNER_TEMP" >> "$GITHUB_PATH"
+      - run: npm run test:kubernetes
   deploy:
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
-    needs: build
+    needs: [build, kubernetes]
     runs-on: ubuntu-24.04
     permissions:
       pages: write

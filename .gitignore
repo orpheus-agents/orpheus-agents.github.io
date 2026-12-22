@@ -9,3 +9,5 @@ examples/quickstart/workflows/
 *.dump
 __pycache__/
 .DS_Store
+examples/quickstart/kubernetes/orpheus.toml
+examples/quickstart/kubernetes/bot/workflows/

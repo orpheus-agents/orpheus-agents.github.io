@@ -1,6 +1,6 @@
 # Start Space
 
-Creating and executing schedules requires a [running Orpheus instance](../getting-started/launch.md), an agent profile and an AgentBox template. Space uses a separate PostgreSQL database. The example uses published API, worker and web images, so no image build is needed.
+Creating and executing schedules requires a [running Orpheus instance](../getting-started/requirements.md#choose), an agent profile and an AgentBox template. Space uses a separate PostgreSQL database. The example uses published API, worker and web images, so no image build is needed.
 
 ## Local interface
 

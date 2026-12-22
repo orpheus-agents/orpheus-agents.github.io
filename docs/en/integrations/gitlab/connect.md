@@ -6,7 +6,7 @@ The connector polls GitLab. It needs no incoming webhook or public port.
 
 ## Prepare access
 
-You need a [running Orpheus instance](../../getting-started/launch.md), a [profile](../../configuration/profiles.md) for review and a [sandbox template](../../configuration/templates.md) with:
+You need a [running Orpheus instance](../../getting-started/requirements.md#choose), a [profile](../../configuration/profiles.md) for review and a [sandbox template](../../configuration/templates.md) with:
 
 - The agent runtime and tools required by your review rules.
 - Git, Python 3, `base64`, `gzip` and `sha256sum`.

@@ -12,10 +12,16 @@
 
 ## Остановка
 
+### Docker Compose
+
 ```sh
 docker compose down
 ```
 
 База данных сохраняется в volume. Для повторного запуска выполните `docker compose up -d`. Не добавляйте `-v` к остановке, если хотите сохранить историю.
+
+### Kubernetes
+
+Закрытие `port-forward` отключает только локальный доступ. Чтобы остановить приложения и сохранить БД и Secret, [дождитесь завершения задач и остановите сервисы](../operations/kubernetes.md#stop).
 
 Далее настройте [профили](../configuration/profiles.md) и [workflows по каналам](../integrations/mattermost/channels.md).

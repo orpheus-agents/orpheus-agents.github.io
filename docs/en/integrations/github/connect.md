@@ -7,7 +7,7 @@ Select the bot under **Reviewers** on an open pull request. The [connector](http
 - **The connector** publishes reviews. Give a dedicated GitHub user **Write** access to the target repositories and grant its [token](../../reference/github-review.md#connections) **Pull requests: Read and write**.
 - **The agent** reads code and discussions. Create a `github` [service](../../configuration/secrets.md#services) that delivers a separate token directly as `GH_TOKEN`. Grant it **Contents: Read-only** and **Pull requests: Read-only**. Keep the connector token outside the sandbox.
 
-In [Orpheus](../../getting-started/launch.md), create a `review` [profile](../../configuration/profiles.md) and a `github-review` [template](../../configuration/templates.md). Diff verification requires Git, `gh`, Python 3, `base64`, `gzip` and `sha256sum`. Leave the working directory empty for the repository clone. Configure Git to use the `gh` credentials over HTTPS. Verify that the sandbox can read both the PR and the repository.
+In [Orpheus](../../getting-started/requirements.md#choose), create a `review` [profile](../../configuration/profiles.md) and a `github-review` [template](../../configuration/templates.md). Diff verification requires Git, `gh`, Python 3, `base64`, `gzip` and `sha256sum`. Leave the working directory empty for the repository clone. Configure Git to use the `gh` credentials over HTTPS. Verify that the sandbox can read both the PR and the repository.
 
 ## Set up one repository
 

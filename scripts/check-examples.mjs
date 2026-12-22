@@ -1,6 +1,6 @@
 import { readFileSync, readdirSync } from 'node:fs'
 import { spawnSync } from 'node:child_process'
-import { parse } from 'yaml'
+import { parse, parseAllDocuments } from 'yaml'
 import Ajv2020 from 'ajv/dist/2020.js'
 import addFormats from 'ajv-formats'
 
@@ -9,6 +9,13 @@ const upstream = JSON.parse(readFileSync('api/upstream.json', 'utf8'))
 const exampleEnv = Object.fromEntries(readFileSync('examples/quickstart/.env.example', 'utf8').trim().split('\n').map(line => line.split('=')))
 for (const [name, key] of [['orpheus','ORPHEUS_VERSION'],['orpheus-mattermost','ORPHEUS_MATTERMOST_VERSION'],['orpheus-web','ORPHEUS_WEB_VERSION']]) {
   if (exampleEnv[key] !== upstream[name].tag.slice(1)) throw Error(`Example image version differs from documentation source: ${name}`)
+}
+for (const [file, name] of Object.entries({
+  migrate: 'orpheus', api: 'orpheus', worker: 'orpheus', web: 'orpheus-web', 'bot/mattermost': 'orpheus-mattermost',
+})) {
+  const [workload] = parseAllDocuments(readFileSync(`examples/quickstart/kubernetes/${file}.yaml`, 'utf8'))
+  const image = workload.toJS().spec.template.spec.containers[0].image
+  if (image !== `retailcrm/${name}:${upstream[name].tag.slice(1)}`) throw Error(`Unexpected Kubernetes image in ${file}: ${image}`)
 }
 const ajv = new Ajv2020({ strict: false, allErrors: true })
 addFormats(ajv)
