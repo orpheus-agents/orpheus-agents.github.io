@@ -17,7 +17,7 @@ const ru: DeployCopy = {
   columns: ['Компонент', 'Зачем нужен', 'Кто управляет'],
   parts: [
     ['Orpheus, PostgreSQL, веб-интерфейс', 'Запуск задач, история и просмотр результатов', 'Ваша команда'],
-    ['Mattermost и коннектор', 'Общение с агентом', 'Ваша команда'],
+    ['Mattermost или Telegram', 'Общение с агентом', 'Ваша команда'],
     ['Коннектор GitLab или GitHub', 'Ревью кода по запросу', 'Ваша команда'],
     ['Orpheus Space', 'Регулярные задания сотрудников, если нужны расписания', 'Ваша команда'],
     ['AgentBox', 'Окружение исполнения агентов', 'Ваш проект AgentBox'],
@@ -47,7 +47,7 @@ const en: DeployCopy = {
   columns: ['Component', 'Purpose', 'Managed by'],
   parts: [
     ['Orpheus, PostgreSQL and web interface', 'Run tasks, keep history and inspect results', 'Your team'],
-    ['Mattermost and its connector', 'Converse with agents', 'Your team'],
+    ['Mattermost or Telegram', 'Converse with agents', 'Your team'],
     ['GitLab or GitHub connector', 'Code review on request', 'Your team'],
     ['Orpheus Space', 'Recurring tasks for colleagues, when scheduling is needed', 'Your team'],
     ['AgentBox', 'Execute agents in sandboxes', 'Your AgentBox project'],

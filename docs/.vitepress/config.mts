@@ -31,6 +31,7 @@ const groups = [
   ['getting-started/', 'Быстрый старт', 'Quick start'],
   ['configuration/', 'Настройка агентов', 'Configure agents'],
   ['integrations/mattermost/', 'Mattermost', 'Mattermost'],
+  ['integrations/telegram/', 'Telegram', 'Telegram'],
   ['integrations/gitlab/', 'Ревью GitLab MR', 'GitLab MR review'],
   ['integrations/github/', 'Ревью GitHub PR', 'GitHub PR review'],
   ['integrations/custom/', 'Своя интеграция', 'Custom integrations'],

@@ -12,6 +12,8 @@ For a trial, follow the [quick start](../getting-started/kubernetes.md). For a l
 | Deployment and Service `orpheus-web` | Serve browsers on port 8080 and proxy requests to the API |
 | Deployment `orpheus-mattermost` | Receives Mattermost messages and posts replies. Start it separately after configuring the agent |
 
+The manifests do not include Telegram. For a separate deployment, use [one replica, a dedicated database and health probes](../integrations/telegram/operations.md).
+
 Your infrastructure provides the database and backups. Use managed or self-hosted PostgreSQL with [migration permissions](../getting-started/kubernetes.md#database). The agent runs in an AgentBox sandbox outside the cluster.
 
 ## Configure access before deployment {#access}

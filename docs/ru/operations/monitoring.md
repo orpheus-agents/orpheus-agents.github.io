@@ -10,6 +10,8 @@
 | Метрики аккаунтов | `http://localhost:9100/metrics/service` | Последние сохранённые квоты и доступные сбросы |
 | Mattermost ready | `http://localhost:8081/readyz` | Состояние последней сверки коннектора |
 | Mattermost metrics | `http://localhost:8081/metrics` | Метрики обработки, ошибок и задержек |
+| [Telegram ready](../integrations/telegram/operations.md#probes) | `http://localhost:8082/readyz` | Восстановление завершено, внешние сервисы не проверяются |
+| Telegram metrics | `http://localhost:8082/metrics` | Опрос Telegram, очередь и ошибки доставки |
 
 В Kubernetes используйте [события и логи подов](kubernetes.md#check). У worker нет HTTP healthcheck. Проверяйте процесс, его логи и продвижение задач.
 

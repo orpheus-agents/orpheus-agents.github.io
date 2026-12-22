@@ -10,7 +10,7 @@ Prepare an internal comment: cause, verification, draft reply.
 Do not contact the customer or change the ticket status.
 ```
 
-Set shared instructions in the profile's [`instructions`](../reference/profiles.md#profile-instructions) string. The API field [`configuration.agent.instructions`](../reference/api/create-session.md) replaces profile instructions when supplied. In Mattermost, the workflow Markdown body becomes the instructions. Include every rule that assistant needs.
+Set shared instructions in the profile's [`instructions`](../reference/profiles.md#profile-instructions) string. The API field [`configuration.agent.instructions`](../reference/api/create-session.md) replaces profile instructions when supplied. In Mattermost and [Telegram](../integrations/telegram/workflow.md), the workflow Markdown body replaces the profile instructions. Include every rule that assistant needs.
 
 ## What to include
 

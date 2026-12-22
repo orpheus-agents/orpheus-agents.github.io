@@ -17,7 +17,7 @@ Limits control different resources. Match them to task duration and size.
 }
 ```
 
-This is the value of [`configuration.limits`](../reference/api/create-session.md). Mattermost exposes equivalent workflow fields. [`max_concurrent_runs`](../reference/mattermost.md#workflow-max-concurrent-runs) additionally limits a workflow's concurrent work.
+This is the value of [`configuration.limits`](../reference/api/create-session.md). Mattermost and [Telegram](../reference/telegram.md#limits) expose equivalent workflow fields. [`max_concurrent_runs`](../reference/mattermost.md#workflow-max-concurrent-runs) additionally limits a workflow's concurrent work.
 
 When global capacity is exhausted, a new request receives `503 capacity_exhausted`. Retry later with the same idempotency key. Token budgets rely on agent usage reports and are not exact monetary caps. An exhausted session rejects new runs.
 

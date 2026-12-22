@@ -8,6 +8,7 @@ Back up the database and configuration. Sandbox files and source-system data are
 | [`ENV_ENCRYPTION_KEY`](../reference/environment.md#env-env-encryption-key) | Decrypt stored environment values, model API keys and direct credentials |
 | [`BROKER_ENCRYPTION_KEY`](../reference/environment.md#env-broker-encryption-key) | Decrypt broker credentials |
 | [`orpheus.toml`](../configuration/profiles.md) and [Mattermost workflows](../integrations/mattermost/workflow.md) | Reproduce configuration |
+| Dedicated [Telegram](../integrations/telegram/operations.md) database, settings and workflows | Restore conversations, queues and routes |
 | Connector settings and workflows for [GitLab](../integrations/gitlab/workflows.md) and [GitHub](../reference/github-review.md) | Restore connections and review rules |
 | Secrets and SAML files | Service connections and user sign-in |
 | S3 credential store | Account authorization files |

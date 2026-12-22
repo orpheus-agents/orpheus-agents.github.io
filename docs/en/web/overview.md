@@ -12,7 +12,7 @@ Choose the language, time zone and theme in the page header. The browser remembe
 
 Select a period in **Analytics**. Group runs by hour or day for the last 24 hours, 7 days or 30 days. The chart uses daily totals for the last 3 months, 6 months or year.
 
-[Namespace](../reference/api/get-analytics-overview.md) breakdowns help compare processes such as Mattermost and helpdesk work. Click a namespace to filter the page.
+[Namespace](../reference/api/get-analytics-overview.md) breakdowns help compare processes such as Mattermost, [Telegram](../integrations/telegram/connect.md#start) and helpdesk work. Click a namespace to filter the page.
 
 ## Read the metrics
 

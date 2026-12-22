@@ -100,11 +100,14 @@ for (const lang of ['ru', 'en']) {
 
     const systems = page.locator('#systems')
     await expect(systems.locator('.systems-group')).toHaveCount(4)
-    await expect(systems.locator('.systems-group li.connector', { hasText: 'Mattermost' })).toContainText('Mattermost')
+    for (const name of ['Mattermost', 'Telegram']) {
+      const item = systems.locator('.systems-group li.connector', { hasText: name })
+      await expect(item).toContainText(ru ? 'готовый коннектор' : 'ready-made connector')
+      await expect(item.getByRole('link', { name })).toHaveAttribute('href', `/${lang}/integrations/${name.toLowerCase()}/connect.html`)
+    }
     await expect(systems.locator('.systems-group li', { hasText: 'Redmine' })).toContainText('CLI')
     await expect(systems.locator('.systems-group li.review', { hasText: 'GitLab' })).toContainText(ru ? 'ревью MR, CLI и MCP' : 'MR review, CLI and MCP')
     await expect(systems.locator('.systems-group li.review', { hasText: 'GitHub' })).toContainText(ru ? 'ревью PR, CLI и MCP' : 'PR review, CLI and MCP')
-    await expect(systems.locator('.systems-group li', { hasText: 'Telegram' })).toContainText('Bot API')
     await expect(systems.locator('.systems-group img')).toHaveCount(16)
     await expect(systems.locator('.systems-api a')).toHaveAttribute('href', `/${lang}/integrations/custom/overview.html`)
 
@@ -182,6 +185,7 @@ for (const lang of ['ru', 'en']) {
       ['reference/space-api/list-schedules', 'API'],
       ['reference/space-api/schema-schedule', 'API'],
       ['reference/space-api/conventions', 'API'],
+      ['integrations/telegram/connect', lang === 'ru' ? 'Интеграции' : 'Integrations'],
       ['integrations/mattermost/workflow', lang === 'ru' ? 'Интеграции' : 'Integrations'],
       ['integrations/custom/helpdesk', lang === 'ru' ? 'Интеграции' : 'Integrations'],
       ['getting-started/launch', lang === 'ru' ? 'Быстрый старт' : 'Quick start'],

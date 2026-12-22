@@ -8,6 +8,7 @@
 | [`ENV_ENCRYPTION_KEY`](../reference/environment.md#env-env-encryption-key) | Расшифровка сохранённых переменных, API-ключей моделей и секретов direct |
 | [`BROKER_ENCRYPTION_KEY`](../reference/environment.md#env-broker-encryption-key) | Расшифровка секретов сервисов broker |
 | [`orpheus.toml`](../configuration/profiles.md) и [workflows Mattermost](../integrations/mattermost/workflow.md) | Воспроизведение настроек |
+| Отдельная база [Telegram](../integrations/telegram/operations.md), настройки и workflow | Восстановление диалогов, очереди и маршрутов |
 | Настройки коннекторов и workflows [GitLab](../integrations/gitlab/workflows.md) и [GitHub](../reference/github-review.md) | Восстановление подключений и правил ревью |
 | Секреты и файлы SAML | Подключение сервисов и вход пользователей |
 | S3 credentials store | Файлы авторизации аккаунтов |

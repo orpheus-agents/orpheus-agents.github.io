@@ -6,6 +6,7 @@
 | --- | --- | --- |
 | Orpheus, PostgreSQL, веб-интерфейс | Запуск задач, история и просмотр результатов | Ваша команда |
 | [Коннектор Mattermost](../integrations/mattermost/connect.md) | Общение с агентом в чате | Ваша команда |
+| [Коннектор Telegram](../integrations/telegram/connect.md) и отдельная база PostgreSQL | Личные чаты, группы и темы | Ваша команда |
 | Коннектор [GitLab](../integrations/gitlab/connect.md) или [GitHub](../integrations/github/connect.md) | Ревью кода по запросу | Ваша команда |
 | [Space, отдельная БД и Space Web](../space/setup.md) | Регулярные поручения сотрудников, если нужны расписания | Ваша команда |
 | AgentBox | Окружение исполнения агентов | Ваш проект AgentBox |

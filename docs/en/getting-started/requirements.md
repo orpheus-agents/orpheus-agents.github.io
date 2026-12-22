@@ -6,6 +6,8 @@ next: false
 
 The quick start ends with a bot answering in Mattermost and its work visible in the Orpheus web interface.
 
+If Orpheus is running, you can [connect Telegram](../integrations/telegram/connect.md) without a Mattermost server. The connector has its own Compose example.
+
 ## Choose a deployment method {#choose}
 
 Install Git and Python 3 for either option. Run the commands on the computer you use to manage the installation.

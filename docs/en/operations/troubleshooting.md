@@ -4,7 +4,8 @@ Start with `docker compose ps -a`, run details and the relevant service logs.
 
 | Symptom | Check |
 | --- | --- |
-| Bot does not answer | Channel membership, mention, [`include_ids`](../reference/mattermost.md#workflow-include-ids), [`reconcile_from`](../reference/mattermost.md#workflow-reconcile-from), token |
+| Telegram bot does not answer | [Routing and Privacy Mode](../integrations/telegram/workflow.md), [webhook, duplicate polling and bot service](../integrations/telegram/operations.md#diagnostics) |
+| Mattermost bot does not answer | Channel membership, mention, [`include_ids`](../reference/mattermost.md#workflow-include-ids), [`reconcile_from`](../reference/mattermost.md#workflow-reconcile-from), token |
 | Workflow fails to load | [`validate`](../integrations/mattermost/reload.md), YAML, string [`revision`](../reference/mattermost.md#workflow-revision), overlapping routes |
 | [`unknown_profile`](../configuration/profiles.md) | Exact profile name, profile activity and account activity in Settings |
 | [`validation_error`](../reference/api/schema-error.md) | [`error.details`](../reference/api/schema-error.md) for the invalid field path |

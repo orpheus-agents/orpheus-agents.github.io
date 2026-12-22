@@ -34,7 +34,7 @@ const ru: HomeCopy = {
     routes: 'Маршруты по документации',
     list: [
       { title: 'Оценить возможности', text: 'Сценарии применения, требования и путь от пилота к рабочему процессу.', link: '/guide/use-cases' },
-      { title: 'Развернуть Orpheus', text: 'От подготовки доступов до бота Mattermost и первой задачи в веб-интерфейсе.', link: '/getting-started/requirements' },
+      { title: 'Развернуть Orpheus', text: 'От подготовки доступов до бота в Mattermost или Telegram и первой задачи в веб-интерфейсе.', link: '/getting-started/requirements' },
       { title: 'Подключить свою систему', text: 'Сессии, контекст и доставка результата. Пример обработки тикетов на Python.', link: '/integrations/custom/overview' },
     ],
     more: 'Ссылки',
@@ -57,7 +57,7 @@ const en: HomeCopy = {
     routes: 'Documentation paths',
     list: [
       { title: 'Explore the platform', text: 'Use cases, requirements and the path from a pilot to a working process.', link: '/guide/use-cases' },
-      { title: 'Deploy Orpheus', text: 'From credentials to a Mattermost bot and your first task in the web interface.', link: '/getting-started/requirements' },
+      { title: 'Deploy Orpheus', text: 'From credentials to a Mattermost or Telegram bot and your first task in the web interface.', link: '/getting-started/requirements' },
       { title: 'Connect your system', text: 'Sessions, context and result delivery. A helpdesk example in Python.', link: '/integrations/custom/overview' },
     ],
     more: 'Links',

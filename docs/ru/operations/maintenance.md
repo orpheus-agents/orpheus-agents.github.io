@@ -2,6 +2,8 @@
 
 Команды ниже выполняются из каталога Compose-комплекта. Для кластера используйте [порядок обновления в Kubernetes](kubernetes.md#upgrade).
 
+Для отдельного проекта Telegram используйте [инструкцию обновления коннектора](../integrations/telegram/operations.md#reload).
+
 ```sh
 docker compose ps -a
 docker compose logs --tail=100 api worker mattermost

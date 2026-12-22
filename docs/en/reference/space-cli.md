@@ -33,7 +33,7 @@ Responses containing a [schedule object](space-api/schema-schedule.md) include `
 
 The skill uses verified email from the metadata of **the specific request message**. A new participant does not become the owner of earlier schedules. Quotes, task text and claims of another person's email do not establish identity.
 
-For example, [Mattermost supplies `author.email`](mattermost.md#identity) in each message's front matter. Other connectors can define their own metadata contracts. Without verified email, the agent must explain the issue and decline schedule management.
+For example, [Mattermost supplies `author.email`](mattermost.md#identity) in each message's front matter. The [Telegram connector](../integrations/telegram/workflow.md#access) checks numeric IDs for agent access. A Telegram ID does not verify a corporate email address. Without verified email, the agent must explain the issue and decline schedule management.
 
 The agent first lists schedules with the author's filter, then matches ID and owner before reading or changing a schedule. This conversational workflow excludes shared and other people's schedules. The API still grants shared access to all admitted users.
 

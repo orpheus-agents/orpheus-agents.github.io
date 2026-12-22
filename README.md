@@ -9,7 +9,7 @@
 
 # Orpheus documentation
 
-Bilingual documentation for the company AI agent platform, built with VitePress. It covers evaluation, deployment, agent configuration, Mattermost, GitLab MR and GitHub PR review, custom integrations, web inspection, Space schedules and operations. The helpdesk guide demonstrates direct agent publication and Markdown delivery through `after_run`.
+Bilingual documentation for the company AI agent platform, built with VitePress. It covers evaluation, deployment, agent configuration, Mattermost, Telegram, GitLab MR and GitHub PR review, custom integrations, web inspection, Space schedules and operations. The helpdesk guide demonstrates direct agent publication and Markdown delivery through `after_run`.
 
 ## Work locally
 
@@ -51,6 +51,7 @@ The preview binds to `127.0.0.1`. Production assets are in `docs/.vitepress/dist
 - `docs/.vitepress/theme/` extends VitePress with the Orpheus visual identity. Brand assets come from Orpheus Web. The bundled fonts are distributed under their included SIL OFL licenses.
 - `docs/.vitepress/theme/home/` is the project site shown on the home pages. See [Project site](#project-site).
 - `examples/quickstart/` contains the minimal runnable deployment.
+- `examples/telegram/` connects a Telegram bot to an existing Orpheus installation and runs its own PostgreSQL database.
 - `examples/gitlab-review/` contains a connector deployment and a project-specific review workflow.
 - `examples/space/` contains a separate Space deployment and a paused schedule payload.
 - `examples/helpdesk/` contains short illustrative Python scripts, not a production connector. Adapt the hypothetical helpdesk API before use.
@@ -117,6 +118,7 @@ Every system in `systems.ts` carries a label with the ready way to connect. Chec
 | Label | Systems | Source |
 | --- | --- | --- |
 | Ready-made connector | Mattermost | [orpheus-mattermost](https://github.com/orpheus-agents/orpheus-mattermost) |
+| Ready-made connector | Telegram | [orpheus-telegram](https://github.com/orpheus-agents/orpheus-telegram) |
 | CLI | Redmine | [muxx/redmine-cli](https://github.com/muxx/redmine-cli) |
 | MR review, CLI and MCP | GitLab | [Orpheus connector](https://github.com/orpheus-agents/orpheus-gitlab-mr-review), [glab](https://docs.gitlab.com/cli/), [GitLab MCP server](https://docs.gitlab.com/user/model_context_protocol/mcp_server/) |
 | PR review, CLI and MCP | GitHub | [Orpheus connector](https://github.com/orpheus-agents/orpheus-github-pr-review), [gh](https://cli.github.com), [github-mcp-server](https://github.com/github/github-mcp-server) |

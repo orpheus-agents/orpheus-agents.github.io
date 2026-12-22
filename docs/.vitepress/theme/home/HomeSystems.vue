@@ -20,7 +20,11 @@ const copy = computed(() => lang.value === 'ru' ? systemsCopy.ru : systemsCopy.e
           <ul>
             <li v-for="system in group.systems" :key="system.name" :class="system.way === 'prReview' ? 'review' : system.way">
               <img class="home-logo" :src="`/brand/systems/${system.logo}.svg`" alt="" width="32" height="28" loading="lazy">
-              <span>{{ system.name }}<small>{{ copy.ways[system.way] }}</small></span>
+              <span>
+                <a v-if="system.guide" :href="link(system.guide)">{{ system.name }}</a>
+                <template v-else>{{ system.name }}</template>
+                <small>{{ copy.ways[system.way] }}</small>
+              </span>
             </li>
           </ul>
         </div>
@@ -61,6 +65,8 @@ const copy = computed(() => lang.value === 'ru' ? systemsCopy.ru : systemsCopy.e
   font-weight: 600;
   line-height: 1.25;
 }
+.systems-group a { text-decoration: underline; text-underline-offset: 3px; }
+.systems-group a:hover, .systems-group a:focus-visible { color: var(--accent-ink); }
 .systems-group img { flex: none; width: 32px; height: 28px; object-fit: contain; }
 .systems-group small { display: flex; align-items: center; gap: 6px; margin-top: 3px; font-size: 12px; font-weight: 400; color: var(--muted); }
 .systems-group .connector small, .systems-group .review small { color: var(--accent-ink); }

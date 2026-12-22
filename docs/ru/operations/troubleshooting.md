@@ -4,7 +4,8 @@
 
 | Симптом | Что проверить |
 | --- | --- |
-| Бот не отвечает | Членство в канале, упоминание, [`include_ids`](../reference/mattermost.md#workflow-include-ids), [`reconcile_from`](../reference/mattermost.md#workflow-reconcile-from), токен |
+| Бот Telegram не отвечает | [Маршрут и Privacy Mode](../integrations/telegram/workflow.md), [webhook, повторный опрос и сервис бота](../integrations/telegram/operations.md#diagnostics) |
+| Бот Mattermost не отвечает | Членство в канале, упоминание, [`include_ids`](../reference/mattermost.md#workflow-include-ids), [`reconcile_from`](../reference/mattermost.md#workflow-reconcile-from), токен |
 | Workflow не загружается | [`validate`](../integrations/mattermost/reload.md), YAML, строковую [`revision`](../reference/mattermost.md#workflow-revision), пересечения маршрутов |
 | [`unknown_profile`](../configuration/profiles.md) | Точное имя профиля, активность профиля и аккаунта в Настройках |
 | [`validation_error`](../reference/api/schema-error.md) | [`error.details`](../reference/api/schema-error.md) с путём некорректного поля |
