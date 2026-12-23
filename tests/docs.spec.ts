@@ -103,7 +103,9 @@ for (const lang of ['ru', 'en']) {
     for (const name of ['Mattermost', 'Telegram']) {
       const item = systems.locator('.systems-group li.connector', { hasText: name })
       await expect(item).toContainText(ru ? 'готовый коннектор' : 'ready-made connector')
-      await expect(item.getByRole('link', { name })).toHaveAttribute('href', `/${lang}/integrations/${name.toLowerCase()}/connect.html`)
+    }
+    for (const name of ['Mattermost', 'Telegram', 'GitLab', 'GitHub']) {
+      await expect(systems.getByRole('link', { name, exact: true })).toHaveAttribute('href', `/${lang}/integrations/${name.toLowerCase()}/connect.html`)
     }
     await expect(systems.locator('.systems-group li', { hasText: 'Redmine' })).toContainText('CLI')
     await expect(systems.locator('.systems-group li.review', { hasText: 'GitLab' })).toContainText(ru ? 'ревью MR, CLI и MCP' : 'MR review, CLI and MCP')
