@@ -28,7 +28,7 @@
 | `observation` | Yes | string / null |   |
 | `session_id` | Yes | string |  format: <code>"uuid"</code> |
 | `status` | Yes | [RunStatus](schema-runstatus.md) |   |
-| `stop_method` | Yes | string / null | How cancellation stopped agent execution. Null until confirmed, or if the run was cancelled before the first dispatch attempt, including user-requested cancellation.  |
+| `stop_method` | Yes | string / null | Cancellation method. Null before a method is recorded or when cancelled before the first dispatch attempt. Forced cancellation may retire an unresponsive sandbox while its process is still running. In that case the sandbox moves from deleting to deleted once AgentBox confirms deletion or absence.  |
 | `stop_reason` | Yes | string / null |   |
 
 ## JSON Schema
@@ -240,7 +240,7 @@
       "$ref": "#/components/schemas/RunStatus"
     },
     "stop_method": {
-      "description": "How cancellation stopped agent execution. Null until confirmed, or if the run was cancelled before the first dispatch attempt, including user-requested cancellation.",
+      "description": "Cancellation method. Null before a method is recorded or when cancelled before the first dispatch attempt. Forced cancellation may retire an unresponsive sandbox while its process is still running. In that case the sandbox moves from deleting to deleted once AgentBox confirms deletion or absence.",
       "anyOf": [
         {
           "enum": [

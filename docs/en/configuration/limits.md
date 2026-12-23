@@ -21,7 +21,11 @@ This is the value of [`configuration.limits`](../reference/api/create-session.md
 
 When global capacity is exhausted, a new request receives `503 capacity_exhausted`. Retry later with the same idempotency key. Token budgets rely on agent usage reports and are not exact monetary caps. An exhausted session rejects new runs.
 
-Initial provisioning has its own deadline. If it expires, the run fails with `sandbox_provision_timeout`. Cancellation during provisioning finishes even when AgentBox requests fail. Orpheus continues looking for the sandbox and deletes it if found. Until deletion is confirmed, its execution slot remains occupied, including after the run becomes terminal. See [troubleshooting](../operations/troubleshooting.md).
+If initial provisioning times out, the run fails with `sandbox_provision_timeout`. You can cancel provisioning even when AgentBox is unavailable. The slot can stay occupied after the run ends.
+
+If the creation outcome is unknown after cancellation or timeout, Orpheus searches for the sandbox and retries failed searches. The first complete search started at or after the deadline releases the slot if it finds no matches. A sandbox that appears later may remain unclaimed in AgentBox.
+
+If Orpheus finds the sandbox, it keeps the slot until AgentBox confirms deletion or absence. In either case, the session remains unavailable for further runs. See [troubleshooting](../operations/troubleshooting.md).
 
 Orpheus renews sandbox activity time during execution. You do not need to manually add hook timeouts to the run timeout. Maximum uninterrupted sandbox lifetime is set by the [AgentBox plan](https://docs.agentbox.ru/en/billing/).
 

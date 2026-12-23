@@ -28,7 +28,7 @@
 | `observation` | Да | string / null |   |
 | `session_id` | Да | string |  format: <code>"uuid"</code> |
 | `status` | Да | [RunStatus](schema-runstatus.md) |   |
-| `stop_method` | Да | string / null | Способ остановки агента при отмене. null до подтверждения или при отмене до первой попытки отправки задачи, включая отмену пользователем.  |
+| `stop_method` | Да | string / null | Способ отмены. Значение null означает, что способ ещё не записан или запуск отменён до первой попытки отправки задачи. При принудительной отмене Orpheus может начать удаление недоступной песочницы, пока процесс в ней ещё работает. Её статус меняется с deleting на deleted, когда AgentBox подтверждает удаление или отсутствие песочницы.  |
 | `stop_reason` | Да | string / null |   |
 
 ## JSON Schema
@@ -240,7 +240,7 @@
       "$ref": "#/components/schemas/RunStatus"
     },
     "stop_method": {
-      "description": "How cancellation stopped agent execution. Null until confirmed, or if the run was cancelled before the first dispatch attempt, including user-requested cancellation.",
+      "description": "Cancellation method. Null before a method is recorded or when cancelled before the first dispatch attempt. Forced cancellation may retire an unresponsive sandbox while its process is still running. In that case the sandbox moves from deleting to deleted once AgentBox confirms deletion or absence.",
       "anyOf": [
         {
           "enum": [

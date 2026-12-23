@@ -21,4 +21,10 @@ Use [`ORPHEUS_SESSION_ID`](../reference/hooks.md#env-orpheus-session-id), [`ORPH
 
 [`timeout_seconds`](../reference/api/create-session.md) limits each hook independently. Run details show hook output and errors. [`before_remove`](../reference/api/create-session.md) is not executed. Do not use it for cleanup.
 
+For [`after_run`](#hook-after-run), the timer starts when the run enters `finalizing`. Connection and script preparation count toward the timeout. After the deadline, Orpheus allows extra time to stop a running script and collect its result.
+
+If the script cannot start in time or Orpheus cannot confirm that it stopped within this extra time, Orpheus reports `hook_timeout` and queues the sandbox for deletion, even for reusable sessions. An earlier agent failure or cancellation remains the run outcome. Store important files outside the sandbox.
+
+If Orpheus confirms the script stopped, a reusable sandbox can still be paused and reused after `hook_timeout`. Check the [sandbox state](../reference/api/get-session.md) before continuing.
+
 [Hook reference](../reference/hooks.md) · [Helpdesk example](../integrations/custom/helpdesk-hook.md)
