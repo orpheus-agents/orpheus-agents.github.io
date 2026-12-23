@@ -33,17 +33,17 @@ curl -fsS http://localhost:8082/readyz
 curl -fsS http://localhost:8082/metrics | grep '^orpheus_telegram_'
 ```
 
-| Бот молчит в группе | Найдите в логах `Telegram routing decision` по `chat_id` и `message_id`. При `reason=user_not_allowed` бот получил обращение, но у автора нет доступа к запуску. Сверьте `user_id` с [разрешёнными пользователями](../../reference/telegram.md#workflow-allowed-user-ids) указанного workflow. Запись видна на уровне `info` |
 | Симптом | Что проверить |
 | --- | --- |
 | Не запускается | Токен, [ID бота](../../reference/telegram.md#workflow-telegram-bot-id), доступ к PostgreSQL и Telegram, активный webhook и дубли маршрутов. При ошибке `409` проверьте, кто ещё получает сообщения этого бота |
 | Работает только `/id` | Сверьте ID пользователя, группы и темы с [маршрутами](workflow.md#access). Проверьте, применились ли изменения |
+| Бот молчит в группе | Если пользователь упомянул бота, обратился к нему [по имени](../../reference/telegram.md#workflow-trigger-names) или ответил на его сообщение, ищите на уровне `info` запись `Telegram routing decision` по `chat_id` и `message_id`. При `reason=user_not_allowed` бот получил обращение, но у автора нет доступа к запуску. Сверьте `user_id` с [разрешёнными пользователями](../../reference/telegram.md#workflow-allowed-user-ids) указанного workflow. Для других пропущенных сообщений [включите `debug`](#probes) |
 | Пропущена часть обсуждения | Проверьте [Privacy Mode](workflow.md#privacy) и [бюджет контекста](../../reference/telegram.md#workflow-initial-context-token-budget) |
 | Ошибка при подготовке вложений | Проверьте [сервис бота](connect.md#bot). Выберите неудачный запуск и раскройте результат `before_run` на вкладке [Диалог](../../web/sessions.md#conversation). При `getMe (curl exit 7)` проверьте доступность прокси из песочницы. При сбое TLS (`curl exit 35`) или ошибке проверки сертификата (`curl exit 60`) проверьте имена хостов и цепочки сертификатов прокси и Bot API. При `getMe (HTTP 401)` — токен сервиса |
 | Группа стала супергруппой | Найдите `old_chat_id` и `new_chat_id` в предупреждении. Заново назначьте маршрут для нового ID. Коннектор снимает очередь, запрашивает остановку и очищает старый диалог. Права и история не переносятся |
 | Ответ агента продублировался | Если подтверждение Telegram потерялось, коннектор повторяет отправку ограниченное число раз. Сверьте `run_id` с запуском в Orpheus перед повтором задачи |
 
-Чтобы найти сессии одного workflow, введите `telegram/<id>` в поле Namespace [списка сессий](../../web/sessions.md). Например, для [workflow с `id: assistant`](workflow.md#access) укажите `telegram/assistant`. Продолжение диалога сохраняет исходный namespace.
+Новые сессии получают namespace `telegram/<id>`. Чтобы найти их в [списке сессий](../../web/sessions.md), введите в поле Namespace полное значение, например `telegram/assistant` для [workflow с `id: assistant`](workflow.md#access). Фильтр ищет по подстроке, поэтому в результатах проверьте точное совпадение. В выборку попадёт и `telegram/assistant-prod`. При продолжении диалога сессия сохраняет исходный namespace. Сессии с namespace `telegram` такой поиск пропустит.
 
 ## Проверьте состояние {#probes}
 
