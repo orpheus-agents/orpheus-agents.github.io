@@ -86,6 +86,6 @@ Use YAML and nonempty instructions after the delimiter in a [workflow file](../i
 
 | Field | Default | Purpose |
 | --- | --- | --- |
-| <span id="workflow-voice-mode"></span>`voice.mode` | `disabled` | `addressed` for direct requests, `allowed` for all recordings from listed users, `all` for every group participant speaking as themselves |
+| <span id="workflow-voice-mode"></span>`voice.mode` | `disabled` | `addressed` for authorized direct requests. `allowed` for recordings from listed users. This mode requires a nonempty [access list](#workflow-allowed-user-ids) in groups and topics. `all` for anyone who can post as themselves in the group or topic, including nonmembers |
 | <span id="workflow-voice-max-duration"></span>`voice.max_duration` | `10m` | Maximum recording length. Use a positive duration such as `90s` |
 | <span id="workflow-voice-show-transcription"></span>`voice.show_transcription` | `false` | Quietly reply to a voice request with an expandable transcript |

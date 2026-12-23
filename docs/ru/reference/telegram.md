@@ -86,6 +86,6 @@
 
 | Поле | По умолчанию | Назначение |
 | --- | --- | --- |
-| <span id="workflow-voice-mode"></span>`voice.mode` | `disabled` | `addressed` для явных запросов, `allowed` для всех записей людей из списка, `all` для записей всех участников группы от своего имени |
+| <span id="workflow-voice-mode"></span>`voice.mode` | `disabled` | `addressed` для явных запросов пользователей с доступом. `allowed` для записей людей из списка. В группах и темах этот режим требует непустой [список](#workflow-allowed-user-ids). `all` для всех, кто может писать в группу или тему от своего имени, включая тех, кто в группу не вступил |
 | <span id="workflow-voice-max-duration"></span>`voice.max_duration` | `10m` | Максимальная длительность записи. Укажите положительный интервал, например `90s` |
 | <span id="workflow-voice-show-transcription"></span>`voice.show_transcription` | `false` | Тихий ответ с расшифровкой голосового запроса в сворачиваемой цитате |
