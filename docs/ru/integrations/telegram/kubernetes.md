@@ -21,7 +21,7 @@ cp -n ../assistant.md.example workflows/assistant.md
 
 | [Переменная](../../reference/telegram.md#environment) | Значение |
 | --- | --- |
-| `DATABASE_URL` | Строка подключения к базе Telegram из подов. Сохраните параметры TLS провайдера |
+| `DATABASE_URL` | Строка подключения к базе Telegram из подов. Сохраните параметры TLS провайдера. Подключайтесь напрямую или через пул в режиме сессии. Оставьте одно дополнительное соединение для блокировки |
 | `ORPHEUS_API_KEY` | Ключ API ядра. Для быстрого старта скопируйте только этот ключ из `examples/quickstart/kubernetes/.env` |
 | `TELEGRAM_BOT_TOKEN` | Токен из [сервиса Telegram](connect.md#bot) |
 | `TELEGRAM_LANGUAGE` | `ru` или `en` для сообщений коннектора |

@@ -2,7 +2,9 @@
 
 Run a single connector instance per bot. One process can handle multiple bots. Give each process a dedicated [PostgreSQL database](../../reference/telegram.md#env-database-url). It contains messages, including group discussions. Restrict access and [protect backups](../../operations/backup.md).
 
-Connect to PostgreSQL directly or use session pooling. Allow one extra connection for the lock. A replacement waits for the lock and then pauses for nine seconds before recovery. The [readiness probe](#probes) returns 503 during this time. After a restart the connector resumes pending command replies, including [`/id`](connect.md#test).
+Connect to PostgreSQL directly or use session pooling. Allow one extra connection for the lock. Every startup includes a nine-second pause after acquiring the lock. A replacement first waits for the previous process to release the lock. The [readiness probe](#probes) returns 503 during this time. After a restart the connector resumes pending command replies, including [`/id`](connect.md#test).
+
+If Telegram accepts a reply but the receipt is lost, the bot may send the reply again. The command takes effect once. Each bot queues up to 128 replies per destination across 128 destinations (chat and topic). When the queue is full, the bot applies the command, drops the reply and logs `Telegram command reply queue full`.
 
 ## Apply changes {#reload}
 
@@ -36,9 +38,9 @@ curl -fsS http://localhost:8082/metrics | grep '^orpheus_telegram_'
 | Startup fails | Check the token, [bot ID](../../reference/telegram.md#workflow-telegram-bot-id), PostgreSQL and Telegram connectivity, active webhooks and duplicate routes. For `409` check for another consumer of this bot’s updates |
 | Only `/id` works | Compare user, group and topic IDs with the [routes](workflow.md#access). Check that changes took effect |
 | Discussion missing | Check [Privacy Mode](workflow.md#privacy) and the [context budget](../../reference/telegram.md#workflow-initial-context-token-budget) |
-| Preparation fails even without files | Check the [bot service](connect.md#bot) and the `before_run` result in Orpheus. For `getMe (curl exit 7)`, check proxy connectivity from the sandbox. For `getMe (HTTP 401)`, check the service token |
+| Preparation fails even without files | Check the [bot service](connect.md#bot). Select the failed run and expand the `before_run` result on the [Conversation tab](../../web/sessions.md#conversation). For `getMe (curl exit 7)`, check proxy connectivity from the sandbox. For `getMe (HTTP 401)`, check the service token |
 | Group upgraded to a supergroup | Look for `old_chat_id` and `new_chat_id` in the warning. Explicitly route the new ID. The connector clears the queue, requests cancellation and resets the old conversation. Access and history do not transfer |
-| Duplicate answer | If a Telegram receipt is lost, the connector retries delivery a limited number of times. Match `run_id` to the Orpheus run before repeating the task |
+| Duplicate agent answer | If a Telegram receipt is lost, the connector retries delivery a limited number of times. Match `run_id` to the Orpheus run before repeating the task |
 
 ## Check service health {#probes}
 

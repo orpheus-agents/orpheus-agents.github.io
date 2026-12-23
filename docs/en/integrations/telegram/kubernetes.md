@@ -21,7 +21,7 @@ Fill in `.env` with one unquoted variable per line. Keep tokens and passwords ou
 
 | [Variable](../../reference/telegram.md#environment) | Value |
 | --- | --- |
-| `DATABASE_URL` | Connection string for the Telegram database as reached from the pods. Keep the provider’s TLS parameters |
+| `DATABASE_URL` | Connection string for the Telegram database as reached from the pods. Keep the provider’s TLS parameters. Connect directly or use session pooling. Allow one extra connection for the lock |
 | `ORPHEUS_API_KEY` | Core API key. For the quick start copy only this key from `examples/quickstart/kubernetes/.env` |
 | `TELEGRAM_BOT_TOKEN` | Same token as in the [Telegram service](connect.md#bot) |
 | `TELEGRAM_LANGUAGE` | `en` or `ru` for connector messages |
