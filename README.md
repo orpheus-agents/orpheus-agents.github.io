@@ -128,7 +128,8 @@ Every system in `systems.ts` carries a label with the ready way to connect. Chec
 | MCP | Grafana | [mcp-grafana](https://github.com/grafana/mcp-grafana) |
 | MCP | Bitrix24 | [Bitrix24 MCP](https://mcp.bitrix24.ru/) |
 | MCP | Yandex Tracker | [MCP Hub templates of Yandex AI Studio](https://aistudio.yandex.ru/docs/ru/ai-studio/concepts/mcp-hub/templates.html) |
-| Community MCP | RetailCRM, amoCRM, 1C, YCLIENTS | Servers by community authors. The vendors publish none |
+| MCP | RetailCRM | [RetailCRM MCP](https://www.retailcrm.ru/mcp) |
+| Community MCP | amoCRM, 1C, YCLIENTS | Servers by community authors. The vendors publish none |
 | Bot API | Yandex Messenger, MAX | [Yandex Messenger](https://yandex.ru/dev/messenger/doc/ru/), [MAX](https://dev.max.ru/docs-api) |
 
 ## Update the API reference

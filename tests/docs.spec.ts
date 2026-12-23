@@ -108,6 +108,7 @@ for (const lang of ['ru', 'en']) {
       await expect(systems.getByRole('link', { name, exact: true })).toHaveAttribute('href', `/${lang}/integrations/${name.toLowerCase()}/connect.html`)
     }
     await expect(systems.locator('.systems-group li', { hasText: 'Redmine' })).toContainText('CLI')
+    await expect(systems.locator('li', { hasText: 'RetailCRM' }).locator('small')).toHaveText('MCP')
     await expect(systems.locator('.systems-group li.review', { hasText: 'GitLab' })).toContainText(ru ? 'ревью MR, CLI и MCP' : 'MR review, CLI and MCP')
     await expect(systems.locator('.systems-group li.review', { hasText: 'GitHub' })).toContainText(ru ? 'ревью PR, CLI и MCP' : 'PR review, CLI and MCP')
     await expect(systems.locator('.systems-group img')).toHaveCount(16)

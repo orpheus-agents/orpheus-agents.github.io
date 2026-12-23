@@ -51,7 +51,7 @@ const groups = (names: Names): Group[] => [
   {
     title: names.business,
     systems: [
-      { name: 'RetailCRM', logo: 'retailcrm', way: 'community' },
+      { name: 'RetailCRM', logo: 'retailcrm', way: 'mcp' },
       { name: names.bitrix, logo: 'bitrix24', way: 'mcp' },
       { name: 'amoCRM', logo: 'amocrm', way: 'community' },
       { name: names.one, logo: '1c', way: 'community' },
