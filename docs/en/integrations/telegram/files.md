@@ -54,6 +54,8 @@ In `allowed` mode the connector sends every voice message from people on the non
 
 In `all` mode the connector sends recordings from anyone who can post as themselves in the group or topic to the provider, even if they have not joined the group. List users explicitly to restrict who can start a run. An empty list lets all human senders in the group start runs. Tell participants which recordings go to the provider.
 
-The connector accepts Ogg/Opus, MP3 and M4A within the [file limit](../../reference/telegram.md#workflow-files-max-file-bytes) and 20 MiB. History retains the text. A crash before the transcript is saved can cause a second billable request on restart.
+The connector accepts Ogg/Opus, MP3 and M4A within the [file limit](../../reference/telegram.md#workflow-files-max-file-bytes) and 20 MiB. History retains the text.
+
+On shutdown, the connector stops downloads and new transcription attempts. It allows five seconds for an in-flight provider request to finish and the transcript to be saved. If the transcript was not saved, processing resumes on restart. The provider may charge again if it already received the recording.
 
 If you enable [transcript display](../../reference/telegram.md#workflow-voice-show-transcription), everyone in the chat can read it. Background discussion, forwards and quoted recordings stay unpublished.
