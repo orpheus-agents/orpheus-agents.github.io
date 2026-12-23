@@ -33,6 +33,7 @@ curl -fsS http://localhost:8082/readyz
 curl -fsS http://localhost:8082/metrics | grep '^orpheus_telegram_'
 ```
 
+| Bot stays silent in a group | Find the `Telegram routing decision` log entry by `chat_id` and `message_id`. With `reason=user_not_allowed`, the bot received the request but the sender could not start the agent. Compare `user_id` with the [allowed users](../../reference/telegram.md#workflow-allowed-user-ids) for the logged workflow. This entry is visible at `info` level |
 | Symptom | What to check |
 | --- | --- |
 | Startup fails | Check the token, [bot ID](../../reference/telegram.md#workflow-telegram-bot-id), PostgreSQL and Telegram connectivity, active webhooks and duplicate routes. For `409` check for another consumer of this bot’s updates |
@@ -41,6 +42,8 @@ curl -fsS http://localhost:8082/metrics | grep '^orpheus_telegram_'
 | Attachment preparation fails | Check the [bot service](connect.md#bot). Select the failed run and expand the `before_run` result on the [Conversation tab](../../web/sessions.md#conversation). For `getMe (curl exit 7)`, check proxy connectivity from the sandbox. For a TLS handshake failure (`curl exit 35`) or certificate verification error (`curl exit 60`), check the hostnames and certificate chains of the proxy and Bot API. For `getMe (HTTP 401)`, check the service token |
 | Group upgraded to a supergroup | Look for `old_chat_id` and `new_chat_id` in the warning. Explicitly route the new ID. The connector clears the queue, requests cancellation and resets the old conversation. Access and history do not transfer |
 | Duplicate agent answer | If a Telegram receipt is lost, the connector retries delivery a limited number of times. Match `run_id` to the Orpheus run before repeating the task |
+
+To find sessions for a workflow, enter `telegram/<id>` in the Namespace field on the [sessions page](../../web/sessions.md). For example, use `telegram/assistant` for the [workflow with `id: assistant`](workflow.md#access). Continuing a conversation preserves its original namespace.
 
 ## Check service health {#probes}
 

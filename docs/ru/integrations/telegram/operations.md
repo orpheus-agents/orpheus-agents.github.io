@@ -33,6 +33,7 @@ curl -fsS http://localhost:8082/readyz
 curl -fsS http://localhost:8082/metrics | grep '^orpheus_telegram_'
 ```
 
+| Бот молчит в группе | Найдите в логах `Telegram routing decision` по `chat_id` и `message_id`. При `reason=user_not_allowed` бот получил обращение, но у автора нет доступа к запуску. Сверьте `user_id` с [разрешёнными пользователями](../../reference/telegram.md#workflow-allowed-user-ids) указанного workflow. Запись видна на уровне `info` |
 | Симптом | Что проверить |
 | --- | --- |
 | Не запускается | Токен, [ID бота](../../reference/telegram.md#workflow-telegram-bot-id), доступ к PostgreSQL и Telegram, активный webhook и дубли маршрутов. При ошибке `409` проверьте, кто ещё получает сообщения этого бота |
@@ -41,6 +42,8 @@ curl -fsS http://localhost:8082/metrics | grep '^orpheus_telegram_'
 | Ошибка при подготовке вложений | Проверьте [сервис бота](connect.md#bot). Выберите неудачный запуск и раскройте результат `before_run` на вкладке [Диалог](../../web/sessions.md#conversation). При `getMe (curl exit 7)` проверьте доступность прокси из песочницы. При сбое TLS (`curl exit 35`) или ошибке проверки сертификата (`curl exit 60`) проверьте имена хостов и цепочки сертификатов прокси и Bot API. При `getMe (HTTP 401)` — токен сервиса |
 | Группа стала супергруппой | Найдите `old_chat_id` и `new_chat_id` в предупреждении. Заново назначьте маршрут для нового ID. Коннектор снимает очередь, запрашивает остановку и очищает старый диалог. Права и история не переносятся |
 | Ответ агента продублировался | Если подтверждение Telegram потерялось, коннектор повторяет отправку ограниченное число раз. Сверьте `run_id` с запуском в Orpheus перед повтором задачи |
+
+Чтобы найти сессии одного workflow, введите `telegram/<id>` в поле Namespace [списка сессий](../../web/sessions.md). Например, для [workflow с `id: assistant`](workflow.md#access) укажите `telegram/assistant`. Продолжение диалога сохраняет исходный namespace.
 
 ## Проверьте состояние {#probes}
 
