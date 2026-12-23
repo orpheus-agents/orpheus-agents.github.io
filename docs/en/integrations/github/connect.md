@@ -45,7 +45,7 @@ The connector posts findings on diff lines. If a line cannot receive a comment, 
 
 **Incomplete review.** If the agent reviewed the diff but could not finish a required check, the bot publishes confirmed findings and a warning. For example, the agent may have inspected the code without access to the issue requirements. The check remains open even with zero findings. The bot omits recommendations and leaves earlier discussions open. Remove the obstacle and request another review.
 
-**Review failed.** If the agent could not review the diff, the run failed or unfinished drafts remain, the bot publishes no findings. For hook failures, it gives the reason when available and omits command output.
+**Review failed.** If the agent could not review the diff, the run failed or unfinished drafts remain, the bot publishes no findings. The default hook failure message includes the reason when available and omits command output. To show the reason in a [custom template](../../reference/github-review.md#workflow), include <code v-pre>{{ .Reason }}</code>.
 
 On a repeat review, the bot considers its own discussions. It can resolve a fixed finding or revisit an outstanding issue in the same thread. If the original line is outdated, the bot posts a new finding with a link to the previous discussion.
 

@@ -60,7 +60,7 @@ Functions, conditions and other expressions are not supported. Explicitly blank 
 
 For an incomplete review, the connector writes its own warning without using `notes.success` or `notes.fail`. It shows the confirmed finding count, the first ten unfinished checks in ID order and the number remaining. An empty or invalid description gets a generic sentence in its place.
 
-The warning and fallback use the `language` saved at the start of the review. Values `ru`, `ru-*` and `Russian` select Russian regardless of case. Other values select English. Hook failure reasons follow the same rule with the current workflow language.
+Check descriptions stay in the agent’s language. The heading, counts, fallback and retry prompt use the `language` saved at the start of the review. Values `ru`, `ru-*` and `Russian` select Russian regardless of case. Other values select English. Hook failure reasons follow the same rule with the current workflow language.
 
 ## File validation {#validation}
 

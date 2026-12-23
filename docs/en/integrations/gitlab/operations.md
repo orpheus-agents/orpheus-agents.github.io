@@ -6,7 +6,7 @@ The connector publishes confirmed findings in MR discussions and a completion no
 
 **Incomplete review.** If the agent reviewed the diff but could not finish a required check, the bot publishes confirmed findings and a warning. For example, the agent may have inspected the code without access to the issue requirements. The check remains unfinished even with zero findings. The bot omits recommendations, leaves earlier discussions open and removes itself from the reviewer list. Remove the obstacle and assign the bot again.
 
-**Review failed.** If the agent could not review the diff, the run failed or unfinished drafts remain, the bot publishes no findings. For hook failures, it gives the reason when available and omits command output.
+**Review failed.** If the agent could not review the diff, the run failed or unfinished drafts remain, the bot publishes no findings. The default hook failure message includes the reason when available and omits command output. To show the reason in a [custom template](../../reference/gitlab-review.md#note-placeholders), include <code v-pre>{{ .Reason }}</code>.
 
 On later reviews, the connector can update its own discussions, resolve addressed findings and report recurring problems. It leaves human discussions and other reviewers unchanged.
 
