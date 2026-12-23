@@ -1,6 +1,6 @@
 # Deploy on Kubernetes
 
-For a trial, follow the [quick start](../getting-started/kubernetes.md). For a long-running installation, start with the [same manifests](https://github.com/orpheus-agents/orpheus-agents.github.io/tree/main/examples/quickstart/kubernetes). Run commands from `examples/quickstart/kubernetes` in the intended cluster context. The examples use the `orpheus` namespace.
+For a trial, follow the [quick start](../getting-started/kubernetes.md). For a long-running installation, start with the [same manifests](https://github.com/orpheus-agents/orpheus-agents.github.io/tree/main/examples/quickstart/kubernetes). Run commands from `examples/quickstart/kubernetes` in the intended cluster context. If you use a custom namespace, replace `-n orpheus` with `-n YOUR_NAMESPACE` in every command.
 
 ## What runs in the cluster
 
@@ -81,4 +81,4 @@ Confirm that the application pods have terminated. The database, Secret and Conf
 1. [Stop the applications](#stop). Use the same core image tag in `migrate.yaml`, `api.yaml` and `worker.yaml`. Update the images in `web.yaml` and `bot/mattermost.yaml`.
 2. Save the previous migration logs. Check that the Job finished and remove it with `kubectl -n orpheus delete job orpheus-migrate` so its old completion status cannot be mistaken for a successful upgrade.
 3. [Run migrations](../getting-started/kubernetes.md#migrate). If they fail, keep applications stopped and inspect the database. Rolling back an image alone does not revert the schema.
-4. [Start the API, worker and Web](../getting-started/kubernetes.md#start). Check SSO. Run the separate [Telegram migrations](../integrations/telegram/kubernetes.md#upgrade) if upgrading the connector. Clear `draining` and apply [Telegram](../integrations/telegram/kubernetes.md#start) or [Mattermost](../getting-started/mattermost.md#start) manifests. Verify the reply in chat and resume intake.
+4. [Start the API, worker and Web](../getting-started/kubernetes.md#start). Check SSO. Run the separate [Telegram migrations](../integrations/telegram/kubernetes.md#upgrade-stopped) if upgrading the connector. Clear `draining` and apply [Telegram](../integrations/telegram/kubernetes.md#start) or [Mattermost](../getting-started/mattermost.md#start) manifests. Verify the reply in chat and resume intake.

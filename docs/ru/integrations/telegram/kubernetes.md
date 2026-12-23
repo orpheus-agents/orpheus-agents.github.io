@@ -8,6 +8,8 @@
 
 Откройте [каталог примера](https://github.com/orpheus-agents/orpheus-agents.github.io/tree/main/examples/telegram/kubernetes) в [копии репозитория](../../getting-started/requirements.md#download). Выполняйте команды из `examples/telegram/kubernetes`. В примере ядро работает в том же пространстве имён `orpheus`. Проверьте контекст и [ограничьте доступ](../../operations/kubernetes.md#access).
 
+Используйте пространство имён ядра. Если оно называется иначе, замените `-n orpheus` на `-n ИМЯ_ПРОСТРАНСТВА` во всех командах установки, диагностики, остановки и обновления. Адрес `http://orpheus-api:8000` указывает на сервис в пространстве имён коннектора.
+
 ```sh
 kubectl config current-context
 (umask 077 && cp -n .env.example .env)
@@ -75,6 +77,12 @@ kubectl -n orpheus scale deployment orpheus-telegram --replicas=0
 kubectl -n orpheus wait --for=delete pod -l app=orpheus-telegram --timeout=180s
 ```
 
+### Обновите остановленный коннектор {#upgrade-stopped}
+
+Убедитесь, что у `orpheus-telegram` нет работающих подов. До успешного завершения миграций не применяйте Deployment.
+
 Для обновления укажите один тег образа в `migrate.yaml` и `telegram.yaml`. Сохраните логи завершённого Job, выполните `kubectl -n orpheus delete job orpheus-telegram-migrate` и [повторите миграции](#migrate). При ошибке оставьте коннектор остановленным.
+
+### Возобновите работу {#resume}
 
 Для возобновления работы дождитесь готовности ядра, снимите `draining` и [примените манифесты](#start). Оставьте одну реплику и стратегию `Recreate`, чтобы два процесса не опрашивали одного бота. Проверьте [первую задачу](../../getting-started/first-task.md#telegram).

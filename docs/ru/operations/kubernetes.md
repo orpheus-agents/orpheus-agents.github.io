@@ -1,6 +1,6 @@
 # Развёртывание в Kubernetes
 
-Для пробного запуска используйте [быстрый старт](../getting-started/kubernetes.md). Для постоянной установки возьмите [те же манифесты](https://github.com/orpheus-agents/orpheus-agents.github.io/tree/main/examples/quickstart/kubernetes) за основу. Команды ниже выполняйте из `examples/quickstart/kubernetes` в контексте нужного кластера. В примерах namespace называется `orpheus`.
+Для пробного запуска используйте [быстрый старт](../getting-started/kubernetes.md). Для постоянной установки возьмите [те же манифесты](https://github.com/orpheus-agents/orpheus-agents.github.io/tree/main/examples/quickstart/kubernetes) за основу. Команды ниже выполняйте из `examples/quickstart/kubernetes` в контексте нужного кластера. Если используете свой namespace, во всех командах замените `-n orpheus` на `-n ИМЯ_ПРОСТРАНСТВА`.
 
 ## Что развёрнуто в кластере
 
@@ -81,4 +81,4 @@ kubectl -n orpheus get pods
 1. [Остановите приложения](#stop). Укажите один и тот же тег образа ядра в `migrate.yaml`, `api.yaml` и `worker.yaml`. Обновите образы в `web.yaml` и `bot/mattermost.yaml`.
 2. Сохраните логи предыдущей миграции. Убедитесь, что Job завершён, и удалите его командой `kubectl -n orpheus delete job orpheus-migrate`. Иначе результат прошлого запуска можно принять за успешное обновление.
 3. [Выполните миграции](../getting-started/kubernetes.md#migrate). При ошибке оставьте приложения остановленными и проверьте состояние БД. Возврат старого образа сам по себе не откатывает схему.
-4. [Запустите API, worker и Web](../getting-started/kubernetes.md#start). Проверьте SSO. Для [Telegram](../integrations/telegram/kubernetes.md#upgrade) выполните его миграции при смене версии. Снимите `draining` и примените манифесты [Telegram](../integrations/telegram/kubernetes.md#start) или [Mattermost](../getting-started/mattermost.md#start). Проверьте ответ в чате и возобновите приём задач.
+4. [Запустите API, worker и Web](../getting-started/kubernetes.md#start). Проверьте SSO. Для [Telegram](../integrations/telegram/kubernetes.md#upgrade-stopped) выполните его миграции при смене версии. Снимите `draining` и примените манифесты [Telegram](../integrations/telegram/kubernetes.md#start) или [Mattermost](../getting-started/mattermost.md#start). Проверьте ответ в чате и возобновите приём задач.

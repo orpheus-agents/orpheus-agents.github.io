@@ -15,6 +15,8 @@ docker compose up -d --force-recreate --no-deps --wait telegram
 
 Reassigning a route to another workflow resets the conversation and requests cancellation. Removing a bot from configuration affects all its conversations. After editing a profile in Orpheus, use [`/new`](conversation.md#commands) to start with a fresh environment.
 
+## Update the Compose image {#image}
+
 Before changing the image, take a backup. Stop the old instance, update the tag in `compose.yaml` and [repeat migration, validation and startup](connect.md#start). In Kubernetes use `Recreate` and allow at least 10 seconds for termination.
 
 ## Diagnose a problem {#diagnostics}
