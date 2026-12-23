@@ -9,7 +9,7 @@
 | `cron` | Да | string |  minLength: <code>1</code> |
 | `timezone` | Да | string |  minLength: <code>1</code> |
 
-## JSON Schema
+## Схема OpenAPI 3.0.3 {#json-schema}
 
 ```json
 {

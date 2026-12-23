@@ -1,6 +1,6 @@
 # Схемы данных
 
-Справочник построен из OpenAPI Orpheus Space. Описания переведены на русский. В блоках JSON Schema сохранён исходный контракт.
+Справочник построен из OpenAPI Orpheus Space. Описания переведены на русский. Схемы приведены в формате OpenAPI 3.0.3.
 
 - [Problem](schema-problem.md)
 - [Status](schema-status.md)

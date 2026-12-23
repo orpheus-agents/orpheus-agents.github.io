@@ -14,7 +14,7 @@
 | `user` | Yes | object / null |  additionalProperties: <code>false</code> |
 | `expires_at` | Yes | string / null |  format: <code>"date-time"</code> |
 
-## JSON Schema
+## OpenAPI schema 3.0.3 {#json-schema}
 
 ```json
 {

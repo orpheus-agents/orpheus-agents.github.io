@@ -1,6 +1,6 @@
 # Space HTTP API
 
-Справочник построен из OpenAPI Orpheus Space. Описания переведены на русский. В блоках JSON Schema сохранён исходный контракт.
+Справочник построен из OpenAPI Orpheus Space. Описания переведены на русский. Схемы приведены в формате OpenAPI 3.0.3.
 
 [Правила API](conventions.md) · [Задания](../../space/schedules.md) · [Схемы данных](schemas.md)
 

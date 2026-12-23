@@ -9,7 +9,7 @@
 | `items` | Yes | array&lt;[Occurrence](schema-occurrence.md)&gt; |   |
 | `next_cursor` | Yes | string / null |   |
 
-## JSON Schema
+## OpenAPI schema 3.0.3 {#json-schema}
 
 ```json
 {

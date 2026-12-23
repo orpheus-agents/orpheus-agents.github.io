@@ -2,7 +2,7 @@
 
 Уникальные коды сервисов. Порядок при передаче произвольный. API отклоняет неизвестный код и возвращает выбранные коды в отсортированном виде.
 
-**Тип:** array&lt;string&gt;
+**Тип:** array&lt;string&gt; uniqueItems: <code>true</code><br>items.pattern: <code>^[a-z][a-z0-9_-]*$</code>
 
 ## JSON Schema
 

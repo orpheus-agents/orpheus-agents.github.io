@@ -10,7 +10,7 @@
 | `next_cursor` | Да | string / null |   |
 | `prev_cursor` | Да | string / null |   |
 
-## JSON Schema
+## Схема OpenAPI 3.0.3 {#json-schema}
 
 ```json
 {

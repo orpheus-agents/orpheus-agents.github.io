@@ -18,7 +18,7 @@ See [browser access](../../operations/sso.md). Session mutations require a Beare
 
 | Name | In | Required | Type | Description and constraints |
 | --- | --- | --- | --- | --- |
-| `code` | query | No | array&lt;string&gt; | Match any of these exact codes. Repeat the parameter for multiple codes. Incompatible with search. minItems: <code>1</code><br>maxItems: <code>50</code> |
+| `code` | query | No | array&lt;string&gt; | Match any of these exact codes. Repeat the parameter for multiple codes. Incompatible with search. minItems: <code>1</code><br>maxItems: <code>50</code><br>uniqueItems: <code>true</code><br>items.pattern: <code>^[a-z][a-z0-9_-]{0,63}$</code> |
 | `search` | query | No | string | Literal substring of code, name or description using simple Unicode case folding. Straße matches STRAẞE but not STRASSE. Include at least one non-whitespace character. Non-ASCII search requires UTF-8 database and client encodings. Incompatible with code. minLength: <code>1</code> |
 | `limit` | query | No | integer |  default: <code>50</code><br>minimum: <code>1</code><br>maximum: <code>200</code> |
 | `cursor` | query | No | string |  minLength: <code>1</code><br>maxLength: <code>8192</code> |

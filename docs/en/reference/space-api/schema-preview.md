@@ -8,7 +8,7 @@
 | --- | --- | --- | --- |
 | `times` | Yes | array&lt;string&gt; |  minItems: <code>5</code><br>maxItems: <code>5</code> |
 
-## JSON Schema
+## OpenAPI schema 3.0.3 {#json-schema}
 
 ```json
 {

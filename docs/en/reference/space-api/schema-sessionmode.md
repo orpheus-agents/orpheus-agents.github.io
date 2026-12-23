@@ -4,7 +4,7 @@
 
 **Type:** string enum: <code>["new","reuse"]</code>
 
-## JSON Schema
+## OpenAPI schema 3.0.3 {#json-schema}
 
 ```json
 {

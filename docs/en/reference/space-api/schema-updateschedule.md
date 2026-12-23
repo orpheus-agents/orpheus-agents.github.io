@@ -18,7 +18,7 @@
 | `owner_email` | No | string / null |  minLength: <code>1</code> |
 | `services` | No | [ServiceCodes](schema-servicecodes.md) |   |
 
-## JSON Schema
+## OpenAPI schema 3.0.3 {#json-schema}
 
 ```json
 {

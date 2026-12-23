@@ -36,8 +36,10 @@ function type(s = {}) {
   return esc(Array.isArray(s.type) ? s.type.join(' / ') : s.type || 'any')
 }
 function detail(s = {}) {
-  const fields = ['enum', 'const', 'default', 'format', 'minimum', 'maximum', 'exclusiveMinimum', 'exclusiveMaximum', 'minLength', 'maxLength', 'minItems', 'maxItems', 'pattern', 'additionalProperties']
-  return fields.filter(k => k in s).map(k => `${k}: <code>${esc(JSON.stringify(s[k]))}</code>`).join('<br>')
+  const fields = ['enum', 'const', 'default', 'format', 'minimum', 'maximum', 'exclusiveMinimum', 'exclusiveMaximum', 'minLength', 'maxLength', 'minItems', 'maxItems', 'uniqueItems', 'pattern', 'additionalProperties']
+  const constraints = fields.filter(k => k in s).map(k => `${k}: <code>${esc(JSON.stringify(s[k]))}</code>`)
+  if (s.items?.pattern) constraints.push(`items.pattern: <code>${esc(s.items.pattern)}</code>`)
+  return constraints.join('<br>')
 }
 const generated = new Map()
 for (const contract of contracts) {
@@ -60,7 +62,7 @@ for (const contract of contracts) {
       return esc(text.trimEnd())
     }
     const product = space ? 'Orpheus Space' : 'Orpheus'
-    const intro = ru ? `Справочник построен из OpenAPI ${product}. Описания переведены на русский. В блоках JSON Schema сохранён исходный контракт.` : `Generated from the ${product} OpenAPI contract. Usage guidance is provided in the integration guides.`
+    const intro = ru ? `Справочник построен из OpenAPI ${product}. Описания переведены на русский. Схемы приведены в формате OpenAPI ${spec.openapi}.` : `Generated from the ${product} OpenAPI contract. Usage guidance is provided in the integration guides.`
     const links = space
       ? (ru ? '[Правила API](conventions.md) · [Задания](../../space/schedules.md) · [Схемы данных](schemas.md)' : '[API conventions](conventions.md) · [Schedules](../../space/schedules.md) · [Data schemas](schemas.md)')
       : (ru ? '[Авторизация, ошибки и повторы](conventions.md) · [Пример интеграции](../../integrations/custom/first-session.md) · [Схемы данных](schemas.md)' : '[Authentication, errors and retries](conventions.md) · [Integration example](../../integrations/custom/first-session.md) · [Data schemas](schemas.md)')
@@ -115,7 +117,7 @@ for (const contract of contracts) {
         for (const [field,p] of Object.entries(s.properties)) schemas.push(`| \`${field}\` | ${(s.required || []).includes(field) ? (ru ? 'Да' : 'Yes') : (ru ? 'Нет' : 'No')} | ${type(p)} | ${describe(p.description)} ${detail(p)} |`)
         schemas.push('')
       }
-      schemas.push('## JSON Schema', '', '```json', JSON.stringify(s, null, 2), '```', '', `[${ru ? 'Все схемы' : 'All schemas'}](schemas.md) · [HTTP API](index.md)`)
+      schemas.push(spec.openapi.startsWith('3.0.') ? `## ${ru ? 'Схема OpenAPI' : 'OpenAPI schema'} ${spec.openapi} {#json-schema}` : '## JSON Schema', '', '```json', JSON.stringify(s, null, 2), '```', '', `[${ru ? 'Все схемы' : 'All schemas'}](schemas.md) · [HTTP API](index.md)`)
       generated.set(base + `schema-${name.toLowerCase()}.md`, schemas.join('\n') + '\n')
     }
     generated.set(base + 'schemas.md', schemaIndex.join('\n') + '\n')

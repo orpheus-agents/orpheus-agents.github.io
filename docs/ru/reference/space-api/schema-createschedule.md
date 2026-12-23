@@ -18,7 +18,7 @@
 | `owner_email` | Нет | string / null | Пользователь SAML без прав администратора использует email своей сессии. Пропуск поля подставляет его, явный null запрещён. При полном доступе допустим любой владелец или null. minLength: <code>1</code> |
 | `services` | Нет | [ServiceCodes](schema-servicecodes.md) |   |
 
-## JSON Schema
+## Схема OpenAPI 3.0.3 {#json-schema}
 
 ```json
 {

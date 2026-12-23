@@ -2,7 +2,7 @@
 
 Unique service codes. Order is insignificant on input. Admission rejects unknown codes. Responses return sorted selections.
 
-**Type:** array&lt;string&gt;
+**Type:** array&lt;string&gt; uniqueItems: <code>true</code><br>items.pattern: <code>^[a-z][a-z0-9_-]*$</code>
 
 ## JSON Schema
 

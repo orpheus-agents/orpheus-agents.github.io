@@ -18,7 +18,7 @@ HTTPBearer / BrowserSession
 
 | Имя | Где | Обязательный | Тип | Описание и ограничения |
 | --- | --- | --- | --- | --- |
-| `code` | query | Нет | array&lt;string&gt; | Точное совпадение с одним из кодов. Для нескольких кодов повторите параметр. Нельзя сочетать с search. minItems: <code>1</code><br>maxItems: <code>50</code> |
+| `code` | query | Нет | array&lt;string&gt; | Точное совпадение с одним из кодов. Для нескольких кодов повторите параметр. Нельзя сочетать с search. minItems: <code>1</code><br>maxItems: <code>50</code><br>uniqueItems: <code>true</code><br>items.pattern: <code>^[a-z][a-z0-9_-]{0,63}$</code> |
 | `search` | query | Нет | string | Поиск подстроки в коде, названии или описании с простым регистровым свёртыванием Unicode. Straße совпадает с STRAẞE, но не с STRASSE. Нужен хотя бы один непробельный символ. Для поиска за пределами ASCII база и клиент должны использовать UTF-8. Нельзя сочетать с code. minLength: <code>1</code> |
 | `limit` | query | Нет | integer |  default: <code>50</code><br>minimum: <code>1</code><br>maximum: <code>200</code> |
 | `cursor` | query | Нет | string |  minLength: <code>1</code><br>maxLength: <code>8192</code> |

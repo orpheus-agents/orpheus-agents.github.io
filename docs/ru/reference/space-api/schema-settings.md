@@ -10,7 +10,7 @@
 | `default_template` | Да | string | Настроенный шаблон по умолчанию для создания. Проверяйте его через GET /api/v1/templates?name=... без фильтра active. Запись может отсутствовать или быть неактивной.  |
 | `browser_auth` | Да | string |  enum: <code>["api_only","anonymous","saml"]</code> |
 
-## JSON Schema
+## Схема OpenAPI 3.0.3 {#json-schema}
 
 ```json
 {

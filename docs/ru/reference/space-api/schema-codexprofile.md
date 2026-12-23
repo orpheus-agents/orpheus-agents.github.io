@@ -11,7 +11,7 @@
 | `personality` | Нет | string |  enum: <code>["none","friendly","pragmatic"]</code> |
 | `service_tier` | Нет | string |  minLength: <code>1</code> |
 
-## JSON Schema
+## Схема OpenAPI 3.0.3 {#json-schema}
 
 ```json
 {

@@ -20,7 +20,7 @@
 | `instructions` | Да | string |   |
 | `is_default` | Да | boolean |   |
 
-## JSON Schema
+## Схема OpenAPI 3.0.3 {#json-schema}
 
 ```json
 {

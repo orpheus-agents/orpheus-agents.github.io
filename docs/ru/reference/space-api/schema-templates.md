@@ -10,7 +10,7 @@
 | `prev_cursor` | Да | string / null |   |
 | `items` | Да | array&lt;[Template](schema-template.md)&gt; |   |
 
-## JSON Schema
+## Схема OpenAPI 3.0.3 {#json-schema}
 
 ```json
 {
