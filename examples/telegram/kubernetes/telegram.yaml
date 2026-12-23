@@ -19,7 +19,7 @@ spec:
       terminationGracePeriodSeconds: 30
       containers:
         - name: telegram
-          image: retailcrm/orpheus-telegram:0.2.0
+          image: retailcrm/orpheus-telegram:0.2.1
           args: [serve]
           env:
             - name: ORPHEUS_BASE_URL

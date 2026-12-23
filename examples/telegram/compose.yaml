@@ -17,7 +17,7 @@ services:
     restart: unless-stopped
 
   telegram:
-    image: retailcrm/orpheus-telegram:0.2.0
+    image: retailcrm/orpheus-telegram:0.2.1
     environment:
       DATABASE_URL: postgres://telegram:${POSTGRES_PASSWORD:?Set a hex password in .env}@telegram-db:5432/telegram
       ORPHEUS_BASE_URL: ${ORPHEUS_BASE_URL:?Set ORPHEUS_BASE_URL in .env}

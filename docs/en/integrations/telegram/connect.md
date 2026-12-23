@@ -12,6 +12,9 @@ The bot answers in private chats, groups and individual topics. The connector po
 | --- | --- | --- |
 | Environment → Endpoint | `TELEGRAM_BOT_API_URL` | `https://api.telegram.org` |
 | Credentials | `TELEGRAM_BOT_TOKEN` | Token from BotFather |
+| Environment → Text or Credentials | [`TELEGRAM_PROXY_URL`](../../reference/telegram.md#env-telegram-proxy-url) | Optional proxy for requests from the sandbox |
+
+Set the sandbox proxy separately from the connector proxy. If the URL contains a password, store the entire URL in Credentials. HTTP proxies only require Python 3. For `socks5://` and `socks5h://`, install curl in the sandbox template. Choose `socks5h://` to resolve the Telegram hostname on the proxy.
 
 Create a separate service per bot. Set its code in [`files.service`](../../reference/telegram.md#workflow-files-service). Keep this code out of the agent's [`services`](../../reference/telegram.md#workflow-services). Restrict who can select services in other integrations. The bot token allows sending messages as the bot.
 
