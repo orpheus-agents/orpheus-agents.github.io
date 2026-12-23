@@ -43,7 +43,7 @@ Request a review from the user directly. A team assignment alone does not trigge
 
 The connector posts findings on diff lines. If a line cannot receive a comment, the review body includes the finding with its path and line number. GitHub clears the request upon publication. Request another review to check the same commit or subsequent fixes.
 
-**Incomplete review.** If the agent reviewed the diff and recorded a required check as blocked under the built-in instructions, the bot publishes confirmed findings and a warning. For example, the agent may lack access to the issue requirements. An explanation in the agent’s final response alone does not trigger a warning. The check remains open even with zero findings. The bot omits recommendations and leaves earlier discussions open. Remove the obstacle and request another review.
+**Incomplete review.** If the agent reviewed the diff and recorded a required check as blocked under the built-in instructions, the bot publishes confirmed findings and a warning. For example, the agent may lack access to the issue requirements. An explanation in the agent’s final response alone does not trigger a warning. The warning in the submitted review means that required checks remain unfinished even with zero findings. The bot omits recommendations and leaves earlier discussions open. Remove the obstacle and request another review.
 
 **Review failed.** If the agent could not review the diff, the run failed or unfinished drafts remain, the bot publishes no findings. The default hook failure message includes the reason when available and omits command output. To show the reason in a [custom template](../../reference/github-review.md#workflow), include <code v-pre>{{ .Reason }}</code>.
 
