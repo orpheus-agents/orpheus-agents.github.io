@@ -50,3 +50,5 @@ New sessions use the `telegram/<id>` namespace. To find them on the [sessions pa
 Keep the [service port](../../reference/telegram.md#env-listen-addr) private. `/healthz` checks the process. `/readyz` returns 200 after recovery and 503 during startup or shutdown. Both probes are local.
 
 Watch the last successful poll time `orpheus_telegram_last_poll_timestamp_seconds`, the oldest request age `orpheus_telegram_oldest_input_age_seconds` and increases in `orpheus_telegram_delivery_errors_total`. To diagnose a skipped message, temporarily set [`LOG_LEVEL=debug`](../../reference/telegram.md#env-log-level).
+
+For [voice messages](files.md#voice), monitor `orpheus_telegram_voice_pending` and `orpheus_telegram_voice_processing_seconds` by result. The counter `orpheus_telegram_transcription_requests_total` includes retries. The counter `orpheus_telegram_voice_audio_seconds_total` counts declared duration on the first attempt only.
