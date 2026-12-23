@@ -64,4 +64,4 @@ docker compose logs --tail=100 review
 
 Invalid files, duplicate IDs, overlapping routes or an empty workflow directory prevent the entire connector from starting. See the [validation rules](../../reference/gitlab-review.md#validation).
 
-Accepted reviews retain their original settings and notes even if the workflow changes or is removed. Editing files does not start another review. Assign the bot again after the current review finishes to use the new rules.
+If the workflow changes or is removed, an accepted review keeps its original instructions, templates and incomplete review warning language. Hook failure reasons use the current workflow language, or English if no workflow applies. Editing files does not start another review. Assign the bot again after the current review finishes to use the new rules.

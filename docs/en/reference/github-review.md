@@ -49,6 +49,6 @@ Write the review instructions below the YAML in the [workflow file](../integrati
 
 The connector saves comment templates with the session. To keep error details out of the PR, set `notes.fail` without <code v-pre>{{ .Reason }}</code>.
 
-For an incomplete review, the connector writes its own warning without using `notes.success` or `notes.fail`. It shows the confirmed finding count, the first ten unfinished checks in ID order and the number remaining. An empty or invalid description gets a generic sentence in its place. If space is tight, the list stops at the first description that cannot fit in full. If none fit, the warning keeps both counts.
+For an incomplete review, the connector writes its own warning without using `notes.success` or `notes.fail`. It shows the confirmed finding count, the first ten unfinished checks in ID order and the number remaining. An empty or invalid description gets a generic sentence in its place. If space is tight, the list stops at the first description that cannot fit in full. If none fit, the connector tries a short warning with both counts. If the findings and short warning still exceed the limit, publication fails and the PR receives no findings.
 
 The warning and fallback use the `language` saved at the start of the review. Values `ru`, `ru-*` and `Russian` select Russian regardless of case. Other values select English. Hook failure reasons follow the same rule with the current workflow language.
