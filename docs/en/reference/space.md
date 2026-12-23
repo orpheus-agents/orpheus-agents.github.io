@@ -90,7 +90,7 @@ Changing the effective base configuration starts fresh context on the next execu
 
 The [service catalog](space-api/get-services.md) returns one page of `items` with each service’s [UUID and code](space-api/schema-service.md). Use the [same filters and pagination parameters as in Orpheus](../configuration/secrets.md#services). Supply codes in the schedule’s [`services`](space-api/schema-createschedule.md) field. If an administrator deletes and recreates a service with the same code, its UUID changes. See [how to apply changes to a reused session](../space/schedules.md#environment).
 
-There are no default services or ENV lists in Space configuration. An omitted selection on creation is `[]`. An empty selection removes all selected services. Unknown codes return `422`. Catalog failures return `503` when validation is needed. Unchanged selections and clearing services can be saved without catalog access. Resuming a paused schedule validates its complete selection.
+There are no default services or ENV lists in Space configuration. An omitted selection on creation is `[]`. An empty selection removes all selected services. An unknown code returns `422` during schedule validation. Catalog failures return `503` when validation is needed. Unchanged selections and clearing services can be saved without catalog access. Resuming a paused schedule validates its complete selection.
 
 ## Profiles and templates {#catalogs}
 

@@ -139,7 +139,9 @@ The [service catalog](get-services.md) returns one page in `items`, ordered by a
 
 Use `search` to find services by code, name or description. To load selected services, repeat `code` for each exact code, up to 50 distinct codes per request. You cannot combine `code` with `search`.
 
-Services are selected explicitly without defaults. Every caller with read access sees the same catalog. Unknown codes return `422`, and a required catalog that is unavailable returns `503 core_unavailable`. Unchanged selections and clearing services do not require the service catalog. Resuming validates the full selection. A service definition change under the same code requires [resetting reusable context](reset-session.md). Prepared occurrence requests keep their accepted configuration.
+If a valid code is missing from the catalog, the request returns `200` and omits that code. To identify missing services, compare the requested codes with the codes in `items` across all response pages.
+
+Services are selected explicitly without defaults. Every caller with read access sees the same catalog. When validating the service selection for a schedule, Space returns `422` for an unknown code and `503 core_unavailable` if the catalog is unavailable. Unchanged selections and clearing services do not require the service catalog. Resuming validates the full selection. A service definition change under the same code requires [resetting reusable context](reset-session.md). Prepared occurrence requests keep their accepted configuration.
 
 The [template catalog](get-templates.md) returns `items`, `next_cursor` and `prev_cursor`. It includes active and inactive records and accepts `active`, exact case-sensitive `name`, case-insensitive literal `name_contains`, `limit` (1–200, default 50) and `cursor`. Name filters are mutually exclusive. Preserve filters when using either returned cursor. Resolve stored selections and `default_template` from [settings](get-settings.md) with `name` and no activity filter.
 
