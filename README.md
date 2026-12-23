@@ -33,7 +33,7 @@ npm run test:kubernetes
 - `check` audits dependencies for moderate or higher vulnerabilities and verifies OpenAPI checksums and generated content, language parity, code blocks, request schemas, initializer behavior, hook publication, Compose configuration, production build, local links and anchors.
 - `test:browser` checks both languages on desktop and mobile: the project site and its interactive sections, navigation, theme, search, API links and language switching.
 - `test:stack` starts isolated, disposable Orpheus and Space PostgreSQL/API/web stacks from the documented published images. It loads the GitLab review workflow with networking disabled, validates the Mattermost workflow offline and verifies readiness, web proxying, Space CRUD and browser-write protection. It checks the local connection with a Space worker and confirms submission to Orpheus. It does not start the Orpheus worker or call model providers, AgentBox or Mattermost. It removes its own containers and volumes on exit.
-- `test:kubernetes` creates a disposable kind cluster with its own kubeconfig, runs migrations against a temporary PostgreSQL instance, starts API, worker and Web, checks the proxied sessions endpoint and validates the connector workflow offline.
+- `test:kubernetes` creates a disposable kind cluster with its own kubeconfig, runs migrations against a temporary PostgreSQL instance, starts API, worker and Web, checks the proxied sessions endpoint and validates the Mattermost workflow offline. It also runs Telegram migrations in a dedicated database and verifies a Kustomize workflow update with polling scaled to zero.
 
 To inspect the static build:
 
@@ -51,7 +51,7 @@ The preview binds to `127.0.0.1`. Production assets are in `docs/.vitepress/dist
 - `docs/.vitepress/theme/` extends VitePress with the Orpheus visual identity. Brand assets come from Orpheus Web. The bundled fonts are distributed under their included SIL OFL licenses.
 - `docs/.vitepress/theme/home/` is the project site shown on the home pages. See [Project site](#project-site).
 - `examples/quickstart/` contains the minimal runnable deployment.
-- `examples/telegram/` connects a Telegram bot to an existing Orpheus installation and runs its own PostgreSQL database.
+- `examples/telegram/` connects a Telegram bot via Compose or Kubernetes. Compose runs PostgreSQL. Kubernetes uses an existing dedicated database.
 - `examples/gitlab-review/` contains a connector deployment and a project-specific review workflow.
 - `examples/space/` contains a separate Space deployment and a paused schedule payload.
 - `examples/helpdesk/` contains short illustrative Python scripts, not a production connector. Adapt the hypothetical helpdesk API before use.
@@ -128,7 +128,8 @@ Every system in `systems.ts` carries a label with the ready way to connect. Chec
 | MCP | Grafana | [mcp-grafana](https://github.com/grafana/mcp-grafana) |
 | MCP | Bitrix24 | [Bitrix24 MCP](https://mcp.bitrix24.ru/) |
 | MCP | Yandex Tracker | [MCP Hub templates of Yandex AI Studio](https://aistudio.yandex.ru/docs/ru/ai-studio/concepts/mcp-hub/templates.html) |
-| Community MCP | RetailCRM, amoCRM, 1C, YCLIENTS | Servers by community authors. The vendors publish none |
+| MCP | RetailCRM | [RetailCRM MCP](https://www.retailcrm.ru/mcp) |
+| Community MCP | amoCRM, 1C, YCLIENTS | Servers by community authors. The vendors publish none |
 | Bot API | Yandex Messenger, MAX | [Yandex Messenger](https://yandex.ru/dev/messenger/doc/ru/), [MAX](https://dev.max.ru/docs-api) |
 
 ## Update the API reference

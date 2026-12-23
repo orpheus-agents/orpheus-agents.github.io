@@ -10,7 +10,7 @@ next:
 
 ```sh
 docker compose config --quiet
-docker compose pull
+docker compose pull db migrate api worker web
 docker compose up -d --wait db api worker web
 curl -fsS http://localhost:9100/ready
 ```
@@ -33,4 +33,4 @@ The API listens on port 8000. The web interface allows local access, including t
 
 Continue to [configure the agent and start the bot](mattermost.md).
 
-You can also [connect Telegram](../integrations/telegram/connect.md#compose) to this installation. The connector runs in a separate Compose project.
+You can also [connect Telegram](../integrations/telegram/connect.md#compose) to this installation. The connector runs in a separate Compose project. Without a Mattermost token, start only the named services above. Running `docker compose up` without service names also starts Mattermost.

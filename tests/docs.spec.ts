@@ -103,9 +103,12 @@ for (const lang of ['ru', 'en']) {
     for (const name of ['Mattermost', 'Telegram']) {
       const item = systems.locator('.systems-group li.connector', { hasText: name })
       await expect(item).toContainText(ru ? 'готовый коннектор' : 'ready-made connector')
-      await expect(item.getByRole('link', { name })).toHaveAttribute('href', `/${lang}/integrations/${name.toLowerCase()}/connect.html`)
+    }
+    for (const name of ['Mattermost', 'Telegram', 'GitLab', 'GitHub']) {
+      await expect(systems.getByRole('link', { name, exact: true })).toHaveAttribute('href', `/${lang}/integrations/${name.toLowerCase()}/connect.html`)
     }
     await expect(systems.locator('.systems-group li', { hasText: 'Redmine' })).toContainText('CLI')
+    await expect(systems.locator('li', { hasText: 'RetailCRM' }).locator('small')).toHaveText('MCP')
     await expect(systems.locator('.systems-group li.review', { hasText: 'GitLab' })).toContainText(ru ? 'ревью MR, CLI и MCP' : 'MR review, CLI and MCP')
     await expect(systems.locator('.systems-group li.review', { hasText: 'GitHub' })).toContainText(ru ? 'ревью PR, CLI и MCP' : 'PR review, CLI and MCP')
     await expect(systems.locator('.systems-group img')).toHaveCount(16)
@@ -185,6 +188,7 @@ for (const lang of ['ru', 'en']) {
       ['reference/space-api/list-schedules', 'API'],
       ['reference/space-api/schema-schedule', 'API'],
       ['reference/space-api/conventions', 'API'],
+      ['integrations/telegram/kubernetes', lang === 'ru' ? 'Интеграции' : 'Integrations'],
       ['integrations/telegram/connect', lang === 'ru' ? 'Интеграции' : 'Integrations'],
       ['integrations/mattermost/workflow', lang === 'ru' ? 'Интеграции' : 'Integrations'],
       ['integrations/custom/helpdesk', lang === 'ru' ? 'Интеграции' : 'Integrations'],

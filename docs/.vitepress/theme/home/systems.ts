@@ -51,7 +51,7 @@ const groups = (names: Names): Group[] => [
   {
     title: names.business,
     systems: [
-      { name: 'RetailCRM', logo: 'retailcrm', way: 'community' },
+      { name: 'RetailCRM', logo: 'retailcrm', way: 'mcp' },
       { name: names.bitrix, logo: 'bitrix24', way: 'mcp' },
       { name: 'amoCRM', logo: 'amocrm', way: 'community' },
       { name: names.one, logo: '1c', way: 'community' },
@@ -69,8 +69,8 @@ const groups = (names: Names): Group[] => [
   {
     title: names.engineering,
     systems: [
-      { name: 'GitLab', logo: 'gitlab', way: 'review' },
-      { name: 'GitHub', logo: 'github', way: 'prReview' },
+      { name: 'GitLab', logo: 'gitlab', way: 'review', guide: '/integrations/gitlab/connect' },
+      { name: 'GitHub', logo: 'github', way: 'prReview', guide: '/integrations/github/connect' },
       { name: 'Sentry', logo: 'sentry', way: 'both' },
       { name: 'Grafana', logo: 'grafana', way: 'mcp' },
     ],

@@ -11,9 +11,15 @@ for (const [name, key] of [['orpheus','ORPHEUS_VERSION'],['orpheus-mattermost','
   if (exampleEnv[key] !== upstream[name].tag.slice(1)) throw Error(`Example image version differs from documentation source: ${name}`)
 }
 for (const [file, name] of Object.entries({
-  migrate: 'orpheus', api: 'orpheus', worker: 'orpheus', web: 'orpheus-web', 'bot/mattermost': 'orpheus-mattermost',
+  'quickstart/kubernetes/migrate': 'orpheus',
+  'quickstart/kubernetes/api': 'orpheus',
+  'quickstart/kubernetes/worker': 'orpheus',
+  'quickstart/kubernetes/web': 'orpheus-web',
+  'quickstart/kubernetes/bot/mattermost': 'orpheus-mattermost',
+  'telegram/kubernetes/migrate': 'orpheus-telegram',
+  'telegram/kubernetes/telegram': 'orpheus-telegram',
 })) {
-  const [workload] = parseAllDocuments(readFileSync(`examples/quickstart/kubernetes/${file}.yaml`, 'utf8'))
+  const [workload] = parseAllDocuments(readFileSync(`examples/${file}.yaml`, 'utf8'))
   const image = workload.toJS().spec.template.spec.containers[0].image
   if (image !== `retailcrm/${name}:${upstream[name].tag.slice(1)}`) throw Error(`Unexpected Kubernetes image in ${file}: ${image}`)
 }
@@ -82,7 +88,7 @@ for (const [example, components] of composeExamples) {
   const cwd = `examples/${example}`
   const env = {
     ...process.env, TELEGRAM_BOT_TOKEN: 'fixture', ORPHEUS_BASE_URL: 'https://orpheus.example.com', POSTGRES_PASSWORD: 'fixture-password', ENV_ENCRYPTION_KEY: 'Zm9yLWxvY2FsLWRldmVsb3BtZW50LW9ubHktMzJieXQ=',
-    ORPHEUS_API_KEY: 'fixture', AGENTBOX_API_KEY: 'fixture', MATTERMOST_BOT_TOKEN: 'fixture', ORPHEUS_SPACE_API_KEY: 'space-fixture', GITLAB_TOKEN: 'gitlab-fixture',
+    ORPHEUS_API_KEY: 'fixture', AGENTBOX_API_KEY: 'fixture', MATTERMOST_BOT_TOKEN: '', ORPHEUS_SPACE_API_KEY: 'space-fixture', GITLAB_TOKEN: 'gitlab-fixture',
   }
   // An empty Compose input exercises each image default independently of the example dotenv pins checked above.
   for (const [, key] of readFileSync(`${cwd}/.env.example`, 'utf8').matchAll(/^(ORPHEUS_\w*VERSION)=/gm)) env[key] = ''

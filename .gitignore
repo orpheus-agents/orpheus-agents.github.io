@@ -12,3 +12,4 @@ __pycache__/
 examples/quickstart/kubernetes/orpheus.toml
 examples/quickstart/kubernetes/bot/workflows/
 examples/telegram/workflows/
+examples/telegram/kubernetes/workflows/

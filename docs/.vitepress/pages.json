@@ -130,6 +130,11 @@
     "Connect a bot"
   ],
   [
+    "integrations/telegram/kubernetes",
+    "Telegram в Kubernetes",
+    "Telegram on Kubernetes"
+  ],
+  [
     "integrations/telegram/workflow",
     "Чаты, темы и доступ",
     "Chats, topics and access"

@@ -10,10 +10,12 @@
 
 | Поле сервиса | Имя переменной в песочнице | Значение |
 | --- | --- | --- |
-| Адрес | `TELEGRAM_BOT_API_URL` | `https://api.telegram.org` |
-| Секрет `bot` | `TELEGRAM_BOT_TOKEN` | Токен от BotFather |
+| Окружение → Адрес сервиса | `TELEGRAM_BOT_API_URL` | `https://api.telegram.org` |
+| Учётные данные | `TELEGRAM_BOT_TOKEN` | Токен от BotFather |
 
 Для каждого бота создайте отдельный сервис. Его код задайте в [`files.service`](../../reference/telegram.md#workflow-files-service). Не добавляйте этот код в [`services`](../../reference/telegram.md#workflow-services) агента. Ограничьте доступ к выбору сервисов в других интеграциях. С токеном бота можно отправлять сообщения от его имени.
+
+Выберите [запуск в Kubernetes](kubernetes.md) или выполните команды Docker Compose ниже. После запуска [откройте доступ по ID](#test).
 
 ## Настройте Docker Compose {#compose}
 
@@ -45,7 +47,7 @@ openssl rand -hex 24
 
 Если на этом компьютере уже работает [быстрый старт Compose](../../getting-started/launch.md), возьмите ключ из `examples/quickstart/.env`. Укажите `ORPHEUS_BASE_URL=http://api:8000` и добавьте в `examples/telegram/.env` строку `COMPOSE_FILE=compose.yaml:compose.quickstart.yaml`. Второй файл подключает коннектор к сети быстрого старта. В Windows разделите имена файлов точкой с запятой.
 
-## Проверьте подключение {#start}
+## Запустите коннектор в Compose {#start}
 
 ```sh
 docker compose config --quiet
@@ -56,10 +58,12 @@ docker compose up -d --wait telegram
 curl -fsS http://localhost:8082/readyz
 ```
 
-`validate` проверяет настройки, маршруты, токен и отсутствие webhook через Telegram API. Чтобы проверить связь с Orpheus, отправьте первую задачу.
+`validate` проверяет настройки, маршруты, токен и отсутствие webhook через Telegram API.
+
+## Разрешите первый запрос {#test}
 
 1. Напишите боту `/id` в личном чате. Это единственная команда без доступа к агенту.
 2. В `workflows/assistant.md` замените `allowed_user_ids: []` на `allowed_user_ids: [123456789]` со своим числовым ID. [Примените workflow](operations.md#reload).
 3. Напишите «Ответь одним словом „готов“». Проверьте ответ в чате и запуск в [веб-интерфейсе](../../web/overview.md) в пространстве имён `telegram`.
 
-Затем [подключите группу или тему](workflow.md) и проверьте, кто может запускать агента.
+[Проверьте результат](../../getting-started/first-task.md#telegram), затем [подключите группу или тему](workflow.md) и проверьте, кто может запускать агента.

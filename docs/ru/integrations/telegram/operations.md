@@ -4,6 +4,8 @@
 
 ## Примените изменения {#reload}
 
+В Kubernetes используйте инструкции для [workflow](kubernetes.md#start), [замены Secret](kubernetes.md#secret) и [обновления версии](kubernetes.md#upgrade). В Compose при смене токена обновите его и в `.env`, и в [сервисе бота](connect.md#bot).
+
 В [примере Compose](connect.md#compose) измените `workflows/assistant.md` или `.env`. Из каталога `examples/telegram` проверьте настройки и пересоздайте контейнер. Если проверка не прошла, исправьте ошибку до перезапуска.
 
 ```sh
@@ -13,9 +15,13 @@ docker compose up -d --force-recreate --no-deps --wait telegram
 
 Смена владельца маршрута сбрасывает диалог и запрашивает отмену работы. При удалении бота из конфигурации это затрагивает все его диалоги. Если изменили профиль в Orpheus и хотите начать с новым окружением, отправьте [`/new`](conversation.md#commands).
 
+## Обновите образ в Compose {#image}
+
 При смене образа сначала сделайте резервную копию. Остановите старый экземпляр, обновите тег в `compose.yaml` и [повторите миграции, проверку и запуск](connect.md#start). В Kubernetes выберите стратегию `Recreate` и дайте процессу хотя бы 10 секунд на завершение.
 
 ## Найдите причину сбоя {#diagnostics}
+
+Для Kubernetes откройте [логи пода и системный порт](kubernetes.md#start). Для Compose выполните команды из `examples/telegram`.
 
 ```sh
 docker compose logs --since=10m telegram

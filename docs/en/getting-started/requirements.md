@@ -4,9 +4,7 @@ next: false
 
 # Prepare your environment
 
-The quick start ends with a bot answering in Mattermost and its work visible in the Orpheus web interface.
-
-If Orpheus is running, you can [connect Telegram](../integrations/telegram/connect.md) without a Mattermost server. The connector has its own Compose example.
+Choose Telegram or Mattermost. You will start a bot and verify its work in the Orpheus web interface. If the core is running, go straight to [Telegram setup](../integrations/telegram/connect.md) or [Mattermost setup](../integrations/mattermost/connect.md).
 
 ## Choose a deployment method {#choose}
 
@@ -23,8 +21,10 @@ Compose is the simplest option for a local trial. If your team has a cluster, th
 
 1. Create an AgentBox project and obtain an [API key](https://docs.agentbox.ru/en/quickstart/api-key/). [Build a template in this project](https://docs.agentbox.ru/en/templates/) with Codex CLI and Python 3.9 or newer. The examples use the alias `codex` with a `default` tag. A public template owned by another project cannot be registered in Orpheus.
 2. Prepare a model provider API key. The example uses `gpt-6-sol`.
-3. Prepare a Mattermost server with an HTTPS address. The connector needs access to this server to exchange messages. AgentBox sandboxes need access to download attachments and upload files created by the agent. If you need to deploy Mattermost, follow the [instructions below](#if-mattermost-is-not-installed).
-4. Create a bot using the [connection guide](../integrations/mattermost/connect.md) and save its token.
+
+**Telegram.** Create a bot with [@BotFather](https://t.me/BotFather) and save its token. For [Kubernetes](../integrations/telegram/kubernetes.md#prepare), prepare a second PostgreSQL database on the same server or another one. Compose includes the connector database.
+
+**Mattermost.** Prepare a Mattermost server with an HTTPS address. The connector needs access to this server to exchange messages. AgentBox sandboxes need access to download attachments and upload files created by the agent. If you need to deploy Mattermost, follow the [instructions below](#if-mattermost-is-not-installed). Create a bot using the [connection guide](../integrations/mattermost/connect.md) and save its token.
 
 ## Download the example {#download}
 
@@ -35,7 +35,7 @@ cd orpheus-agents.github.io/examples/quickstart
 
 Choose one option. Run subsequent commands from its working directory.
 
-| Method | Initialization | Working directory | Workflow file |
+| Method | Initialization | Working directory | Mattermost workflow |
 | --- | --- | --- | --- |
 | Docker Compose | `python3 init.py` | `examples/quickstart` | `workflows/assistant.md` |
 | Kubernetes | `python3 init.py --kubernetes`, then `cd kubernetes` | `examples/quickstart/kubernetes` | `bot/workflows/assistant.md` |
@@ -44,8 +44,11 @@ The script creates `.env`, [`orpheus.toml`](../configuration/profiles.md) and a 
 
 ## Fill in the settings {#settings}
 
-1. Set [`AGENTBOX_API_KEY`](../reference/environment.md#env-agentbox-api-key) and [`MATTERMOST_BOT_TOKEN`](../integrations/mattermost/connect.md) in `.env`. Keep a backup of the [encryption key](../operations/backup.md) in secure storage. Keep `.env` private.
-2. In the workflow file, replace `https://chat.example.com` in [`mattermost.base_url`](../reference/mattermost.md#workflow-mattermost-base-url) with your Mattermost HTTPS address.
+Set [`AGENTBOX_API_KEY`](../reference/environment.md#env-agentbox-api-key) in `.env`. Keep a backup of the [encryption key](../operations/backup.md) in secure storage. Keep `.env` private.
+
+**Telegram.** Leave `MATTERMOST_BOT_TOKEN` empty. Skip the Mattermost workflow. After starting the core, configure the separate connector project for [Compose](../integrations/telegram/connect.md#compose) or [Kubernetes](../integrations/telegram/kubernetes.md).
+
+**Mattermost.** Set [`MATTERMOST_BOT_TOKEN`](../integrations/mattermost/connect.md) in `.env`. In the workflow file, replace `https://chat.example.com` in [`mattermost.base_url`](../reference/mattermost.md#workflow-mattermost-base-url) with your Mattermost HTTPS address.
 
 ## If Mattermost is not installed
 

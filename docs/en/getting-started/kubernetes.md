@@ -67,3 +67,5 @@ kubectl -n orpheus port-forward service/orpheus-web 8085:8080
 ```
 
 Keep the terminal open. Continue to [configure the agent and start the bot](mattermost.md). If the Web pod restarts, repeat the [port forwarding command](https://kubernetes.io/docs/reference/kubectl/generated/kubectl_port-forward/).
+
+For Telegram, [configure the agent](mattermost.md#agent) and use the [separate manifests](../integrations/telegram/kubernetes.md). Run those commands in a second terminal.

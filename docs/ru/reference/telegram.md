@@ -4,6 +4,8 @@
 
 ## Окружение процесса {#environment}
 
+В [примере Kubernetes](../integrations/telegram/kubernetes.md#prepare) адрес ядра и каталог workflow задаются в `telegram.yaml`, учётные данные и язык — в Secret `orpheus-telegram`.
+
 Передайте переменные процессу. При запуске через Compose укажите их в `environment` контейнера. Программа сама не читает `.env`.
 
 | Поле | По умолчанию | Назначение |

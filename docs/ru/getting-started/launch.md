@@ -10,7 +10,7 @@ next:
 
 ```sh
 docker compose config --quiet
-docker compose pull
+docker compose pull db migrate api worker web
 docker compose up -d --wait db api worker web
 curl -fsS http://localhost:9100/ready
 ```
@@ -33,4 +33,4 @@ API доступен на порту 8000. Веб-интерфейс досту�
 
 Перейдите к [настройке агента и запуску бота](mattermost.md).
 
-К этому же стенду можно [подключить Telegram](../integrations/telegram/connect.md#compose). Коннектор запускается отдельным Compose-проектом.
+К этому же стенду можно [подключить Telegram](../integrations/telegram/connect.md#compose). Коннектор запускается отдельным Compose-проектом. Без токена Mattermost запускайте только сервисы из команды выше. Команда `docker compose up` без списка сервисов запустит и Mattermost.

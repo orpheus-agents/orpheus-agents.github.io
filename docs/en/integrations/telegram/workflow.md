@@ -1,6 +1,6 @@
 # Chats, topics and access
 
-In the [Compose example](connect.md#compose), each Markdown file in `workflows/` defines one assistant. Put YAML settings at the top and [agent instructions](../../configuration/instructions.md) after the second `---` line. Keep the token in an environment variable. Only its name goes in the file.
+In both the [Compose](connect.md#compose) and [Kubernetes](kubernetes.md#prepare) examples, each Markdown file in `workflows/` defines one assistant. Put YAML settings at the top and [agent instructions](../../configuration/instructions.md) after the second `---` line. Keep the token in an environment variable. Only its name goes in the file.
 
 ## Allow private chats and a group {#access}
 

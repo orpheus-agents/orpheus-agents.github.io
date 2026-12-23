@@ -4,6 +4,8 @@ Run a single connector instance per bot. One process can handle multiple bots. G
 
 ## Apply changes {#reload}
 
+In Kubernetes follow the steps for [workflows](kubernetes.md#start), [Secret replacement](kubernetes.md#secret) and [upgrades](kubernetes.md#upgrade). In Compose rotate the token in both `.env` and the [bot service](connect.md#bot).
+
 In the [Compose example](connect.md#compose), edit `workflows/assistant.md` or `.env`. From `examples/telegram` validate the settings and recreate the container. If validation fails, fix the error before restarting.
 
 ```sh
@@ -13,9 +15,13 @@ docker compose up -d --force-recreate --no-deps --wait telegram
 
 Reassigning a route to another workflow resets the conversation and requests cancellation. Removing a bot from configuration affects all its conversations. After editing a profile in Orpheus, use [`/new`](conversation.md#commands) to start with a fresh environment.
 
+## Update the Compose image {#image}
+
 Before changing the image, take a backup. Stop the old instance, update the tag in `compose.yaml` and [repeat migration, validation and startup](connect.md#start). In Kubernetes use `Recreate` and allow at least 10 seconds for termination.
 
 ## Diagnose a problem {#diagnostics}
+
+In Kubernetes [inspect the pod logs and forward the service port](kubernetes.md#start). In Compose run these commands from `examples/telegram`.
 
 ```sh
 docker compose logs --since=10m telegram

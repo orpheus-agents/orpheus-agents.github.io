@@ -1,0 +1,19 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: orpheus-telegram-migrate
+spec:
+  backoffLimit: 0
+  template:
+    spec:
+      automountServiceAccountToken: false
+      enableServiceLinks: false
+      restartPolicy: Never
+      containers:
+        - name: migrate
+          image: retailcrm/orpheus-telegram:0.2.0
+          args: [migrate, up]
+          env:
+            - name: DATABASE_URL
+              valueFrom:
+                secretKeyRef: {name: orpheus-telegram, key: DATABASE_URL}
