@@ -14,6 +14,8 @@ Edits count until the request is first sent to Orpheus. After that, send a separ
 
 The bot shows a typing indicator while the agent works. [Comments](../../reference/telegram.md#workflow-send-commentary-messages) arrive as separate silent messages. In groups the final answer replies to the original request. In private it arrives as a separate message. You can enable an [👀 reaction](../../reference/telegram.md#workflow-request-reactions) on the message that started a run.
 
+With [voice messages](files.md#voice) enabled, later messages in the same dialog wait for transcription. Commands `/stop` and `/new` take effect immediately.
+
 ## Read the request in Orpheus {#input}
 
 On the [Conversation tab](../../web/sessions.md#conversation), each message at the start of a run has YAML front matter and a Markdown body. Here is a request from a private chat.

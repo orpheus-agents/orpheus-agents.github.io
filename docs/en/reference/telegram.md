@@ -17,6 +17,10 @@ Pass variables to the process. With Compose, map them in the container’s `envi
 | <span id="env-workflows-dir"></span>`WORKFLOWS_DIR` | `workflows` | Directory of Markdown files, scanned without recursion. At least one workflow is required |
 | <span id="env-telegram-language"></span>`TELEGRAM_LANGUAGE` | `en` | `en` or `ru` for connector messages across all bots. Instructions control the agent’s language |
 | <span id="env-telegram-proxy-url"></span>`TELEGRAM_PROXY_URL` | — | HTTP, HTTPS or SOCKS5 for all bots. Set the sandbox proxy separately in the [service](../integrations/telegram/connect.md#bot) |
+| <span id="env-transcription-api-key"></span>`TRANSCRIPTION_API_KEY` | — | Transcription API key. Required if any workflow enables transcription |
+| <span id="env-transcription-model"></span>`TRANSCRIPTION_MODEL` | `gpt-transcribe` | Speech recognition model |
+| <span id="env-transcription-base-url"></span>`TRANSCRIPTION_BASE_URL` | `https://api.openai.com/v1` | HTTPS API base URL |
+| <span id="env-transcription-proxy-url"></span>`TRANSCRIPTION_PROXY_URL` | — | Dedicated HTTP, HTTPS, SOCKS5 or SOCKS5H proxy for transcription |
 | <span id="env-agentbox-api-key"></span>`AGENTBOX_API_KEY` | — | Key for [file import during a run](../integrations/telegram/files.md#follow-up) |
 | <span id="env-agentbox-api-url"></span>`AGENTBOX_API_URL` | — | Custom AgentBox SDK endpoint |
 | <span id="env-max-request-bytes"></span>`MAX_REQUEST_BYTES` | `1048576` | Bytes per Orpheus request, from 16,384 to 1,048,576 |
@@ -75,3 +79,13 @@ Use YAML and nonempty instructions after the delimiter in a [workflow file](../i
 | <span id="workflow-files-max-file-bytes"></span>`files.max_file_bytes` | `10485760` | Bytes per ordinary file |
 | <span id="workflow-files-max-image-bytes"></span>`files.max_image_bytes` | `20971520` | Bytes per image |
 | <span id="workflow-files-max-batch-bytes"></span>`files.max_batch_bytes` | `104857600` | Bytes per batch of attachments, maximum 100 MiB |
+
+## Voice messages {#voice}
+
+[Set up transcription](../integrations/telegram/files.md#voice)
+
+| Field | Default | Purpose |
+| --- | --- | --- |
+| <span id="workflow-voice-mode"></span>`voice.mode` | `disabled` | `addressed` for authorized direct requests. `allowed` for recordings from listed users. This mode requires a nonempty [access list](#workflow-allowed-user-ids) in groups and topics. `all` for anyone who can post as themselves in the group or topic, including nonmembers |
+| <span id="workflow-voice-max-duration"></span>`voice.max_duration` | `10m` | Maximum recording length. Use a positive duration such as `90s` |
+| <span id="workflow-voice-show-transcription"></span>`voice.show_transcription` | `false` | Quietly reply to a voice request with an expandable transcript |

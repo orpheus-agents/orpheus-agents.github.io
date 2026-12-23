@@ -17,7 +17,7 @@ services:
     restart: unless-stopped
 
   telegram:
-    image: retailcrm/orpheus-telegram:0.4.0
+    image: retailcrm/orpheus-telegram:0.5.0
     environment:
       DATABASE_URL: postgres://telegram:${POSTGRES_PASSWORD:?Set a hex password in .env}@telegram-db:5432/telegram
       ORPHEUS_BASE_URL: ${ORPHEUS_BASE_URL:?Set ORPHEUS_BASE_URL in .env}
@@ -29,6 +29,10 @@ services:
       # AGENTBOX_API_KEY: ${AGENTBOX_API_KEY:-}
       # AGENTBOX_API_URL: ${AGENTBOX_API_URL:-}
       TELEGRAM_PROXY_URL: ${TELEGRAM_PROXY_URL:-}
+      TRANSCRIPTION_API_KEY: ${TRANSCRIPTION_API_KEY:-}
+      TRANSCRIPTION_PROXY_URL: ${TRANSCRIPTION_PROXY_URL:-}
+      TRANSCRIPTION_BASE_URL: ${TRANSCRIPTION_BASE_URL:-}
+      TRANSCRIPTION_MODEL: ${TRANSCRIPTION_MODEL:-}
       LOG_LEVEL: ${LOG_LEVEL:-info}
     volumes:
       - ./workflows:/app/workflows:ro

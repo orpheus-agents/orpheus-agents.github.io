@@ -50,3 +50,5 @@ curl -fsS http://localhost:8082/metrics | grep '^orpheus_telegram_'
 Оставьте [служебный порт](../../reference/telegram.md#env-listen-addr) в закрытой сети. `/healthz` проверяет процесс. `/readyz` возвращает 200 после восстановления состояния и 503 при запуске или остановке. Обе проверки локальные.
 
 Следите за временем последнего успешного опроса `orpheus_telegram_last_poll_timestamp_seconds`, возрастом старейшего запроса `orpheus_telegram_oldest_input_age_seconds` и ростом `orpheus_telegram_delivery_errors_total`. Для диагностики пропущенного сообщения временно включите [`LOG_LEVEL=debug`](../../reference/telegram.md#env-log-level).
+
+Для [голосовых сообщений](files.md#voice) следите за очередью `orpheus_telegram_voice_pending` и временем обработки `orpheus_telegram_voice_processing_seconds` по результатам. Счётчик `orpheus_telegram_transcription_requests_total` включает повторы. `orpheus_telegram_voice_audio_seconds_total` показывает заявленную длительность записей при первой попытке отправки без учёта повторов.

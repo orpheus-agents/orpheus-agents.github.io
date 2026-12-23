@@ -17,6 +17,10 @@
 | <span id="env-workflows-dir"></span>`WORKFLOWS_DIR` | `workflows` | Каталог Markdown-файлов без подкаталогов. Нужен хотя бы один workflow |
 | <span id="env-telegram-language"></span>`TELEGRAM_LANGUAGE` | `en` | `en` или `ru` для служебных сообщений всех ботов. Язык ответов агента задают инструкции |
 | <span id="env-telegram-proxy-url"></span>`TELEGRAM_PROXY_URL` | — | HTTP, HTTPS или SOCKS5 для всех ботов. Прокси песочницы задайте отдельно в [сервисе](../integrations/telegram/connect.md#bot) |
+| <span id="env-transcription-api-key"></span>`TRANSCRIPTION_API_KEY` | — | Ключ API распознавания. Обязателен при включённом распознавании хотя бы в одном workflow |
+| <span id="env-transcription-model"></span>`TRANSCRIPTION_MODEL` | `gpt-transcribe` | Модель распознавания речи |
+| <span id="env-transcription-base-url"></span>`TRANSCRIPTION_BASE_URL` | `https://api.openai.com/v1` | Базовый HTTPS-адрес API |
+| <span id="env-transcription-proxy-url"></span>`TRANSCRIPTION_PROXY_URL` | — | Отдельный прокси HTTP, HTTPS, SOCKS5 или SOCKS5H для распознавания |
 | <span id="env-agentbox-api-key"></span>`AGENTBOX_API_KEY` | — | Ключ для [передачи файлов во время работы](../integrations/telegram/files.md#follow-up) |
 | <span id="env-agentbox-api-url"></span>`AGENTBOX_API_URL` | — | Собственный адрес AgentBox SDK |
 | <span id="env-max-request-bytes"></span>`MAX_REQUEST_BYTES` | `1048576` | Байты на запрос к Orpheus, от 16 384 до 1 048 576 |
@@ -75,3 +79,13 @@
 | <span id="workflow-files-max-file-bytes"></span>`files.max_file_bytes` | `10485760` | Байты на обычный файл |
 | <span id="workflow-files-max-image-bytes"></span>`files.max_image_bytes` | `20971520` | Байты на изображение |
 | <span id="workflow-files-max-batch-bytes"></span>`files.max_batch_bytes` | `104857600` | Байты на пакет вложений, максимум 100 МиБ |
+
+## Голосовые сообщения {#voice}
+
+[Настройка распознавания](../integrations/telegram/files.md#voice)
+
+| Поле | По умолчанию | Назначение |
+| --- | --- | --- |
+| <span id="workflow-voice-mode"></span>`voice.mode` | `disabled` | `addressed` для явных запросов пользователей с доступом. `allowed` для записей людей из списка. В группах и темах этот режим требует непустой [список](#workflow-allowed-user-ids). `all` для всех, кто может писать в группу или тему от своего имени, включая тех, кто в группу не вступил |
+| <span id="workflow-voice-max-duration"></span>`voice.max_duration` | `10m` | Максимальная длительность записи. Укажите положительный интервал, например `90s` |
+| <span id="workflow-voice-show-transcription"></span>`voice.show_transcription` | `false` | Тихий ответ с расшифровкой голосового запроса в сворачиваемой цитате |
