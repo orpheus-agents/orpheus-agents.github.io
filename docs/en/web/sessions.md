@@ -13,7 +13,7 @@ Under **Configuration**, check the session mode, profile, model, [token budget a
 
 ## Services
 
-Session and run cards show the selected [service codes](../configuration/secrets.md#services). A linked code opens the record selected at admission. File-only and deleted services appear as plain codes. Recreating the same code does not restore the link. Open the [run details](../reference/api/schema-run.md) to see which ENV names Orpheus passed to the agent process and each hook. An empty list means Orpheus passed no variables. “No data” means there is no confirmed record for the process.
+Session and run cards show the selected [service codes](../configuration/secrets.md#services). A linked code opens the record selected at admission. A selection without a recorded UUID or with a deleted service appears as a plain code. Recreating the same code does not restore the link. Open the [run details](../reference/api/schema-run.md) to see which ENV names Orpheus passed to the agent process and each hook. An empty list means Orpheus passed no variables. “No data” means there is no confirmed record for the process.
 
 ## Conversation {#conversation}
 

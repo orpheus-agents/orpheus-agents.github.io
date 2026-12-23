@@ -8,6 +8,8 @@ Start with `docker compose ps -a`, run details and the relevant service logs.
 | Mattermost bot does not answer | Channel membership, mention, [`include_ids`](../reference/mattermost.md#workflow-include-ids), [`reconcile_from`](../reference/mattermost.md#workflow-reconcile-from), token |
 | Workflow fails to load | [`validate`](../integrations/mattermost/reload.md), YAML, string [`revision`](../reference/mattermost.md#workflow-revision), overlapping routes |
 | [`unknown_profile`](../configuration/profiles.md) | Exact profile name, profile activity and account activity in Settings |
+| [`unknown_service`](../configuration/secrets.md#services) | Match the codes in the workflow or Space schedule to **Settings → Services**. For Mattermost, also check [`files.service`](../reference/mattermost.md#workflow-files-service) |
+| `environment_unavailable` / `hook_environment_unavailable` | Check that the selected services exist, [`env_from`](../configuration/secrets.md#individual-variables) names are allowed and set on the worker, and assignments to the same variable in one scope agree |
 | [`validation_error`](../reference/api/schema-error.md) | [`error.details`](../reference/api/schema-error.md) for the invalid field path |
 | [`capacity_exhausted`](../configuration/limits.md) | Active work, pending sandbox cleanup and concurrency limit |
 | `sandbox_provision_timeout` | AgentBox availability and worker logs. The [initial provisioning deadline](../reference/environment.md#env-sandbox-provision-timeout-seconds) expires separately from the run timeout |
@@ -28,7 +30,7 @@ Open the run's [**Broker** tab](../web/sessions.md#broker). Look up the request 
 | --- | --- |
 | `upstream` | The service returned the status. For 401 or 403, check its credential and permissions |
 | `denied` | For 401, check token signing and the authentication method. Send the token only once. For 403, check that the service is still selected and available [during this run phase](../configuration/secrets.md#broker) |
-| `unavailable` | For 503, check database connectivity and broker access to the [decryption key](../reference/environment.md#env-broker-encryption-key). For a file-defined service, check the broker environment |
+| `unavailable` | For 503, check database connectivity and broker access to the [decryption key](../reference/environment.md#env-broker-encryption-key). |
 | `timeout`, `transport_error`, `client_disconnected` | Check client and run timeouts, connectivity and proxy logs. An interrupted transfer can still show HTTP 200 if headers were already sent |
 
 ## Collect diagnostic context

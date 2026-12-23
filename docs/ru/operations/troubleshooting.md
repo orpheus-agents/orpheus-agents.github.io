@@ -8,6 +8,8 @@
 | Бот Mattermost не отвечает | Членство в канале, упоминание, [`include_ids`](../reference/mattermost.md#workflow-include-ids), [`reconcile_from`](../reference/mattermost.md#workflow-reconcile-from), токен |
 | Workflow не загружается | [`validate`](../integrations/mattermost/reload.md), YAML, строковую [`revision`](../reference/mattermost.md#workflow-revision), пересечения маршрутов |
 | [`unknown_profile`](../configuration/profiles.md) | Точное имя профиля, активность профиля и аккаунта в Настройках |
+| [`unknown_service`](../configuration/secrets.md#services) | Сверьте коды в workflow и задании Space со списком в **Настройки → Сервисы**. Для Mattermost проверьте также [`files.service`](../reference/mattermost.md#workflow-files-service) |
+| `environment_unavailable` / `hook_environment_unavailable` | Проверьте, что выбранные сервисы существуют, имена [`env_from`](../configuration/secrets.md#individual-variables) разрешены и заданы на worker, а значения одноимённых переменных на одном уровне совпадают |
 | [`validation_error`](../reference/api/schema-error.md) | [`error.details`](../reference/api/schema-error.md) с путём некорректного поля |
 | [`capacity_exhausted`](../configuration/limits.md) | Активные задачи, песочницы в ожидании удаления и лимит параллельности |
 | `sandbox_provision_timeout` | Доступность AgentBox и логи worker. [Дедлайн первоначальной подготовки](../reference/environment.md#env-sandbox-provision-timeout-seconds) действует отдельно от таймаута запуска |
@@ -28,7 +30,7 @@
 | --- | --- |
 | `upstream` | Статус вернул внешний сервис. При 401 или 403 проверьте его ключ и права |
 | `denied` | При 401 проверьте подпись токена и способ авторизации. Передавайте токен один раз. При 403 проверьте, что сервис по-прежнему выбран и доступен [на этом этапе запуска](../configuration/secrets.md#broker) |
-| `unavailable` | При 503 проверьте соединение с БД и доступ брокера к [ключу расшифровки](../reference/environment.md#env-broker-encryption-key). Для сервиса из файла проверьте переменные окружения брокера |
+| `unavailable` | При 503 проверьте соединение с БД и доступ брокера к [ключу расшифровки](../reference/environment.md#env-broker-encryption-key). |
 | `timeout`, `transport_error`, `client_disconnected` | Сверьте таймауты клиента и запуска, проверьте сеть и логи прокси. Если передача оборвалась после отправки заголовков, в истории может остаться HTTP 200 |
 
 ## Как собрать данные для разбора

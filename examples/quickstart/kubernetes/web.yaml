@@ -16,7 +16,7 @@ spec:
       enableServiceLinks: false
       containers:
         - name: web
-          image: retailcrm/orpheus-web:0.16.0
+          image: retailcrm/orpheus-web:0.17.1
           env:
             - name: ORPHEUS_UPSTREAM
               value: http://orpheus-api:8000

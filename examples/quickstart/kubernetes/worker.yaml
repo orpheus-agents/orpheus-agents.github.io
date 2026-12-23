@@ -16,7 +16,7 @@ spec:
       enableServiceLinks: false
       containers:
         - name: worker
-          image: retailcrm/orpheus:0.24.0
+          image: retailcrm/orpheus:0.25.0
           args: [worker]
           env:
             - name: DATABASE_URL

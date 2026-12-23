@@ -5,11 +5,11 @@ Orpheus reads settings from environment variables. In the quick start, Docker Co
 | Variable | Default | Purpose |
 | --- | --- | --- |
 | <span id="env-database-url"></span>`DATABASE_URL` | `required` | PostgreSQL for API, worker, broker and migrations |
-| <span id="env-orpheus-config-file"></span>`ORPHEUS_CONFIG_FILE` | [`orpheus.toml`](../configuration/profiles.md) | Credential-store and service configuration path |
+| <span id="env-orpheus-config-file"></span>`ORPHEUS_CONFIG_FILE` | [`orpheus.toml`](../configuration/profiles.md) | Path to the credential store configuration for the API and worker |
 | <span id="env-orpheus-migrations-dir"></span>`ORPHEUS_MIGRATIONS_DIR` | `migrations` | Migration directory. The --dir flag takes precedence |
 | <span id="env-public-api-keys"></span>`PUBLIC_API_KEYS` | `[]` | JSON array of Bearer keys with equal access |
 | <span id="env-env-encryption-key"></span>`ENV_ENCRYPTION_KEY` | `required` | API and worker. 32 bytes in padded base64url for session ENV, model API keys and direct credentials |
-| <span id="env-broker-encryption-key"></span>`BROKER_ENCRYPTION_KEY` | `unset` | Required on API and broker for [broker services](../configuration/secrets.md#broker) in the database. Independent 32 random bytes in padded base64url |
+| <span id="env-broker-encryption-key"></span>`BROKER_ENCRYPTION_KEY` | `unset` | Required on API and broker for [broker services](../configuration/secrets.md#broker). Independent 32 random bytes in padded base64url |
 | <span id="env-broker-public-url"></span>`BROKER_PUBLIC_URL` | `unset` | Required on the worker for [broker delivery](../configuration/secrets.md#broker). HTTPS origin without a path prefix |
 | <span id="env-broker-signing-key"></span>`BROKER_SIGNING_KEY` | `unset` | Shared by the worker and [broker](../configuration/secrets.md#broker). 32 random bytes in padded base64url |
 | <span id="env-harness-env-allowlist"></span>`HARNESS_ENV_ALLOWLIST` | `[]` | JSON array of worker ENV names permitted for [manual references](../configuration/secrets.md#individual-variables) |
@@ -42,4 +42,4 @@ Orpheus reads settings from environment variables. In the quick start, Docker Co
 
 `required` marks a required value. `unset` means no value is configured. SAML fields are required in `saml` mode.
 
-API and worker must share credential-store and service configuration, allowed environment names and encryption key. Recreate containers after ENV changes. [Practical setup](../configuration/secrets.md).
+Use the same credential store settings, [`HARNESS_ENV_ALLOWLIST`](#env-harness-env-allowlist) and [`ENV_ENCRYPTION_KEY`](#env-env-encryption-key) on the API and worker. Recreate containers after ENV changes. [Configure services and secrets](../configuration/secrets.md).

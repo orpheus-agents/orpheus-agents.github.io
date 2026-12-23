@@ -26,7 +26,7 @@ Find the agent environment by name and tag. If the template is missing, [registe
 
 ## Services {#services}
 
-Find a service by name or by the code used in a workflow. The table shows the credential delivery method and broker authentication type. Open a row to check the [service endpoint and environment variables](../configuration/secrets.md#services).
+Find a service by name, code or description. The table shows the credential delivery method and broker authentication type. Open a row to check the [service endpoint and environment variables](../configuration/secrets.md#services).
 
 For a multiline key, paste the entire value into **Secret**. The form confirms the paste and hides the value. Select **Clear** to enter it again before saving. To [rotate a saved key](../configuration/secrets.md#changes), select **Replace** next to its field.
 

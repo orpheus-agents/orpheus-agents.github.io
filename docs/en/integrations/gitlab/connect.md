@@ -19,7 +19,7 @@ Give the **sandbox** separate read-only repository and GitLab API credentials th
 
 GitLab must be reachable over HTTPS from both the connector and AgentBox sandboxes. Check clone, fetch and `glab` access from the sandbox network, especially for a private GitLab installation.
 
-In [Settings → Services](../../configuration/secrets.md#services), add a direct service with code `gitlab` and your GitLab URL. Map `GITLAB_HOST` to the endpoint. Add a credential field `key` with ENV name `GITLAB_TOKEN` and enter a read-only token. Configure the template to use it for HTTPS Git access.
+In [Settings → Services](../../configuration/secrets.md#services), add a direct service with code `gitlab` and your GitLab URL. Map `GITLAB_HOST` to the endpoint. Under **Credentials**, enter `GITLAB_TOKEN` as the ENV name and supply a read-only token. Configure the template to use it for HTTPS Git access.
 
 ## Start the connector
 
