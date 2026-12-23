@@ -15,7 +15,7 @@ Generated from the Orpheus Space OpenAPI contract. Usage guidance is provided in
 | `DELETE` | `/api/v1/schedules/{id}` | [Soft delete a schedule](delete-schedule.md) |
 | `GET` | `/api/v1/profiles` | [Get a page of Orpheus model profiles](get-profiles.md) |
 | `GET` | `/api/v1/templates` | [Get a page of Orpheus templates](get-templates.md) |
-| `GET` | `/api/v1/services` | [Get available Orpheus services](get-services.md) |
+| `GET` | `/api/v1/services` | [Get a page of Orpheus services](get-services.md) |
 | `GET` | `/api/v1/schedules/settings` | [Get schedule interface settings](get-settings.md) |
 | `POST` | `/api/v1/schedules/preview` | [Preview five future cron occurrences](preview-schedule.md) |
 | `GET` | `/api/v1/auth/session` | [Get browser access state](get-auth-session.md) |

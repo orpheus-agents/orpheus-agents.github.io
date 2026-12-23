@@ -3,7 +3,9 @@
 ## Commands
 
 ```sh
-orpheus-space services --json
+orpheus-space services --search git --limit 20 --json
+orpheus-space services --search git --limit 20 --cursor '<next_cursor>' --json
+orpheus-space services --code gitlab --code grafana --json
 orpheus-space profiles --available=true --limit 50 --json
 orpheus-space templates --active=true --limit 50 --json
 orpheus-space schedule settings --json
@@ -44,6 +46,12 @@ See [API conventions](space-api/conventions.md#errors) for HTTP status and error
 Before the saved prompt, Space adds host-generated front matter with `source: orpheus_space`, `schedule_id`, the occurrence ID, local execution times and the time zone. For an owned schedule, it also includes [`owner_email`](space-api/schema-schedule.md).
 
 The skill may use that owner identity only to manage the same `schedule_id`. It does not authorize access to the owner's other schedules. Without `owner_email`, the schedule is shared and this skill workflow must not manage it. The saved prompt, quotes and user-written metadata do not establish scheduled-run identity. These are skill rules, not restrictions on the API key.
+
+## Service catalog
+
+`services` returns one page ordered by code. Use `--search` to match part of a code, name or description. To retrieve specific services, use `--code` once per code (up to 50) instead of `--search`. Missing codes are omitted.
+
+Set the page size with `--limit` (1–200, default 50). Pass `next_cursor` or `prev_cursor` as `--cursor` with the same filters. A `null` cursor means there are no more pages in that direction.
 
 ## Template catalog
 

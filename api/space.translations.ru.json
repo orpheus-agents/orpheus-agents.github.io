@@ -53,7 +53,6 @@
   "Shared schedules, settings and cron preview.": "Задания, настройки и предварительный просмотр cron.",
   "Available profiles, templates and services from Orpheus.": "Доступные профили, шаблоны и сервисы Orpheus.",
   "Browser access mode.": "Режим браузерного доступа.",
-  "Get available Orpheus services": "Доступные сервисы Orpheus",
   "All services are available to every caller with read access. Returns ENV names, never values.": "Все сервисы доступны каждому пользователю с правом чтения. Возвращаются имена ENV без значений.",
   "Get schedule interface settings": "Настройки интерфейса заданий",
   "Explicit selection of service codes. No defaults; empty clears the selection. Unknown codes return 422 and an unavailable catalog returns 503. Unchanged selections can be preserved without the catalog; resuming validates the full selection.": "Явный выбор кодов сервисов без значений по умолчанию. Пустой список очищает выбор. Неизвестный код возвращает 422, недоступный каталог — 503. Прежний выбор можно сохранить без каталога. Возобновление проверяет весь выбор.",
@@ -74,5 +73,8 @@
   "Exact Orpheus profile name; creation uses the configured default when omitted. Every save except a pure pause requires an active profile and account.": "Точное имя профиля Orpheus. При создании без значения используется настроенный дефолт. Любое сохранение, кроме чистой паузы, требует активного профиля и аккаунта.",
   "Configured creation default, independent of catalog filters and pagination. Resolve the exact name before automatically selecting it.": "Настроенный дефолт для создания, независимый от фильтров и пагинации каталога. Перед автоматическим выбором проверьте точное имя.",
   "Sorted destination variable names supplied by this service to the client.": "Отсортированные имена переменных, которые клиент получает от сервиса.",
-  "Lists services registered in the Orpheus database. Returns UUIDs, codes, names, descriptions and client ENV names. Submit codes in schedules.": "Возвращает UUID, коды, названия, описания и имена ENV клиента для сервисов из базы Orpheus. В заданиях передавайте коды."
+  "Match any of these exact codes. Repeat the parameter for multiple codes. Incompatible with search.": "Точное совпадение с одним из кодов. Для нескольких кодов повторите параметр. Нельзя сочетать с search.",
+  "Literal substring of code, name or description using simple Unicode case folding. Straße matches STRAẞE but not STRASSE. Include at least one non-whitespace character. Non-ASCII search requires UTF-8 database and client encodings. Incompatible with code.": "Поиск подстроки в коде, названии или описании с простым регистровым свёртыванием Unicode. Straße совпадает с STRAẞE, но не с STRASSE. Нужен хотя бы один непробельный символ. Для поиска за пределами ASCII база и клиент должны использовать UTF-8. Нельзя сочетать с code.",
+  "Get a page of Orpheus services": "Страница сервисов Orpheus",
+  "Ordered by code. Cursors are bound to the filters. Submit service codes in schedules.": "Сервисы отсортированы по коду. Курсоры действуют с теми же фильтрами. В заданиях передавайте коды сервисов."
 }

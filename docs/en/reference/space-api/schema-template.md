@@ -14,7 +14,7 @@
 | `active` | Yes | boolean |   |
 | `is_default` | Yes | boolean |   |
 
-## JSON Schema
+## OpenAPI schema 3.0.3 {#json-schema}
 
 ```json
 {

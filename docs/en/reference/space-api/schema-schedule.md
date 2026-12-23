@@ -26,7 +26,7 @@
 | `deleted_at` | Yes | string / null |  format: <code>"date-time"</code> |
 | `last_occurrence` | Yes | [NullableOccurrence](schema-nullableoccurrence.md) |   |
 
-## JSON Schema
+## OpenAPI schema 3.0.3 {#json-schema}
 
 ```json
 {

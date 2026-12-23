@@ -25,7 +25,7 @@
 | `attempts` | Да | integer |  minimum: <code>0</code> |
 | `next_attempt_at` | Да | string / null |  format: <code>"date-time"</code> |
 
-## JSON Schema
+## Схема OpenAPI 3.0.3 {#json-schema}
 
 ```json
 {

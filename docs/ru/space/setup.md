@@ -26,6 +26,8 @@ curl -fsS http://localhost:9110/ready
 
 ## Подключите Orpheus
 
+Для просмотра и выбора сервисов в Space v0.17.0 нужен Orpheus v0.26.0 или новее. Сначала обновите Orpheus.
+
 Если Orpheus запущен на той же машине по быстрому старту, используйте [готовое локальное подключение](local-core.md). Оно работает через Docker-сеть без публикации дополнительных портов.
 
 Для другого сервера задайте [`ORPHEUS_BASE_URL` и `ORPHEUS_API_KEY`](../reference/space.md#core) в `.env`. Адрес должен быть доступен из контейнеров Space, а ключ — входить в [`PUBLIC_API_KEYS` Orpheus](../reference/environment.md#env-public-api-keys).

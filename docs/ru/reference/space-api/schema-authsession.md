@@ -14,7 +14,7 @@
 | `user` | Да | object / null |  additionalProperties: <code>false</code> |
 | `expires_at` | Да | string / null |  format: <code>"date-time"</code> |
 
-## JSON Schema
+## Схема OpenAPI 3.0.3 {#json-schema}
 
 ```json
 {

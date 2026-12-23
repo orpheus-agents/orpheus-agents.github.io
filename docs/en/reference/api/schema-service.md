@@ -12,7 +12,7 @@
 | `delivery` | Yes | string |  enum: <code>["direct","broker"]</code> |
 | `broker` | Yes | [ServiceBroker](schema-servicebroker.md) |   |
 | `id` | Yes | string |  format: <code>"uuid"</code> |
-| `env_names` | Yes | array&lt;string&gt; | Sorted client environment variable names.  |
+| `env_names` | Yes | array&lt;string&gt; | Sorted client environment variable names. uniqueItems: <code>true</code> |
 
 ## JSON Schema
 

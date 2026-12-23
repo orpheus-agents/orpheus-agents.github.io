@@ -10,7 +10,7 @@
 | `default_template` | Yes | string | Configured creation default. Resolve it with GET /api/v1/templates?name=... without an active filter; it may be absent or inactive.  |
 | `browser_auth` | Yes | string |  enum: <code>["api_only","anonymous","saml"]</code> |
 
-## JSON Schema
+## OpenAPI schema 3.0.3 {#json-schema}
 
 ```json
 {

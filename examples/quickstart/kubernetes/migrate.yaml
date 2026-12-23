@@ -11,7 +11,7 @@ spec:
       restartPolicy: Never
       containers:
         - name: migrate
-          image: retailcrm/orpheus:0.25.0
+          image: retailcrm/orpheus:0.26.0
           args: [migrate, up]
           env:
             - name: DATABASE_URL

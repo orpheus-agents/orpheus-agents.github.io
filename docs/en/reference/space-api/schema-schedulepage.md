@@ -9,7 +9,7 @@
 | `items` | Yes | array&lt;[Schedule](schema-schedule.md)&gt; |   |
 | `next_cursor` | Yes | string / null |   |
 
-## JSON Schema
+## OpenAPI schema 3.0.3 {#json-schema}
 
 ```json
 {

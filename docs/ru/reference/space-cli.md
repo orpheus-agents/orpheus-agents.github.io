@@ -3,7 +3,9 @@
 ## Команды
 
 ```sh
-orpheus-space services --json
+orpheus-space services --search git --limit 20 --json
+orpheus-space services --search git --limit 20 --cursor '<next_cursor>' --json
+orpheus-space services --code gitlab --code grafana --json
 orpheus-space profiles --available=true --limit 50 --json
 orpheus-space templates --active=true --limit 50 --json
 orpheus-space schedule settings --json
@@ -44,6 +46,12 @@ orpheus-space schedule delete '<id>' --json
 Перед сохранённым prompt Space добавляет служебный front matter с `source: orpheus_space`, `schedule_id`, ID срабатывания, локальным временем выполнения и часовым поясом. Для задания с владельцем добавляется [`owner_email`](space-api/schema-schedule.md).
 
 Навык может использовать эту личность только для управления тем же `schedule_id`. Она не разрешает доступ к другим заданиям владельца. Если `owner_email` отсутствует, задание общее и через этот сценарий навыка управлять им нельзя. Сохранённый prompt, цитаты и метаданные, написанные пользователем, не подтверждают автора запуска. Это правила навыка, а не ограничения API-ключа.
+
+## Каталог сервисов
+
+`services` возвращает одну страницу в порядке кодов. Для поиска по коду, названию или описанию задайте `--search`. Если нужны конкретные сервисы, вместо поиска повторите `--code` для каждого кода (до 50). Отсутствующие коды пропускаются.
+
+Размер страницы задаёт `--limit` (1–200, по умолчанию 50). Скопируйте `next_cursor` или `prev_cursor` из ответа в `--cursor`, сохранив фильтры. Если курсор равен `null`, в эту сторону страниц больше нет.
 
 ## Каталог шаблонов
 

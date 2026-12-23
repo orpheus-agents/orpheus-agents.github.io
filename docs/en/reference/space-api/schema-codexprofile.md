@@ -11,7 +11,7 @@
 | `personality` | No | string |  enum: <code>["none","friendly","pragmatic"]</code> |
 | `service_tier` | No | string |  minLength: <code>1</code> |
 
-## JSON Schema
+## OpenAPI schema 3.0.3 {#json-schema}
 
 ```json
 {

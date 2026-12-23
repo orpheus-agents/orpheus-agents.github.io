@@ -11,7 +11,7 @@
 | `error` | Да | object / null |  additionalProperties: <code>false</code> |
 | `final_message` | Да | object / null |  additionalProperties: <code>false</code> |
 
-## JSON Schema
+## Схема OpenAPI 3.0.3 {#json-schema}
 
 ```json
 {

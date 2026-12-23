@@ -8,7 +8,7 @@
 | --- | --- | --- | --- |
 | `error` | Да | object |  additionalProperties: <code>false</code> |
 
-## JSON Schema
+## Схема OpenAPI 3.0.3 {#json-schema}
 
 ```json
 {

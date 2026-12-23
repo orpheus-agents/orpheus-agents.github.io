@@ -16,7 +16,7 @@ spec:
       enableServiceLinks: false
       containers:
         - name: api
-          image: retailcrm/orpheus:0.25.0
+          image: retailcrm/orpheus:0.26.0
           args: [serve]
           env:
             - name: DATABASE_URL

@@ -1,6 +1,6 @@
 # Схемы данных
 
-Справочник построен из OpenAPI Orpheus. Описания переведены на русский. В блоках JSON Schema сохранён исходный контракт.
+Справочник построен из OpenAPI Orpheus. Описания переведены на русский. Схемы приведены в формате OpenAPI 3.1.0.
 
 - [OpenCodeProfile](schema-opencodeprofile.md)
 - [CodexProfile](schema-codexprofile.md)

@@ -12,7 +12,7 @@
 | `delivery` | Yes | string |  enum: <code>["direct","broker"]</code> |
 | `broker` | Yes | [ServiceBroker](schema-servicebroker.md) |   |
 | `id` | Yes | string |  format: <code>"uuid"</code> |
-| `env_names` | Yes | array&lt;string&gt; | Sorted client environment variable names.  |
+| `env_names` | Yes | array&lt;string&gt; | Sorted client environment variable names. uniqueItems: <code>true</code> |
 | `endpoint` | Yes | string |  minLength: <code>1</code> |
 | `environment` | Yes | object |  additionalProperties: <code>{"oneOf":[{"type":"string"},{"type":"object","additionalProperties":false,"required":["from"],"properties":{"from":{"type":"string","enum":["endpoint","endpoint.host"]}}}]}</code> |
 | `credentials` | Yes | object |  additionalProperties: <code>{"type":"string","minLength":1}</code> |

@@ -1,6 +1,6 @@
 # Space HTTP API
 
-Справочник построен из OpenAPI Orpheus Space. Описания переведены на русский. В блоках JSON Schema сохранён исходный контракт.
+Справочник построен из OpenAPI Orpheus Space. Описания переведены на русский. Схемы приведены в формате OpenAPI 3.0.3.
 
 [Правила API](conventions.md) · [Задания](../../space/schedules.md) · [Схемы данных](schemas.md)
 
@@ -15,7 +15,7 @@
 | `DELETE` | `/api/v1/schedules/{id}` | [Удаление задания с сохранением истории](delete-schedule.md) |
 | `GET` | `/api/v1/profiles` | [Страница профилей моделей Orpheus](get-profiles.md) |
 | `GET` | `/api/v1/templates` | [Страница шаблонов Orpheus](get-templates.md) |
-| `GET` | `/api/v1/services` | [Доступные сервисы Orpheus](get-services.md) |
+| `GET` | `/api/v1/services` | [Страница сервисов Orpheus](get-services.md) |
 | `GET` | `/api/v1/schedules/settings` | [Настройки интерфейса заданий](get-settings.md) |
 | `POST` | `/api/v1/schedules/preview` | [Пять ближайших срабатываний](preview-schedule.md) |
 | `GET` | `/api/v1/auth/session` | [Состояние браузерного доступа](get-auth-session.md) |

@@ -10,9 +10,9 @@
 | `code` | Yes | string |  pattern: <code>"^[a-z][a-z0-9_-]{0,63}$"</code> |
 | `name` | Yes | string |   |
 | `description` | Yes | string |   |
-| `env_names` | Yes | array&lt;string&gt; | Sorted destination variable names supplied by this service to the client.  |
+| `env_names` | Yes | array&lt;string&gt; | Sorted destination variable names supplied by this service to the client. uniqueItems: <code>true</code> |
 
-## JSON Schema
+## OpenAPI schema 3.0.3 {#json-schema}
 
 ```json
 {
