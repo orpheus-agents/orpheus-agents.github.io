@@ -25,4 +25,6 @@ For [`after_run`](#hook-after-run), the timer starts when the run enters `finali
 
 If the script cannot start in time or Orpheus cannot confirm that it stopped within this extra time, Orpheus reports `hook_timeout` and queues the sandbox for deletion, even for reusable sessions. An earlier agent failure or cancellation remains the run outcome. Store important files outside the sandbox.
 
+If Orpheus confirms the script stopped, a reusable sandbox can still be paused and reused after `hook_timeout`. Check the [sandbox state](../reference/api/get-session.md) before continuing.
+
 [Hook reference](../reference/hooks.md) · [Helpdesk example](../integrations/custom/helpdesk-hook.md)
