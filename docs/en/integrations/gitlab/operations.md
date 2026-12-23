@@ -4,6 +4,10 @@
 
 The connector publishes confirmed findings in MR discussions and a completion note. Review the full [session history](../../web/sessions.md#conversation) to inspect the agent's checks, tool output and hook errors. The agent's final response is part of that history, not a comment automatically copied to GitLab.
 
+**Incomplete review.** If the agent reviewed the diff but could not finish a required check, the bot publishes confirmed findings and a warning. For example, the agent may have inspected the code without access to the issue requirements. The check remains open even with zero findings. The bot omits recommendations and leaves earlier discussions open. Remove the obstacle and request another review.
+
+**Review failed.** If the agent could not review the diff, the run failed or unfinished drafts remain, the bot publishes no findings. For hook failures, it gives the reason when available and omits command output.
+
 On later reviews, the connector can update its own discussions, resolve addressed findings and report recurring problems. It leaves human discussions and other reviewers unchanged.
 
 If the MR diff changes, the MR closes or the bot is removed from reviewers during analysis, the connector cancels or discards obsolete work. When the diff changes, it also removes itself from reviewers without posting a note. Assign the bot again to review the new revision. It does not publish the old review against the changed diff. For another review after completion or failure, assign the bot again. An unsuccessful analysis is not retried automatically.

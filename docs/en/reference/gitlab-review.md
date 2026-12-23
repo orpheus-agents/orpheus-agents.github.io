@@ -56,7 +56,11 @@ A nonempty Markdown review policy is required below the YAML. It replaces the pr
 
 The public [Orpheus error message](api/schema-error.md) can contain the original harness error and is visible to readers of the MR. To omit error text, set a custom `notes.fail` without <code v-pre>{{ .Reason }}</code>. The connector does not append raw connector errors or hook logs.
 
-Functions, conditions and other expressions are not supported. Explicitly blank fields, unknown substitutions and templates that can render an empty note are rejected. `language` does not translate templates or failure reasons.
+Functions, conditions and other expressions are not supported. Explicitly blank fields, unknown substitutions and templates that can render an empty note are rejected. `language` does not translate templates.
+
+For an incomplete review, the connector writes its own warning without using `notes.success` or `notes.fail`. It shows the confirmed finding count, the first ten unfinished checks in ID order and the number remaining. An empty or invalid description gets a generic sentence in its place.
+
+The warning and fallback use the `language` saved at the start of the review. Values `ru`, `ru-*` and `Russian` select Russian regardless of case. Other values select English. Hook failure reasons follow the same rule with the current workflow language.
 
 ## File validation {#validation}
 
