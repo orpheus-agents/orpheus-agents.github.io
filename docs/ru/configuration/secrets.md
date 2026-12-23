@@ -53,6 +53,8 @@ JSON показывает значение [`configuration.sandbox`](../referenc
 
 Ищите по части кода, названия или описания через `?search=git`. Если знаете точные коды, укажите до 50 разных кодов, например `?code=gitlab&code=grafana`. Фильтры `search` и `code` взаимно исключают друг друга.
 
+Если в этом примере есть только `gitlab`, запрос вернёт `200` и только `gitlab` в `items`. Чтобы найти отсутствующие сервисы, сравните запрошенные коды с кодами на всех страницах ответа.
+
 При создании сессии или запуска передавайте коды без повторов. Неизвестный код вернёт `422 unknown_service`. В ответах для [сессии](../reference/api/get-session.md) и [запуска](../reference/api/get-run.md) приходят [ссылки](../reference/api/schema-serviceref.md) с кодом и UUID записи на момент приёма запроса. Если связи нет или сервис удалён, `id` равен `null`.
 
 Укажите коды в поле `services` workflow [Mattermost](../reference/mattermost.md#workflow-services), [Telegram](../reference/telegram.md#workflow-services), [GitLab](../reference/gitlab-review.md#workflow-services) или [GitHub](../reference/github-review.md#workflow-services). В [Space](../space/schedules.md#environment) сервисы выбирают для каждого задания. Редактору задания доступен весь каталог, включая сервис с API-ключом Space. Права внешнего токена сохраняются.

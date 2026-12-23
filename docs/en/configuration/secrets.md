@@ -53,6 +53,8 @@ The default page size is 50. Set `limit` to a value from 1 to 200. To move forwa
 
 Use `?search=git` to match part of a code, name or description. To look up known services, pass up to 50 distinct codes, for example `?code=gitlab&code=grafana`. The `search` and `code` filters are mutually exclusive.
 
+If only `gitlab` exists in this example, the lookup returns `200` with only `gitlab` in `items`. To find missing services, compare the requested codes with the codes across all response pages.
+
 Send unique codes when creating a session or run. An unknown code returns `422 unknown_service`. [Session](../reference/api/get-session.md) and [run](../reference/api/get-run.md) responses return [references](../reference/api/schema-serviceref.md) with the code and the database UUID recorded at admission. A missing or deleted link has `id: null`.
 
 List codes in the `services` field of a [Mattermost](../reference/mattermost.md#workflow-services), [Telegram](../reference/telegram.md#workflow-services), [GitLab](../reference/gitlab-review.md#workflow-services) or [GitHub](../reference/github-review.md#workflow-services) workflow. In [Space](../space/schedules.md#environment), select services per schedule. Schedule editors can select any catalog entry, including a service with a Space API key. The external token retains its permissions.
