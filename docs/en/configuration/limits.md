@@ -23,7 +23,9 @@ When global capacity is exhausted, a new request receives `503 capacity_exhauste
 
 If initial provisioning times out, the run fails with `sandbox_provision_timeout`. You can cancel provisioning even when AgentBox is unavailable. The slot can stay occupied after the run ends.
 
-If the creation outcome is unknown after cancellation or timeout, Orpheus searches for the sandbox. The first complete search started at or after the deadline releases the slot if it finds no matches. Failed searches retry. If Orpheus finds the sandbox, it keeps the slot until AgentBox confirms deletion or absence. The session remains unavailable for further runs. See [troubleshooting](../operations/troubleshooting.md).
+If the creation outcome is unknown after cancellation or timeout, Orpheus searches for the sandbox and retries failed searches. The first complete search started at or after the deadline releases the slot if it finds no matches. A sandbox that appears later may remain unclaimed in AgentBox.
+
+If Orpheus finds the sandbox, it keeps the slot until AgentBox confirms deletion or absence. In either case, the session remains unavailable for further runs. See [troubleshooting](../operations/troubleshooting.md).
 
 Orpheus renews sandbox activity time during execution. You do not need to manually add hook timeouts to the run timeout. Maximum uninterrupted sandbox lifetime is set by the [AgentBox plan](https://docs.agentbox.ru/en/billing/).
 

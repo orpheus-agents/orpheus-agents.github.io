@@ -13,7 +13,7 @@ Start with `docker compose ps -a`, run details and the relevant service logs.
 | [`validation_error`](../reference/api/schema-error.md) | [`error.details`](../reference/api/schema-error.md) for the invalid field path |
 | [`capacity_exhausted`](../configuration/limits.md) | Active work, pending sandbox cleanup and concurrency limit |
 | `sandbox_provision_timeout` | AgentBox availability and worker logs. The [initial provisioning deadline](../reference/environment.md#env-sandbox-provision-timeout-seconds) expires separately from the run timeout |
-| `sandbox_cleanup_pending` | Check the [provisioning deadline](../configuration/limits.md) and worker logs. A sandbox that appears after the final empty search may remain unclaimed in AgentBox |
+| `sandbox_cleanup_pending` | The worker is still searching for or deleting the sandbox. Check the [provisioning deadline](../configuration/limits.md), worker logs and AgentBox resources. A complete empty search started at or after the deadline releases the slot. If the ID is known, AgentBox must confirm deletion or absence |
 | `sandbox_provision_conflict` | Compare [`sandbox.error`](../reference/api/get-session.md), worker logs and AgentBox resources. If several sandboxes match, Orpheus keeps the slot until the conflict is resolved |
 | `hook_timeout` in [`after_run`](../configuration/hooks.md#hook-after-run) | Check sandbox availability and hook duration. If Orpheus starts deleting the sandbox, the slot stays occupied until AgentBox confirms deletion or absence |
 | Model authentication error | Account authorization, API/worker access to its S3 store, and model access |
