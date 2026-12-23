@@ -12,9 +12,14 @@ The bot answers in private chats, groups and individual topics. The connector po
 | --- | --- | --- |
 | Environment → Endpoint | `TELEGRAM_BOT_API_URL` | `https://api.telegram.org` |
 | Credentials | `TELEGRAM_BOT_TOKEN` | Token from BotFather |
-| Environment → Text or Credentials | `TELEGRAM_PROXY_URL` | Optional sandbox proxy with an `http://`, `socks5://` or `socks5h://` URL |
+| Environment → Text or Credentials | `TELEGRAM_PROXY_URL` | Optional sandbox proxy with an `http://`, `https://`, `socks5://` or `socks5h://` URL |
 
-Set the sandbox proxy separately from the [connector proxy](../../reference/telegram.md#env-telegram-proxy-url). If the URL contains a password, store the entire URL in Credentials. For HTTP CONNECT use `http://`. For SOCKS5 install curl through the sandbox OS package manager. The hook looks for curl in the default system directories `/bin` and `/usr/bin`. Choose `socks5h://` to resolve the Telegram hostname on the proxy.
+Set the sandbox proxy separately from the [connector proxy](../../reference/telegram.md#env-telegram-proxy-url). If the URL contains a password, store the entire URL in Credentials.
+
+Python 3 is sufficient for direct connections and `http://` proxies. For other proxies, install curl through the sandbox OS package manager. The hook looks for curl in `/bin` and `/usr/bin`.
+
+- For `https://`, check that `env PATH=/bin:/usr/bin curl --version` lists `HTTPS-proxy`. The sandbox must trust both the proxy and Bot API certificates.
+- With `socks5://`, the sandbox resolves the Telegram hostname. Choose `socks5h://` to resolve it on the proxy.
 
 Create a separate service per bot. Set its code in [`files.service`](../../reference/telegram.md#workflow-files-service). Keep this code out of the agent's [`services`](../../reference/telegram.md#workflow-services). Restrict who can select services in other integrations. The bot token allows sending messages as the bot.
 
