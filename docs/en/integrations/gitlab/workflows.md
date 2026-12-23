@@ -19,7 +19,8 @@ language: en
 Check correctness, access control and changes to public contracts.
 Read the project instructions and run relevant available checks.
 Report actionable problems introduced by this change with file and line references.
-Explain any required check that could not be completed.
+After reviewing the diff, record each blocked required check in blocked/
+according to the built-in result instructions. Describe the obstacle without private details.
 ```
 
 Replace the example IDs and names with your configuration. [`services`](../../reference/gitlab-review.md#workflow-services) is required. Use `services: []` when your template already provides all necessary access. No service is selected implicitly.
@@ -34,7 +35,7 @@ The Markdown body replaces the [profile instructions](../../reference/profiles.m
 
 The agent analyzes the selected MR diff in a prepared checkout. GitLab publication is handled by the connector. Do not instruct the agent to publish comments, approve the MR or switch to a newer branch revision.
 
-[`language`](../../reference/gitlab-review.md#workflow-language) sets the language of agent-authored text. It does not translate the connector's completion, failure or skip messages. The default service templates are English. A failure reason can include [public error text returned by Orpheus](../../reference/gitlab-review.md#note-placeholders).
+[`language`](../../reference/gitlab-review.md#workflow-language) sets the language of agent-authored text. It also controls the [language of incomplete review warnings and hook failure reasons](../../reference/gitlab-review.md#note-placeholders). The default success and failure templates are in English.
 
 The built-in result instructions require finding files named `F-0001.md` (at least four digits), matching the finding ID exactly. Custom policy must preserve these names when findings are confirmed or rejected. Do not add descriptive suffixes.
 
@@ -64,4 +65,4 @@ docker compose logs --tail=100 review
 
 Invalid files, duplicate IDs, overlapping routes or an empty workflow directory prevent the entire connector from starting. See the [validation rules](../../reference/gitlab-review.md#validation).
 
-Accepted reviews retain their original settings and notes even if the workflow changes or is removed. Editing files does not start another review. Assign the bot again after the current review finishes to use the new rules.
+If the workflow changes or is removed, an accepted review keeps its original instructions, templates and incomplete review warning language. Hook failure reasons use the current workflow language, or English if no workflow applies. Editing files does not start another review. Assign the bot again after the current review finishes to use the new rules.

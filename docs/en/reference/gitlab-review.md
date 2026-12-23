@@ -51,12 +51,18 @@ A nonempty Markdown review policy is required below the YAML. It replaces the pr
 | Placeholder | Value |
 | --- | --- |
 | <code v-pre>{{ .FindingsCount }}</code> | Confirmed finding count on success, including zero |
-| <code v-pre>{{ .Reason }}</code> | Public Orpheus error message when available, otherwise an allowlisted application failure description. Markdown, HTML and mentions are escaped. |
+| <code v-pre>{{ .Reason }}</code> | For hook failures, a safe description without command output. For other failures, the public Orpheus message when available or an application error description. Markdown, HTML and mentions are escaped. |
 | <code v-pre>{{ .SessionURL }}</code> | Public session URL on failure, or an empty string when unavailable |
 
 The public [Orpheus error message](api/schema-error.md) can contain the original harness error and is visible to readers of the MR. To omit error text, set a custom `notes.fail` without <code v-pre>{{ .Reason }}</code>. The connector does not append raw connector errors or hook logs.
 
-Functions, conditions and other expressions are not supported. Explicitly blank fields, unknown substitutions and templates that can render an empty note are rejected. `language` does not translate templates or failure reasons.
+Functions, conditions and other expressions are not supported. Explicitly blank fields, unknown substitutions and templates that can render an empty note are rejected. `language` does not translate templates.
+
+For an incomplete review, the connector writes its own warning without using `notes.success` or `notes.fail`. It shows the confirmed finding count, the first ten unfinished checks in ID order and the number remaining. An empty or invalid description gets a generic sentence in its place.
+
+Describe the check and obstacle in one public line of plain UTF-8 text up to 512 bytes. For example, “API compatibility could not be checked because the previous schema was unavailable.” Omit links, mentions, HTML, control characters, logs and private data. The connector treats `//` as a link indicator.
+
+Check descriptions stay in the agent’s language. The heading, counts, fallback and retry prompt use the `language` saved at the start of the review. Values `ru`, `ru-*` and `Russian` select Russian regardless of case. Other values select English. Hook failure reasons follow the same rule with the current workflow language.
 
 ## File validation {#validation}
 

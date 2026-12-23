@@ -11,7 +11,7 @@ In [Orpheus](../../getting-started/requirements.md#choose), create a `review` [p
 
 ## Set up one repository
 
-1. Save [compose.yaml](https://github.com/orpheus-agents/orpheus-github-pr-review/blob/v0.5.0/examples/compose.yaml) in a separate directory. Create a `.env` file alongside it with the [connection settings](../../reference/github-review.md#connections). For a local API, [join the quick-start network](../../operations/network.md#review). Restrict polling to your repository, for example `GITHUB_REPOSITORIES=team/api`.
+1. Save [compose.yaml](https://github.com/orpheus-agents/orpheus-github-pr-review/blob/v0.8.0/examples/compose.yaml) in a separate directory. Set `services.review.image` to `retailcrm/orpheus-github-pr-review:0.8.0`. Create a `.env` file alongside it with the [connection settings](../../reference/github-review.md#connections). For a local API, [join the quick-start network](../../operations/network.md#review). Restrict polling to your repository, for example `GITHUB_REPOSITORIES=team/api`.
 2. In the same directory, create `workflows/review.md` with [workflow settings](../../reference/github-review.md#workflow) and review instructions. Use the names from your Orpheus catalog.
 
 ```markdown
@@ -35,13 +35,17 @@ docker compose up -d --force-recreate review
 docker compose logs --tail=100 review
 ```
 
-To set project-specific rules, add a [workflow with a repository list](https://github.com/orpheus-agents/orpheus-github-pr-review/blob/v0.5.0/examples/workflows/projects.md) and expand the polling scope. For a PR from a fork, specify the base repository. The general workflow above handles the remaining repositories in scope.
+To set project-specific rules, add a [workflow with a repository list](https://github.com/orpheus-agents/orpheus-github-pr-review/blob/v0.8.0/examples/workflows/projects.md) and expand the polling scope. For a PR from a fork, specify the base repository. The general workflow above handles the remaining repositories in scope.
 
 ## Verify the result {#results}
 
 Request a review from the user directly. A team assignment alone does not trigger a review. If no [session](../../web/sessions.md) appears under the `github/pr-review` namespace, check permissions and polling scope. GitHub Search may take time to index a new assignment.
 
 The connector posts findings on diff lines. If a line cannot receive a comment, the review body includes the finding with its path and line number. GitHub clears the request upon publication. Request another review to check the same commit or subsequent fixes.
+
+**Incomplete review.** If the agent reviewed the diff and recorded a required check as blocked under the built-in instructions, the bot publishes confirmed findings and a warning. For example, the agent may lack access to the issue requirements. An explanation in the agent’s final response alone does not trigger a warning. The warning in the submitted review means that required checks remain unfinished even with zero findings. The bot omits recommendations and leaves earlier discussions open. Remove the obstacle and request another review.
+
+**Review failed.** If the agent could not review the diff, the run failed or unfinished drafts remain, the bot publishes no findings. The default hook failure message includes the reason when available and omits command output. To show the reason in a [custom template](../../reference/github-review.md#workflow), include <code v-pre>{{ .Reason }}</code>.
 
 On a repeat review, the bot considers its own discussions. It can resolve a fixed finding or revisit an outstanding issue in the same thread. If the original line is outdated, the bot posts a new finding with a link to the previous discussion.
 

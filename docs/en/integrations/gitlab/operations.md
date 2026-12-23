@@ -4,11 +4,15 @@
 
 The connector publishes confirmed findings in MR discussions and a completion note. Review the full [session history](../../web/sessions.md#conversation) to inspect the agent's checks, tool output and hook errors. The agent's final response is part of that history, not a comment automatically copied to GitLab.
 
+**Incomplete review.** If the agent reviewed the diff and recorded a required check as blocked under the built-in instructions, the bot publishes confirmed findings and a warning. For example, the agent may lack access to the issue requirements. An explanation in the agent’s final response alone does not trigger a warning. The check remains unfinished even with zero findings. The bot omits recommendations, leaves earlier discussions open and removes itself from the reviewer list. Remove the obstacle and assign the bot again.
+
+**Review failed.** If the agent could not review the diff, the run failed or unfinished drafts remain, the bot publishes no findings. The default hook failure message includes the reason when available and omits command output. To show the reason in a [custom template](../../reference/gitlab-review.md#note-placeholders), include <code v-pre>{{ .Reason }}</code>.
+
 On later reviews, the connector can update its own discussions, resolve addressed findings and report recurring problems. It leaves human discussions and other reviewers unchanged.
 
 If the MR diff changes, the MR closes or the bot is removed from reviewers during analysis, the connector cancels or discards obsolete work. When the diff changes, it also removes itself from reviewers without posting a note. Assign the bot again to review the new revision. It does not publish the old review against the changed diff. For another review after completion or failure, assign the bot again. An unsuccessful analysis is not retried automatically.
 
-Failure notes show the public Orpheus error message when available, or a safe application failure description. Public error text can include the original harness message. To omit it, use a template without the [Reason placeholder](../../reference/gitlab-review.md#note-placeholders). The default note has no session link. To include one, use a [custom failure template](workflows.md#customize-completion-and-failure-notes).
+For a hook failure, the connector supplies a safe description in place of the Orpheus error. For an agent failure, it may show the public Orpheus message. Public error text can include the original harness message. To omit it, use a template without the [Reason placeholder](../../reference/gitlab-review.md#note-placeholders). The default note has no session link. To include one, use a [custom failure template](workflows.md#customize-completion-and-failure-notes).
 
 Discussion status distinguishes a finding explicitly resolved by a participant from one made outdated by a push. A recorded resolver is enough to recognize explicit resolution when GitLab omits its cause.
 
