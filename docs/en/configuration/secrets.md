@@ -47,7 +47,13 @@ Select the service when [creating a session](../reference/api/create-session.md)
 
 This JSON is the value of [`configuration.sandbox`](../reference/api/create-session.md). The agent and session hooks receive the selected variables. Registering a service alone does not grant it to every session.
 
-[GET /api/v1/services](../reference/api/get-services.md) lists database services by code, including UUID, delivery, broker settings and client ENV names. Send unique codes. An unknown code returns `422 unknown_service`. [Session](../reference/api/get-session.md) and [run](../reference/api/get-run.md) responses return [references](../reference/api/schema-serviceref.md) with the code and the database UUID recorded at admission. A missing or deleted link has `id: null`.
+[GET /api/v1/services](../reference/api/get-services.md) returns one page of services ordered by code, including UUID, delivery, broker settings and client ENV names.
+
+The default page size is 50. Set `limit` to a value from 1 to 200. To move forward or back, pass `next_cursor` or `prev_cursor` as `cursor` with the same filters. A `null` cursor means there are no more pages in that direction.
+
+Use `?search=git` to match part of a code, name or description. To look up known services, pass up to 50 distinct codes, for example `?code=gitlab&code=grafana`. The `search` and `code` filters are mutually exclusive.
+
+Send unique codes when creating a session or run. An unknown code returns `422 unknown_service`. [Session](../reference/api/get-session.md) and [run](../reference/api/get-run.md) responses return [references](../reference/api/schema-serviceref.md) with the code and the database UUID recorded at admission. A missing or deleted link has `id: null`.
 
 List codes in the `services` field of a [Mattermost](../reference/mattermost.md#workflow-services), [Telegram](../reference/telegram.md#workflow-services), [GitLab](../reference/gitlab-review.md#workflow-services) or [GitHub](../reference/github-review.md#workflow-services) workflow. In [Space](../space/schedules.md#environment), select services per schedule. Schedule editors can select any catalog entry, including a service with a Space API key. The external token retains its permissions.
 

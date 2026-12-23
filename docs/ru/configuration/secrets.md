@@ -47,7 +47,13 @@
 
 JSON показывает значение [`configuration.sandbox`](../reference/api/create-session.md). Агент и хуки сессии получают выбранные переменные. Само добавление сервиса в каталог не даёт доступ к нему каждой сессии.
 
-[GET /api/v1/services](../reference/api/get-services.md) выводит сервисы из БД по коду, включая UUID, способ доставки, настройки брокера и имена ENV клиента. Передавайте коды без повторов. Неизвестный код вернёт `422 unknown_service`. В ответах для [сессии](../reference/api/get-session.md) и [запуска](../reference/api/get-run.md) приходят [ссылки](../reference/api/schema-serviceref.md) с кодом и UUID записи на момент приёма запроса. Если связи нет или сервис удалён, `id` равен `null`.
+[GET /api/v1/services](../reference/api/get-services.md) возвращает страницу сервисов в порядке кодов, включая UUID, способ доставки, настройки брокера и имена ENV клиента.
+
+По умолчанию на странице 50 сервисов. Параметр `limit` задаёт размер от 1 до 200. Для перехода вперёд или назад передайте `next_cursor` или `prev_cursor` в параметре `cursor` с теми же фильтрами. Значение `null` означает, что в эту сторону страниц больше нет.
+
+Ищите по части кода, названия или описания через `?search=git`. Если знаете точные коды, укажите до 50 разных кодов, например `?code=gitlab&code=grafana`. Фильтры `search` и `code` взаимно исключают друг друга.
+
+При создании сессии или запуска передавайте коды без повторов. Неизвестный код вернёт `422 unknown_service`. В ответах для [сессии](../reference/api/get-session.md) и [запуска](../reference/api/get-run.md) приходят [ссылки](../reference/api/schema-serviceref.md) с кодом и UUID записи на момент приёма запроса. Если связи нет или сервис удалён, `id` равен `null`.
 
 Укажите коды в поле `services` workflow [Mattermost](../reference/mattermost.md#workflow-services), [Telegram](../reference/telegram.md#workflow-services), [GitLab](../reference/gitlab-review.md#workflow-services) или [GitHub](../reference/github-review.md#workflow-services). В [Space](../space/schedules.md#environment) сервисы выбирают для каждого задания. Редактору задания доступен весь каталог, включая сервис с API-ключом Space. Права внешнего токена сохраняются.
 

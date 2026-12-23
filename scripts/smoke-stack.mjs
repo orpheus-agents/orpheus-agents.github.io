@@ -169,7 +169,24 @@ try {
   const shared = ({ id, code, name, description, env_names }) => ({ id, code, name, description, env_names })
   assert.deepEqual(service.env_names, ['MATTERMOST_BOT_TOKEN', 'MATTERMOST_URL'])
   assert.deepEqual((await catalog()).items.map(shared), [shared(service)])
-  assert.deepEqual((await request('/api/v1/services')).items, [shared(service)])
+  assert.deepEqual(await request('/api/v1/services?search=MOST'), { items: [shared(service)], next_cursor: null, prev_cursor: null })
+  const other = await catalog({
+    code: 'wiki', name: 'Wiki', description: 'Read documentation.',
+    delivery: 'direct', endpoint: 'https://wiki.example.com', broker: null,
+    environment: { WIKI_URL: { from: 'endpoint' } },
+    credentials: { key: 'WIKI_TOKEN' }, secrets: { key: 'fixture' },
+  })
+  const path = '/api/v1/services?code=wiki&code=mattermost&limit=1'
+  const first = await request(path)
+  assert.deepEqual(first.items, [shared(service)])
+  assert.equal(first.prev_cursor, null)
+  assert.ok(first.next_cursor)
+  const second = await request(path + '&cursor=' + encodeURIComponent(first.next_cursor))
+  assert.deepEqual(second.items, [shared(other)])
+  assert.equal(second.next_cursor, null)
+  assert.ok(second.prev_cursor)
+  const back = await request(path + '&cursor=' + encodeURIComponent(second.prev_cursor))
+  assert.deepEqual(back.items, first.items)
   for (const catalog of ['profiles', 'templates']) if (!(await request(`/api/v1/${catalog}`)).items.length) throw Error(`Empty ${catalog} catalog`)
   const profiles = await request('/api/v1/profiles?available=true&name=default&limit=1')
   if (profiles.items.length !== 1 || profiles.items[0].model !== 'gpt-6-sol' || profiles.next_cursor !== null || profiles.prev_cursor !== null) throw Error('Space did not preserve the available profile page')

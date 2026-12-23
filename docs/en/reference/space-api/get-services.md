@@ -1,10 +1,10 @@
-# Get available Orpheus services
+# Get a page of Orpheus services
 
 ```http
 GET /api/v1/services
 ```
 
-Lists services registered in the Orpheus database. Returns UUIDs, codes, names, descriptions and client ENV names. Submit codes in schedules.
+Ordered by code. Cursors are bound to the filters. Submit service codes in schedules.
 
 **operationId:** `GetServices`
 
@@ -13,6 +13,15 @@ Lists services registered in the Orpheus database. Returns UUIDs, codes, names, 
 bearerAuth / browserSession / Public in anonymous mode
 
 See [Space authentication](../../space/access.md) for access, browser writes and SAML callback rules.
+
+## Parameters
+
+| Name | In | Required | Type | Description and constraints |
+| --- | --- | --- | --- | --- |
+| `code` | query | No | array&lt;string&gt; | Match any of these exact codes. Repeat the parameter for multiple codes. Incompatible with search. minItems: <code>1</code><br>maxItems: <code>50</code> |
+| `search` | query | No | string | Literal substring of code, name or description using simple Unicode case folding. Straße matches STRAẞE but not STRASSE. Include at least one non-whitespace character. Non-ASCII search requires UTF-8 database and client encodings. Incompatible with code. minLength: <code>1</code> |
+| `limit` | query | No | integer |  default: <code>50</code><br>minimum: <code>1</code><br>maximum: <code>200</code> |
+| `cursor` | query | No | string |  minLength: <code>1</code><br>maxLength: <code>8192</code> |
 
 ## Responses
 

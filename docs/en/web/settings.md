@@ -26,6 +26,8 @@ Find the agent environment by name and tag. If the template is missing, [registe
 
 ## Services {#services}
 
+Search covers all pages. To search for non-ASCII characters, use UTF-8 for both the PostgreSQL database and the core connection. Otherwise the API returns 422 for these searches.
+
 Find a service by name, code or description. The table shows the credential delivery method and broker authentication type. Open a row to check the [service endpoint and environment variables](../configuration/secrets.md#services).
 
 For a multiline key, paste the entire value into **Secret**. The form confirms the paste and hides the value. Select **Clear** to enter it again before saving. To [rotate a saved key](../configuration/secrets.md#changes), select **Replace** next to its field.
