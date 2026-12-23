@@ -38,7 +38,7 @@
   },
   "orpheus-telegram": {
     "repository": "https://github.com/orpheus-agents/orpheus-telegram",
-    "tag": "v0.5.0",
-    "commit": "63bc6d946b15662054ed16394a97948b4d576706"
+    "tag": "v0.5.1",
+    "commit": "f1c6c3cd131211e074f02a134ace9a1d2dbbbb17"
   }
 }
