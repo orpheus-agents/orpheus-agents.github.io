@@ -169,12 +169,18 @@ try {
   const shared = ({ id, code, name, description, env_names }) => ({ id, code, name, description, env_names })
   assert.deepEqual(service.env_names, ['MATTERMOST_BOT_TOKEN', 'MATTERMOST_URL'])
   assert.deepEqual((await catalog()).items.map(shared), [shared(service)])
-  assert.deepEqual(await request('/api/v1/services?search=MOST'), { items: [shared(service)], next_cursor: null, prev_cursor: null })
   const other = await catalog({
     code: 'wiki', name: 'Wiki', description: 'Read documentation.',
     delivery: 'direct', endpoint: 'https://wiki.example.com', broker: null,
     environment: { WIKI_URL: { from: 'endpoint' } },
     credentials: { key: 'WIKI_TOKEN' }, secrets: { key: 'fixture' },
+  })
+  assert.deepEqual(await request('/api/v1/services?search=MOST'), { items: [shared(service)], next_cursor: null, prev_cursor: null })
+  await catalog({
+    code: 'reports', name: 'Reports', description: 'Read reports.',
+    delivery: 'direct', endpoint: 'https://reports.example.com', broker: null,
+    environment: { REPORTS_URL: { from: 'endpoint' } },
+    credentials: { key: 'REPORTS_TOKEN' }, secrets: { key: 'fixture' },
   })
   const path = '/api/v1/services?code=wiki&code=mattermost&limit=1'
   const first = await request(path)

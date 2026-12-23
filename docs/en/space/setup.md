@@ -26,6 +26,8 @@ Connect Orpheus before creating a schedule: Space validates its profile and temp
 
 ## Connect Orpheus
 
+Space v0.17.0 requires Orpheus v0.26.0 or later to list and select services. Upgrade Orpheus first.
+
 If Orpheus runs on the same machine using the quick start, use the [local connection recipe](local-core.md). It uses a Docker network without exposing additional ports.
 
 For another server, set [`ORPHEUS_BASE_URL` and `ORPHEUS_API_KEY`](../reference/space.md#core) in `.env`. The address must be reachable from Space containers, and the key must be in Orpheus’s [`PUBLIC_API_KEYS`](../reference/environment.md#env-public-api-keys).

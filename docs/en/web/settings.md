@@ -26,7 +26,7 @@ Find the agent environment by name and tag. If the template is missing, [registe
 
 ## Services {#services}
 
-Search covers all pages. To search for non-ASCII characters, use UTF-8 for both the PostgreSQL database and the core connection. Otherwise the API returns 422 for these searches.
+Choose the number of services **Per page** and use **Back** and **Next** to browse the list. Search covers all pages. To search for non-ASCII characters, use UTF-8 for both the PostgreSQL database and the core connection. Otherwise the API returns 422 for these searches.
 
 Find a service by name, code or description. The table shows the credential delivery method and broker authentication type. Open a row to check the [service endpoint and environment variables](../configuration/secrets.md#services).
 
