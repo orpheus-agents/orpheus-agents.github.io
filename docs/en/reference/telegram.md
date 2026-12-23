@@ -16,7 +16,7 @@ Pass variables to the process. With Compose, map them in the container’s `envi
 | <span id="env-telegram-bot-token"></span>`TELEGRAM_BOT_TOKEN` | Required | Bot token in the example. `telegram.token_env` selects the variable name |
 | <span id="env-workflows-dir"></span>`WORKFLOWS_DIR` | `workflows` | Directory of Markdown files, scanned without recursion. At least one workflow is required |
 | <span id="env-telegram-language"></span>`TELEGRAM_LANGUAGE` | `en` | `en` or `ru` for connector messages across all bots. Instructions control the agent’s language |
-| <span id="env-telegram-proxy-url"></span>`TELEGRAM_PROXY_URL` | — | HTTP, HTTPS or SOCKS5 for all bots. Set a sandbox HTTP proxy separately in the [service](../integrations/telegram/connect.md#bot) |
+| <span id="env-telegram-proxy-url"></span>`TELEGRAM_PROXY_URL` | — | HTTP, HTTPS or SOCKS5 for all bots. Set the sandbox proxy separately in the [service](../integrations/telegram/connect.md#bot) |
 | <span id="env-agentbox-api-key"></span>`AGENTBOX_API_KEY` | — | Key for [file import during a run](../integrations/telegram/files.md#follow-up) |
 | <span id="env-agentbox-api-url"></span>`AGENTBOX_API_URL` | — | Custom AgentBox SDK endpoint |
 | <span id="env-max-request-bytes"></span>`MAX_REQUEST_BYTES` | `1048576` | Bytes per Orpheus request, from 16,384 to 1,048,576 |

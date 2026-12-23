@@ -16,7 +16,7 @@
 | <span id="env-telegram-bot-token"></span>`TELEGRAM_BOT_TOKEN` | Обязательно | Токен бота в примере. Имя переменной выбирает `telegram.token_env` |
 | <span id="env-workflows-dir"></span>`WORKFLOWS_DIR` | `workflows` | Каталог Markdown-файлов без подкаталогов. Нужен хотя бы один workflow |
 | <span id="env-telegram-language"></span>`TELEGRAM_LANGUAGE` | `en` | `en` или `ru` для служебных сообщений всех ботов. Язык ответов агента задают инструкции |
-| <span id="env-telegram-proxy-url"></span>`TELEGRAM_PROXY_URL` | — | HTTP, HTTPS или SOCKS5 для всех ботов. HTTP-прокси песочницы задайте отдельно в [сервисе](../integrations/telegram/connect.md#bot) |
+| <span id="env-telegram-proxy-url"></span>`TELEGRAM_PROXY_URL` | — | HTTP, HTTPS или SOCKS5 для всех ботов. Прокси песочницы задайте отдельно в [сервисе](../integrations/telegram/connect.md#bot) |
 | <span id="env-agentbox-api-key"></span>`AGENTBOX_API_KEY` | — | Ключ для [передачи файлов во время работы](../integrations/telegram/files.md#follow-up) |
 | <span id="env-agentbox-api-url"></span>`AGENTBOX_API_URL` | — | Собственный адрес AgentBox SDK |
 | <span id="env-max-request-bytes"></span>`MAX_REQUEST_BYTES` | `1048576` | Байты на запрос к Orpheus, от 16 384 до 1 048 576 |
