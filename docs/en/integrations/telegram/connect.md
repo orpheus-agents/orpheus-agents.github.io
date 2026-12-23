@@ -6,7 +6,7 @@ The bot answers in private chats, groups and individual topics. The connector po
 
 1. Send `/newbot` to [@BotFather](https://t.me/BotFather). Save the token. Make sure the bot has no active webhook and no other application polls it.
 2. Check the [profile](../../configuration/profiles.md) and [template](../../configuration/templates.md) in your running installation of Orpheus 0.24.0 or later. The example uses the `default` profile and the `codex` template with Linux and Python 3. The sandbox needs access to `https://api.telegram.org`.
-3. Open [Settings → Services](../../configuration/secrets.md#services). Create a direct service with code `telegram`, a name and a description. Configure the fields below. The sandbox verifies the bot on every run, even for text-only requests.
+3. Open [Settings → Services](../../configuration/secrets.md#services). Create a direct service with code `telegram`, a name and a description. Configure the fields below. Every run requires this service. The sandbox verifies the bot before downloading attachments, including those from earlier messages. With no files to prepare, the hook skips all Telegram requests.
 
 | Service field | Variable in the sandbox | Value |
 | --- | --- | --- |
