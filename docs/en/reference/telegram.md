@@ -4,6 +4,8 @@
 
 ## Process environment {#environment}
 
+In the [Kubernetes example](../integrations/telegram/kubernetes.md#prepare), `telegram.yaml` sets the core URL and workflow directory. The `orpheus-telegram` Secret supplies credentials and language.
+
 Pass variables to the process. With Compose, map them in the container’s `environment`. The executable does not read `.env` itself.
 
 | Field | Default | Purpose |

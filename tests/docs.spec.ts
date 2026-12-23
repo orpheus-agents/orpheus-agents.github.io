@@ -188,6 +188,7 @@ for (const lang of ['ru', 'en']) {
       ['reference/space-api/list-schedules', 'API'],
       ['reference/space-api/schema-schedule', 'API'],
       ['reference/space-api/conventions', 'API'],
+      ['integrations/telegram/kubernetes', lang === 'ru' ? 'Интеграции' : 'Integrations'],
       ['integrations/telegram/connect', lang === 'ru' ? 'Интеграции' : 'Integrations'],
       ['integrations/mattermost/workflow', lang === 'ru' ? 'Интеграции' : 'Integrations'],
       ['integrations/custom/helpdesk', lang === 'ru' ? 'Интеграции' : 'Integrations'],

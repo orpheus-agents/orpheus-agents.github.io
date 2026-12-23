@@ -67,3 +67,5 @@ kubectl -n orpheus port-forward service/orpheus-web 8085:8080
 ```
 
 Оставьте терминал открытым. Перейдите к [настройке агента и запуску бота](mattermost.md). Если под Web перезапустился, повторите [проброс порта](https://kubernetes.io/docs/reference/kubectl/generated/kubectl_port-forward/).
+
+Для Telegram после [настройки агента](mattermost.md#agent) используйте [отдельный комплект манифестов](../integrations/telegram/kubernetes.md). Команды запускайте во втором терминале.

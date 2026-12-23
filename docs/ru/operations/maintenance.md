@@ -1,5 +1,7 @@
 # Управление сервисами и обновление
 
+Команды ниже рассчитаны на Mattermost. Если используете только Telegram, пропустите шаги Mattermost и уберите `mattermost` из списков сервисов. Перед остановкой ядра дождитесь доставки ответов и выполните `docker compose stop telegram` из `examples/telegram`. Поднимайте [ядро по списку сервисов](../getting-started/launch.md), затем [запускайте Telegram](../integrations/telegram/connect.md#start).
+
 Команды ниже выполняются из каталога Compose-комплекта. Для кластера используйте [порядок обновления в Kubernetes](kubernetes.md#upgrade).
 
 Для отдельного проекта Telegram используйте [инструкцию обновления коннектора](../integrations/telegram/operations.md#reload).

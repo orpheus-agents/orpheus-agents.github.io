@@ -1,5 +1,13 @@
 # Первая задача и проверка результата
 
+## Telegram {#telegram}
+
+После [первого запроса](../integrations/telegram/connect.md#test) проверьте ответ в том же чате или теме. В веб-интерфейсе выберите namespace `telegram` и откройте последний запуск. Дождитесь `completed`, сравните запрос и ответ, проверьте время работы и расход токенов.
+
+Прикрепите небольшой текстовый файл и попросите кратко пересказать его. В группе упомяните бота в подписи. Затем отправьте [`/status`](../integrations/telegram/conversation.md#commands). Проверьте профиль и расход токенов. Результат придёт [текстом](../integrations/telegram/files.md). Для остановки перейдите к [командам своего стенда](#stop).
+
+## Mattermost {#mattermost}
+
 Убедитесь, что бот ответил в исходном треде. Затем откройте веб-интерфейс и найдите сессию с namespace `mattermost/assistant`.
 
 1. Откройте последний запуск. Дождитесь состояния `completed`.
@@ -10,18 +18,20 @@
 
 Текст уточнения во время работы передаётся текущему запуску. Новая задача после завершения создаёт следующий запуск.
 
-## Остановка
+## Остановка {#stop}
 
 ### Docker Compose
+
+Если подключили Telegram, дождитесь доставки ответов и выполните команду сначала из `examples/telegram`, затем из `examples/quickstart`. Так коннектор освободит сеть ядра.
 
 ```sh
 docker compose down
 ```
 
-База данных сохраняется в volume. Для повторного запуска выполните `docker compose up -d`. Не добавляйте `-v` к остановке, если хотите сохранить историю.
+База данных сохраняется в volume. Для повторного запуска [поднимите ядро](launch.md), затем запустите [Telegram](../integrations/telegram/connect.md#start) или [Mattermost](mattermost.md#start). Не добавляйте `-v` к остановке, если хотите сохранить историю.
 
 ### Kubernetes
 
 Закрытие `port-forward` отключает только локальный доступ. Чтобы остановить приложения и сохранить БД и Secret, [дождитесь завершения задач и остановите сервисы](../operations/kubernetes.md#stop).
 
-Далее настройте [профили](../configuration/profiles.md) и [workflows по каналам](../integrations/mattermost/channels.md).
+Далее настройте [профили](../configuration/profiles.md) и [workflows по каналам](../integrations/mattermost/channels.md) или [маршруты Telegram](../integrations/telegram/workflow.md).

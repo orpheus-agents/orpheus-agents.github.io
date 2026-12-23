@@ -1,0 +1,56 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: orpheus-telegram
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: orpheus-telegram
+  template:
+    metadata:
+      labels:
+        app: orpheus-telegram
+    spec:
+      automountServiceAccountToken: false
+      enableServiceLinks: false
+      terminationGracePeriodSeconds: 30
+      containers:
+        - name: telegram
+          image: retailcrm/orpheus-telegram:0.2.0
+          args: [serve]
+          env:
+            - name: ORPHEUS_BASE_URL
+              value: http://orpheus-api:8000
+            - name: WORKFLOWS_DIR
+              value: /app/workflows
+            - name: DATABASE_URL
+              valueFrom:
+                secretKeyRef: {name: orpheus-telegram, key: DATABASE_URL}
+            - name: ORPHEUS_API_KEY
+              valueFrom:
+                secretKeyRef: {name: orpheus-telegram, key: ORPHEUS_API_KEY}
+            - name: TELEGRAM_BOT_TOKEN
+              valueFrom:
+                secretKeyRef: {name: orpheus-telegram, key: TELEGRAM_BOT_TOKEN}
+            - name: TELEGRAM_LANGUAGE
+              valueFrom:
+                secretKeyRef: {name: orpheus-telegram, key: TELEGRAM_LANGUAGE}
+            - name: AGENTBOX_API_KEY
+              valueFrom:
+                secretKeyRef: {name: orpheus-telegram, key: AGENTBOX_API_KEY, optional: true}
+          readinessProbe:
+            httpGet: {path: /readyz, port: 8080}
+            periodSeconds: 5
+            timeoutSeconds: 3
+          livenessProbe:
+            httpGet: {path: /healthz, port: 8080}
+            timeoutSeconds: 3
+          volumeMounts:
+            - {name: workflows, mountPath: /app/workflows, readOnly: true}
+      volumes:
+        - name: workflows
+          configMap:
+            name: orpheus-telegram-workflows

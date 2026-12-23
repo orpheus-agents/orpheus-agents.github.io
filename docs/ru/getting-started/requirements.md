@@ -4,9 +4,7 @@ next: false
 
 # Подготовка окружения и доступов
 
-Вы запустите бота в Mattermost и проверите его работу в веб-интерфейсе Orpheus.
-
-Если Orpheus уже работает, можно [подключить Telegram](../integrations/telegram/connect.md) без сервера Mattermost. У коннектора свой пример Compose.
+Выберите Telegram или Mattermost. Вы запустите бота и проверите его работу в веб-интерфейсе Orpheus. Если ядро уже работает, переходите к [подключению Telegram](../integrations/telegram/connect.md) или [Mattermost](../integrations/mattermost/connect.md).
 
 ## Выберите способ запуска {#choose}
 
@@ -23,8 +21,10 @@ next: false
 
 1. Создайте проект AgentBox и получите [API-ключ](https://docs.agentbox.ru/ru/quickstart/api-key/). [Соберите шаблон в этом проекте](https://docs.agentbox.ru/ru/templates/) с Codex CLI и Python 3.9 или новее. В примерах используется alias `codex` с тегом `default`. Публичный шаблон другого проекта зарегистрировать в Orpheus нельзя.
 2. Подготовьте API-ключ провайдера модели. В примере используется `gpt-6-sol`.
-3. Подготовьте сервер Mattermost с HTTPS-адресом. Коннектору нужен доступ к этому серверу для обмена сообщениями, а песочницам AgentBox — для скачивания вложений и отправки созданных агентом файлов. Если сервера нет, разверните его по [инструкции ниже](#если-mattermost-еще-не-установлен).
-4. Создайте бота по [инструкции подключения](../integrations/mattermost/connect.md) и сохраните его токен.
+
+**Telegram.** Создайте бота у [@BotFather](https://t.me/BotFather) и сохраните токен. Для [Kubernetes](../integrations/telegram/kubernetes.md#prepare) подготовьте вторую базу PostgreSQL на том же сервере или отдельно. В Compose база коннектора входит в комплект.
+
+**Mattermost.** Подготовьте сервер Mattermost с HTTPS-адресом. Коннектору нужен доступ к этому серверу для обмена сообщениями, а песочницам AgentBox — для скачивания вложений и отправки созданных агентом файлов. Если сервера нет, разверните его по [инструкции ниже](#если-mattermost-еще-не-установлен). Создайте бота по [инструкции подключения](../integrations/mattermost/connect.md) и сохраните его токен.
 
 ## Скачайте комплект {#download}
 
@@ -35,7 +35,7 @@ cd orpheus-agents.github.io/examples/quickstart
 
 Выберите один вариант. Дальше выполняйте команды из его рабочего каталога.
 
-| Способ | Команда инициализации | Рабочий каталог | Файл workflow |
+| Способ | Команда инициализации | Рабочий каталог | Workflow Mattermost |
 | --- | --- | --- | --- |
 | Docker Compose | `python3 init.py` | `examples/quickstart` | `workflows/assistant.md` |
 | Kubernetes | `python3 init.py --kubernetes`, затем `cd kubernetes` | `examples/quickstart/kubernetes` | `bot/workflows/assistant.md` |
@@ -44,8 +44,11 @@ cd orpheus-agents.github.io/examples/quickstart
 
 ## Заполните настройки {#settings}
 
-1. В `.env` задайте [`AGENTBOX_API_KEY`](../reference/environment.md#env-agentbox-api-key) и [`MATTERMOST_BOT_TOKEN`](../integrations/mattermost/connect.md). Сохраните [резервную копию ключа шифрования](../operations/backup.md) в защищённом хранилище. Не публикуйте `.env`.
-2. В файле workflow замените `https://chat.example.com` в [`mattermost.base_url`](../reference/mattermost.md#workflow-mattermost-base-url) на HTTPS-адрес вашего сервера Mattermost.
+В `.env` задайте [`AGENTBOX_API_KEY`](../reference/environment.md#env-agentbox-api-key). Сохраните [резервную копию ключа шифрования](../operations/backup.md) в защищённом хранилище. Не публикуйте `.env`.
+
+**Telegram.** Оставьте `MATTERMOST_BOT_TOKEN` пустым. Файл workflow Mattermost не понадобится. После запуска ядра настройте коннектор в отдельном каталоге для [Compose](../integrations/telegram/connect.md#compose) или [Kubernetes](../integrations/telegram/kubernetes.md).
+
+**Mattermost.** Задайте [`MATTERMOST_BOT_TOKEN`](../integrations/mattermost/connect.md) в `.env`. В файле workflow замените `https://chat.example.com` в [`mattermost.base_url`](../reference/mattermost.md#workflow-mattermost-base-url) на HTTPS-адрес вашего сервера Mattermost.
 
 ## Если Mattermost ещё не установлен
 

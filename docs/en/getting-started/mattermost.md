@@ -12,6 +12,10 @@ In **Settings → LLM accounts**, create a Codex account in **API key** mode and
 
 In **Settings → Templates**, choose **Add template** and register the `codex` template you built in your AgentBox project. Leave the tag empty and keep the template active. Registration checks its `default` tag. See [template registration](../configuration/templates.md#register).
 
+For **Telegram**, [configure the bot service](../integrations/telegram/connect.md#bot) and choose [Compose](../integrations/telegram/connect.md#compose) or [Kubernetes](../integrations/telegram/kubernetes.md). The rest of this page applies only to Mattermost.
+
+## Connect Mattermost {#mattermost}
+
 Before starting the connector, open [Settings → Services](../configuration/secrets.md#services). Add a service with code `mattermost`, name and description. Choose **Direct** delivery. Use the same HTTPS address as in the workflow. Map `MATTERMOST_URL` to the endpoint. Under **Credentials**, enter the ENV name `MATTERMOST_BOT_TOKEN` and paste the same bot token as in `.env`. [File hooks](../integrations/mattermost/connect.md) use the saved service.
 
 ## Check the workflow {#workflow}

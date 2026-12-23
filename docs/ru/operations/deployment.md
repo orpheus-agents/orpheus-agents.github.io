@@ -1,6 +1,6 @@
 # Развёртывание на сервере
 
-Для установки на одном сервере используйте [Compose-комплект быстрого старта](../getting-started/launch.md). Он запускает PostgreSQL, миграции, API, worker, Mattermost-коннектор и веб-интерфейс. Для установки в кластере см. [развёртывание в Kubernetes](kubernetes.md).
+Для установки на одном сервере используйте [Compose-комплект быстрого старта](../getting-started/launch.md). Он запускает PostgreSQL, миграции, API, worker и веб-интерфейс. При необходимости [запустите Mattermost-коннектор](../getting-started/mattermost.md#start). Для установки в кластере см. [развёртывание в Kubernetes](kubernetes.md).
 
 Для [Telegram](../integrations/telegram/connect.md#compose) запустите отдельный Compose-проект. Откройте исходящий доступ к Telegram Bot API из коннектора и песочниц.
 
@@ -8,7 +8,7 @@
 
 1. Установите Docker Engine, Compose и Git.
 2. Скопируйте комплект в отдельный рабочий каталог.
-3. Создайте конфигурацию, заполните ключи и подключение Mattermost.
+3. Создайте конфигурацию, заполните ключи и [настройки выбранного бота](../getting-started/requirements.md#settings).
 4. Проверьте исходящий доступ worker к AgentBox и песочниц к используемым системам.
 5. Запустите сервисы и проверьте первую задачу.
 6. Настройте [HTTPS](network.md), [SSO](sso.md) и [резервное копирование](backup.md).

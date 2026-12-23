@@ -10,10 +10,12 @@ The bot answers in private chats, groups and individual topics. The connector po
 
 | Service field | Variable in the sandbox | Value |
 | --- | --- | --- |
-| Endpoint | `TELEGRAM_BOT_API_URL` | `https://api.telegram.org` |
-| Credential `bot` | `TELEGRAM_BOT_TOKEN` | Token from BotFather |
+| Environment → Endpoint | `TELEGRAM_BOT_API_URL` | `https://api.telegram.org` |
+| Credentials | `TELEGRAM_BOT_TOKEN` | Token from BotFather |
 
 Create a separate service per bot. Set its code in [`files.service`](../../reference/telegram.md#workflow-files-service). Keep this code out of the agent's [`services`](../../reference/telegram.md#workflow-services). Restrict who can select services in other integrations. The bot token allows sending messages as the bot.
+
+Follow the [Kubernetes guide](kubernetes.md) or the Docker Compose steps below. After startup, [allow access by ID](#test).
 
 ## Configure Docker Compose {#compose}
 
@@ -45,7 +47,7 @@ Fill in `.env`. Use the password from the last command for the separate PostgreS
 
 If the [Compose quick start](../../getting-started/launch.md) is running on this host, copy the key from `examples/quickstart/.env`. Set `ORPHEUS_BASE_URL=http://api:8000` and add `COMPOSE_FILE=compose.yaml:compose.quickstart.yaml` to `examples/telegram/.env`. The second file joins the connector to the quick-start network. On Windows separate the file names with a semicolon.
 
-## Test the connection {#start}
+## Start the connector in Compose {#start}
 
 ```sh
 docker compose config --quiet
@@ -56,10 +58,12 @@ docker compose up -d --wait telegram
 curl -fsS http://localhost:8082/readyz
 ```
 
-`validate` checks configuration, routes, the token and webhook status through the Telegram API. To test the connection to Orpheus, send your first task.
+`validate` checks configuration, routes, the token and webhook status through the Telegram API.
+
+## Allow the first request {#test}
 
 1. Send `/id` in a private chat. It is the only command available without agent access.
 2. In `workflows/assistant.md` replace `allowed_user_ids: []` with `allowed_user_ids: [123456789]` using your numeric ID. [Apply the workflow](operations.md#reload).
 3. Send “Reply with the single word ready”. Check the reply in Telegram and the run under the `telegram` namespace in the [web interface](../../web/overview.md).
 
-Next, [connect a group or topic](workflow.md) and check who can invoke the agent.
+[Verify the result](../../getting-started/first-task.md#telegram), then [connect a group or topic](workflow.md) and check who can invoke the agent.

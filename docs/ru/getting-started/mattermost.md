@@ -12,6 +12,10 @@ prev: false
 
 В разделе **Настройки → Шаблоны** нажмите **Добавить шаблон** и зарегистрируйте `codex`, собранный в вашем проекте AgentBox. Оставьте тег пустым, а шаблон активным. При регистрации проверяется тег `default`. [Подробнее о регистрации](../configuration/templates.md#register).
 
+Для **Telegram** перейдите к [настройке сервиса бота](../integrations/telegram/connect.md#bot). После неё выберите [Compose](../integrations/telegram/connect.md#compose) или [Kubernetes](../integrations/telegram/kubernetes.md). Дальнейшие шаги на этой странице нужны только для Mattermost.
+
+## Подключите Mattermost {#mattermost}
+
 До запуска коннектора откройте [Настройки → Сервисы](../configuration/secrets.md#services). Добавьте сервис с кодом `mattermost`, названием и описанием. В поле **Способ передачи** выберите **Напрямую**. Укажите тот же HTTPS-адрес, что и в workflow. Задайте для `MATTERMOST_URL` источник «Адрес сервиса». В разделе **Учётные данные** укажите имя ENV `MATTERMOST_BOT_TOKEN` и тот же токен бота, что и в `.env`. [Файловые хуки](../integrations/mattermost/connect.md) используют сохранённый сервис.
 
 ## Проверьте workflow {#workflow}

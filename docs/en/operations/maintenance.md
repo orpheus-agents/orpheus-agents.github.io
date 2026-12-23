@@ -1,5 +1,7 @@
 # Service management and updates
 
+The commands below assume Mattermost. For Telegram alone, skip Mattermost steps and omit `mattermost` from service lists. Wait for reply delivery and run `docker compose stop telegram` in `examples/telegram` before stopping the core. [Start the named core services](../getting-started/launch.md), then [start Telegram](../integrations/telegram/connect.md#start).
+
 Run these commands from the example Compose directory. For a cluster, follow the [Kubernetes upgrade procedure](kubernetes.md#upgrade).
 
 For the separate Telegram project, follow the [connector update procedure](../integrations/telegram/operations.md#reload).

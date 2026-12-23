@@ -24,6 +24,9 @@ mkdir -p "$tmp/kubernetes/bot"
 cp "$src"/{init.py,orpheus.toml.example,workflow.md.example} "$tmp/"
 cp "$src"/kubernetes/{.env.example,*.yaml} "$tmp/kubernetes/"
 cp "$src"/kubernetes/bot/*.yaml "$tmp/kubernetes/bot/"
+mkdir -p "$tmp/telegram/workflows"
+cp examples/telegram/kubernetes/{.env.example,*.yaml} "$tmp/telegram/"
+cp examples/telegram/assistant.md.example "$tmp/telegram/workflows/assistant.md"
 cd "$tmp"
 python3 init.py --kubernetes
 cd kubernetes
@@ -34,7 +37,7 @@ p.write_text(p.read_text().replace('DATABASE_URL=\n', 'DATABASE_URL=postgres://p
     .replace('AGENTBOX_API_KEY=\n', 'AGENTBOX_API_KEY=fixture\n')
     .replace('MATTERMOST_BOT_TOKEN=\n', 'MATTERMOST_BOT_TOKEN=fixture\n'))
 PY
-images=$(awk '/^ *image: / {print $2}' *.yaml bot/*.yaml | sort -u)
+images=$(awk '/^ *image: / {print $2}' *.yaml bot/*.yaml ../telegram/*.yaml | sort -u)
 for image in postgres:16 $images; do
   docker image inspect "$image" >/dev/null 2>&1 || docker pull "$image"
   kind load docker-image --name "$cluster" "$image"
@@ -82,6 +85,36 @@ json.dump({"apiVersion":"batch/v1", "kind":"Job", "metadata":{"name":"orpheus-ma
 ' | k create -f -
 k wait --for=condition=complete job/orpheus-mattermost --timeout=60s || { k logs job/orpheus-mattermost; exit 1; }
 k logs job/orpheus-mattermost
+
+# Telegram uses a separate database. Exercise both migrations and a workflow update
+# with the poller scaled to zero. Telegram validation requires a real bot token.
+k exec pg -- psql -v ON_ERROR_STOP=1 -U postgres -c "CREATE USER telegram PASSWORD 'fixture'" \
+  -c 'CREATE DATABASE telegram OWNER telegram'
+(
+  cd ../telegram
+  sed -e 's|^DATABASE_URL=$|DATABASE_URL=postgres://telegram:fixture@pg:5432/telegram?sslmode=disable|' \
+    -e 's/^ORPHEUS_API_KEY=$/ORPHEUS_API_KEY=fixture/' \
+    -e 's/^TELEGRAM_BOT_TOKEN=$/TELEGRAM_BOT_TOKEN=fixture/' .env.example >.env
+  k create secret generic orpheus-telegram --from-env-file=.env
+  k create -f migrate.yaml
+  k wait --for=condition=complete job/orpheus-telegram-migrate --timeout=90s || { k logs job/orpheus-telegram-migrate; exit 1; }
+  k exec pg -- psql -v ON_ERROR_STOP=1 -U postgres -d telegram -c 'SELECT 1 FROM dialogs LIMIT 1'
+  cat >>kustomization.yaml <<'YAML'
+replicas:
+  - name: orpheus-telegram
+    count: 0
+YAML
+  workflow_config() {
+    k get deployment orpheus-telegram -o jsonpath='{.spec.template.spec.volumes[0].configMap.name}'
+  }
+  k apply -k .
+  original=$(workflow_config)
+  echo 'Use concise answers.' >>workflows/assistant.md
+  k apply -k .
+  current=$(workflow_config)
+  [[ "$original" != "$current" ]]
+  k get configmap "$current" -o jsonpath='{.data.assistant\.md}' | grep -q 'Use concise answers.'
+)
 
 # Exercise the documented maintenance sequence before verifying Web.
 k scale deployment orpheus-mattermost orpheus-web orpheus-worker orpheus-api --replicas=0
