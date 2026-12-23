@@ -30,7 +30,7 @@ Check **the report**.
 
 `request` marks the current task. Discussion (`discussion`), past requests (`previous_request`) and answers (`previous_agent_answer`) provide context. The `file` field points to the [attachment result](files.md#limits).
 
-When a follow-up includes discussion while the agent is working, the agent receives one message. The numbered sections follow the order of the `messages` list in the front matter.
+When the connector delivers several messages as a follow-up to an active run, the agent receives one document. The numbered sections follow the order of the `messages` list in the front matter. If a [follow-up with a file](files.md#follow-up) waits for the next run, each message arrives separately.
 
 ## Manage the conversation {#commands}
 

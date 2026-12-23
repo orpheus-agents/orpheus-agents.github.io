@@ -4,7 +4,7 @@ Send a document, photo, audio or video. In a group, [check Privacy Mode](workflo
 
 Audio and video arrive as files without transcription. Provide analysis tools in the [template](../../configuration/templates.md). Voice messages and video notes do not start a run. Answers arrive as text. To share a generated file, give the agent a publishing tool and ask for a link.
 
-To test the [bot service](connect.md#bot) and sandbox proxy, send a small text file and ask the bot to quote the first line. A reply to a text message alone does not test file downloads.
+To test the [bot service](connect.md#bot) and sandbox proxy, wait for the current run to finish. Start a new run by sending a small text file with the caption “Quote the first line”. A reply to a text message alone does not test file downloads.
 
 ## Check the limits {#limits}
 
