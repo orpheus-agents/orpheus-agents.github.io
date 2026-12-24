@@ -31,7 +31,8 @@ const refLink = ref => { const name = ref.split('/').at(-1); return `[${name}](s
 function type(s = {}) {
   if (s.nullable) return `${type({ ...s, nullable: false })} / null`
   if (s.$ref) return refLink(s.$ref)
-  if (s.anyOf || s.oneOf || s.allOf) return (s.anyOf || s.oneOf || s.allOf).map(type).join(' / ')
+  if (s.allOf) return s.allOf.map(type).join(' + ')
+  if (s.anyOf || s.oneOf) return (s.anyOf || s.oneOf).map(type).join(' / ')
   if (s.type === 'array') return `array&lt;${type(s.items)}&gt;`
   return esc(Array.isArray(s.type) ? s.type.join(' / ') : s.type || 'any')
 }
@@ -86,6 +87,19 @@ for (const contract of contracts) {
         for (const p of params) lines.push(`| \`${p.name}\` | ${p.in} | ${p.required ? (ru ? 'Да' : 'Yes') : (ru ? 'Нет' : 'No')} | ${type(p.schema)} | ${describe(p.description || p.schema?.description)} ${detail(p.schema)} |`)
         lines.push('')
       }
+      if (op.operationId === 'list_sessions') {
+        lines.push(ru ? '## Как сократить ответ' : '## Request a smaller response', '',
+          '```http', 'GET /api/v1/sessions?activity=inactive&exclude=configuration.agent.instructions,configuration.hooks,final_message', '```', '',
+          ru
+            ? 'В этом списке прошедших сессий нет инструкций агента, хуков и итоговых сообщений. Если [`next_cursor`](schema-sessionpage.md) не равен `null`, передайте его как `cursor` в следующем запросе. Сохраните фильтры (здесь `activity=inactive`) и сортировку. Повторите `exclude` для того же набора полей или измените его.'
+            : 'This list of past sessions omits agent instructions, hooks and final messages. If [`next_cursor`](schema-sessionpage.md) is not `null`, pass its value as `cursor` in the next request. Keep the original filters (here, `activity=inactive`) and sort order. Repeat `exclude` for the same fields or change it to select different fields.', '',
+          ru
+            ? 'Если исключить [`final_message`](schema-sessionlistitem.md), ключа в ответе не будет. Если ключ оставили и у последнего запуска нет итогового сообщения, API вернёт `"final_message": null`. [Запрос одной сессии](get-session.md) всегда возвращает все поля.'
+            : 'Excluding [`final_message`](schema-sessionlistitem.md) removes the key. If you keep it and the latest run has no final message, the API returns `"final_message": null`. [Get a single session](get-session.md) to read all fields.', '',
+          ru
+            ? 'Передайте `exclude` один раз. Пустое значение, неизвестное имя, повтор поля или параметра вернут `422 validation_error`.'
+            : 'Send `exclude` once. An empty value, an unknown field, a duplicate field or a repeated parameter returns `422 validation_error`.', '')
+      }
       if (op.operationId === 'list_broker_requests') {
         lines.push(ru
           ? 'Для следующей страницы передайте `next_cursor` из ответа как `cursor`. Значение `null` означает конец списка. При смене сессии, запуска, порядка или фильтров начните без курсора, иначе API вернёт `400 invalid_cursor`.'
@@ -112,9 +126,12 @@ for (const contract of contracts) {
     for (const [name,s] of Object.entries(spec.components.schemas)) {
       schemaIndex.push(`- [${name}](schema-${name.toLowerCase()}.md)`)
       const schemas = [`# ${name}`, '', describe(s.description || ''), '', `**${ru ? 'Тип' : 'Type'}:** ${type(s)} ${detail(s)}`.trimEnd(), '']
-      if (s.properties) {
+      const parts = [s, ...(s.allOf || []).map(resolve)]
+      const properties = Object.assign({}, ...parts.map(part => part.properties))
+      const required = new Set(parts.flatMap(part => part.required || []))
+      if (Object.keys(properties).length) {
         schemas.push(`| ${ru ? 'Поле | Обязательное | Тип | Описание и ограничения' : 'Field | Required | Type | Description and constraints'} |`, '| --- | --- | --- | --- |')
-        for (const [field,p] of Object.entries(s.properties)) schemas.push(`| \`${field}\` | ${(s.required || []).includes(field) ? (ru ? 'Да' : 'Yes') : (ru ? 'Нет' : 'No')} | ${type(p)} | ${describe(p.description)} ${detail(p)} |`)
+        for (const [field,p] of Object.entries(properties)) schemas.push(`| \`${field}\` | ${required.has(field) ? (ru ? 'Да' : 'Yes') : (ru ? 'Нет' : 'No')} | ${type(p)} | ${describe(p.description)} ${detail(p)} |`)
         schemas.push('')
       }
       schemas.push(spec.openapi.startsWith('3.0.') ? `## ${ru ? 'Схема OpenAPI' : 'OpenAPI schema'} ${spec.openapi} {#json-schema}` : '## JSON Schema', '', '```json', JSON.stringify(s, null, 2), '```', '', `[${ru ? 'Все схемы' : 'All schemas'}](schemas.md) · [HTTP API](index.md)`)

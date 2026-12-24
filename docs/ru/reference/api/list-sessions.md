@@ -18,6 +18,7 @@ HTTPBearer / BrowserSession
 
 | Имя | Где | Обязательный | Тип | Описание и ограничения |
 | --- | --- | --- | --- | --- |
+| `exclude` | query | Нет | array&lt;[SessionExclude](schema-sessionexclude.md)&gt; | Перечислите через запятую поля, которые нужно исключить из каждой сессии. Без параметра API вернёт все поля. Фильтры, порядок и курсоры сохранятся. minItems: <code>1</code><br>maxItems: <code>3</code><br>uniqueItems: <code>true</code> |
 | `activity` | query | Нет | string | Завершён ли последний запуск. Объединяется со status через AND. enum: <code>["all","active","inactive"]</code><br>default: <code>"all"</code> |
 | `sort` | query | Нет | string | Время, используемое для сортировки и позиции курсора. enum: <code>["created_at","last_run_created_at"]</code><br>default: <code>"created_at"</code> |
 | `last_run_created_from` | query | Нет | string | Включённая нижняя граница времени создания последнего запуска. Требует last_run_created_to. format: <code>"date-time"</code> |
@@ -32,6 +33,18 @@ HTTPBearer / BrowserSession
 | `order` | query | Нет | string |  enum: <code>["asc","desc"]</code><br>default: <code>"asc"</code> |
 | `limit` | query | Нет | integer |  default: <code>50</code><br>minimum: <code>1</code><br>maximum: <code>200</code> |
 | `cursor` | query | Нет | string / null |   |
+
+## Как сократить ответ
+
+```http
+GET /api/v1/sessions?activity=inactive&exclude=configuration.agent.instructions,configuration.hooks,final_message
+```
+
+В этом списке прошедших сессий нет инструкций агента, хуков и итоговых сообщений. Если [`next_cursor`](schema-sessionpage.md) не равен `null`, передайте его как `cursor` в следующем запросе. Сохраните фильтры (здесь `activity=inactive`) и сортировку. Повторите `exclude` для того же набора полей или измените его.
+
+Если исключить [`final_message`](schema-sessionlistitem.md), ключа в ответе не будет. Если ключ оставили и у последнего запуска нет итогового сообщения, API вернёт `"final_message": null`. [Запрос одной сессии](get-session.md) всегда возвращает все поля.
+
+Передайте `exclude` один раз. Пустое значение, неизвестное имя, повтор поля или параметра вернут `422 validation_error`.
 
 ## Ответы
 

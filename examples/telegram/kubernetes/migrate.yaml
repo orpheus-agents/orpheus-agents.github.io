@@ -11,7 +11,7 @@ spec:
       restartPolicy: Never
       containers:
         - name: migrate
-          image: retailcrm/orpheus-telegram:0.5.1
+          image: retailcrm/orpheus-telegram:0.5.2
           args: [migrate, up]
           env:
             - name: DATABASE_URL

@@ -6,7 +6,7 @@
 
 | Поле | Обязательное | Тип | Описание и ограничения |
 | --- | --- | --- | --- |
-| `items` | Да | array&lt;[Session](schema-session.md)&gt; |   |
+| `items` | Да | array&lt;[SessionListItem](schema-sessionlistitem.md)&gt; |   |
 | `next_cursor` | Да | string / null |   |
 
 ## JSON Schema
@@ -16,7 +16,7 @@
   "properties": {
     "items": {
       "items": {
-        "$ref": "#/components/schemas/Session"
+        "$ref": "#/components/schemas/SessionListItem"
       },
       "title": "Items",
       "type": "array"

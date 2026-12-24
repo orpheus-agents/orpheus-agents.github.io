@@ -192,5 +192,7 @@
   "Literal substring of code, name or description using simple Unicode case folding. Straße matches STRAẞE but not STRASSE. Include at least one non-whitespace character. Non-ASCII search requires UTF-8 database and client encodings. Incompatible with code.": "Поиск подстроки в коде, названии или описании с простым регистровым свёртыванием Unicode. Straße совпадает с STRAẞE, но не с STRASSE. Нужен хотя бы один непробельный символ. Для поиска за пределами ASCII база и клиент должны использовать UTF-8. Нельзя сочетать с code.",
   "Returns a page ordered by service code. Cursors are bound to the filters. No provider or credential lookups are performed.": "Возвращает страницу сервисов в порядке кодов. Курсоры действуют с теми же фильтрами. Запрос не обращается к провайдерам и не читает секреты.",
   "Invalid query parameters or cursor": "Неверные параметры запроса или курсор",
-  "One page with null cursors at the respective boundaries.": "Страница сервисов. На границах списка соответствующий курсор равен null."
+  "One page with null cursors at the respective boundaries.": "Страница сервисов. На границах списка соответствующий курсор равен null.",
+  "Comma-separated fields to omit from each item. Omit the parameter for full sessions. Exclusions do not affect filtering, sort order or cursors.": "Перечислите через запятую поля, которые нужно исключить из каждой сессии. Без параметра API вернёт все поля. Фильтры, порядок и курсоры сохранятся.",
+  "Omitted only when excluded. Null when the latest run has no final message.": "Ключ отсутствует, только если его исключили из ответа. Если у последнего запуска нет итогового сообщения, значение равно null."
 }

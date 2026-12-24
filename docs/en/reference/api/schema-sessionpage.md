@@ -6,7 +6,7 @@
 
 | Field | Required | Type | Description and constraints |
 | --- | --- | --- | --- |
-| `items` | Yes | array&lt;[Session](schema-session.md)&gt; |   |
+| `items` | Yes | array&lt;[SessionListItem](schema-sessionlistitem.md)&gt; |   |
 | `next_cursor` | Yes | string / null |   |
 
 ## JSON Schema
@@ -16,7 +16,7 @@
   "properties": {
     "items": {
       "items": {
-        "$ref": "#/components/schemas/Session"
+        "$ref": "#/components/schemas/SessionListItem"
       },
       "title": "Items",
       "type": "array"
