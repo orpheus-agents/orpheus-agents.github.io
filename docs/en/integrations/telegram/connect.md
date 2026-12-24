@@ -21,7 +21,7 @@ Python 3 is sufficient for direct connections and `http://` proxies. For other p
 - For `https://`, check that `env PATH=/bin:/usr/bin curl --version` lists `HTTPS-proxy`. The sandbox must trust both the proxy and Bot API certificates.
 - With `socks5://`, the sandbox resolves the Telegram hostname. Choose `socks5h://` to resolve it on the proxy.
 
-Create a separate service per bot. Set its code in [`files.service`](../../reference/telegram.md#workflow-files-service). By default, only the file hook receives the token from this service.
+Create a separate service per bot. Set its code in [`files.service`](../../reference/telegram.md#workflow-files-service). Within this Telegram workflow, [only the file hook](../../configuration/secrets.md#hook-secrets) receives the token by default. Other integrations can select the same service independently. Restrict who can grant agents access to it, including through [Space schedules](../../space/schedules.md#environment).
 
 To let the agent send messages as the bot to other chats, add the same code to [`services`](../../reference/telegram.md#workflow-services) in a trusted workflow. For example, use `services: [telegram]` if the agent needs no other services. The agent gets all the bot's permissions. The [chat allowlist](../../reference/telegram.md#workflow-allowed-chat-ids) only restricts incoming requests. Calling `getUpdates` or setting a webhook from the sandbox can interrupt connector polling.
 
