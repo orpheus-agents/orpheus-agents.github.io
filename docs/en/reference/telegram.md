@@ -40,7 +40,7 @@ Use YAML and nonempty instructions after the delimiter in a [workflow file](../i
 | <span id="workflow-profile"></span>`profile` | Required | Default [profile](../configuration/profiles.md) |
 | <span id="workflow-sandbox-template"></span>`sandbox_template` | Required | Default [template](../configuration/templates.md) |
 | <span id="workflow-profile-by-tag"></span>`profile_by_tag` | `{}` | [Profile and template selection](../integrations/telegram/conversation.md#tags) on first request |
-| <span id="workflow-services"></span>`services` | `[]` | [Agent service](../configuration/secrets.md#services) codes. The `files.service` code is reserved |
+| <span id="workflow-services"></span>`services` | `[]` | [Agent service](../configuration/secrets.md#services) codes. Include the [`files.service`](../integrations/telegram/connect.md#bot) code to grant the agent all the bot's permissions |
 | <span id="workflow-env-from"></span>`env_from` | `[]` | Worker variables selected for the agent |
 
 ## Routes and triggers {#routes}

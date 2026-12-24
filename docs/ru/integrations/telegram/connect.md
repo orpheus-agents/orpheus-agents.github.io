@@ -21,7 +21,9 @@
 - Для `https://` проверьте, что в выводе `env PATH=/bin:/usr/bin curl --version` есть `HTTPS-proxy`. Песочница должна доверять сертификатам прокси и Bot API.
 - Для `socks5://` имя сервера Telegram разрешает песочница. Выберите `socks5h://`, чтобы его разрешал прокси.
 
-Для каждого бота создайте отдельный сервис. Его код задайте в [`files.service`](../../reference/telegram.md#workflow-files-service). Не добавляйте этот код в [`services`](../../reference/telegram.md#workflow-services) агента. Ограничьте доступ к выбору сервисов в других интеграциях. С токеном бота можно отправлять сообщения от его имени.
+Для каждого бота создайте отдельный сервис. Его код задайте в [`files.service`](../../reference/telegram.md#workflow-files-service). По умолчанию токен из этого сервиса получает только файловый хук.
+
+Чтобы агент мог отправлять сообщения от имени бота в другие чаты, добавьте тот же код в [`services`](../../reference/telegram.md#workflow-services) доверенного workflow. Например, укажите `services: [telegram]`, если других сервисов нет. Агент получает все права бота. [Список чатов](../../reference/telegram.md#workflow-allowed-chat-ids) ограничивает только входящие обращения. Вызов `getUpdates` или установка webhook из песочницы могут прервать опрос коннектора.
 
 Выберите [запуск в Kubernetes](kubernetes.md) или выполните команды Docker Compose ниже. После запуска [откройте доступ по ID](#test).
 
@@ -65,6 +67,8 @@ docker compose run --rm --no-deps telegram validate
 docker compose up -d --wait telegram
 curl -fsS http://localhost:8082/readyz
 ```
+
+Для проверки файлов в CI без токена и доступа к сети запустите `validate-workflows`. Команда проверяет файлы в [`WORKFLOWS_DIR`](../../reference/telegram.md#env-workflows-dir) и уникальность ID workflow.
 
 `validate` проверяет настройки, маршруты, токен и отсутствие webhook через Telegram API.
 

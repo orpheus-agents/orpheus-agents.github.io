@@ -40,7 +40,7 @@
 | <span id="workflow-profile"></span>`profile` | Обязательно | [Профиль](../configuration/profiles.md) по умолчанию |
 | <span id="workflow-sandbox-template"></span>`sandbox_template` | Обязательно | [Шаблон](../configuration/templates.md) по умолчанию |
 | <span id="workflow-profile-by-tag"></span>`profile_by_tag` | `{}` | [Выбор профиля и шаблона](../integrations/telegram/conversation.md#tags) при первом обращении |
-| <span id="workflow-services"></span>`services` | `[]` | Коды [сервисов агента](../configuration/secrets.md#services). Код `files.service` зарезервирован |
+| <span id="workflow-services"></span>`services` | `[]` | Коды [сервисов агента](../configuration/secrets.md#services). Добавьте код из [`files.service`](../integrations/telegram/connect.md#bot), чтобы дать агенту все права бота |
 | <span id="workflow-env-from"></span>`env_from` | `[]` | Переменные worker для агента |
 
 ## Маршруты и обращения {#routes}
