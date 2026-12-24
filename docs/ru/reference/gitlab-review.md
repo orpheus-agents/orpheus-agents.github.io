@@ -41,6 +41,7 @@
 | <span id="workflow-model"></span>`model` | `profile` | Необязательное переопределение модели |
 | <span id="workflow-sandbox-template"></span>`sandbox_template` | `required` | Существующий [шаблон песочницы](../configuration/templates.md) |
 | <span id="workflow-services"></span>`services` | `required` | Явный список уникальных [кодов сервисов](../configuration/secrets.md#services). Допустим `[]` |
+| <span id="workflow-git-clone-filter"></span>`git_clone_filter` | `omitted` | Допустимо только `"blob:none"`. Без поля Git создаёт полную копию. Существующая копия сохраняет свой режим клонирования. См. [частичное клонирование](../integrations/gitlab/workflows.md#partial-clone) |
 | <span id="workflow-language"></span>`language` | `omitted` | Тег языка текста агента, например `en`, `ru` или `pt-BR` |
 | <span id="workflow-notes"></span>`notes.success / notes.fail` | `English defaults` | Markdown-шаблоны комментариев об успехе и ошибке. Каждое поле необязательно |
 

@@ -29,6 +29,22 @@ Use [`project_ids`](../../reference/gitlab-review.md#workflow-project-ids) for p
 
 A fallback is optional. If an assigned MR matches no workflow, the connector posts a skip note, removes only itself from reviewers and does not start an agent.
 
+## Partial clone {#partial-clone}
+
+For projects with a large file history, add [`git_clone_filter`](../../reference/gitlab-review.md#workflow-git-clone-filter) to the workflow’s YAML front matter.
+
+```yaml
+git_clone_filter: "blob:none"
+```
+
+Git downloads the commit history and directory trees first. Before the agent starts, the connector checks out all files at the pinned HEAD and reads the MR diff. The agent can then read that diff and list the commits offline.
+
+Commands such as `git blame` may need older file contents. Git fetches missing data on demand, so keep [HTTPS access to GitLab](./connect.md) available in the sandbox throughout the review.
+
+The setting applies when Git creates a clone. Omit it for a new full clone. A server that ignores the filter also sends a full copy. An existing checkout keeps its original clone mode.
+
+To compare performance, run the same MR revision with and without the filter. Use a separate empty workspace for each run and compare the total duration of `before_run`. Extra requests can slow down small projects.
+
 ## Write the policy
 
 The Markdown body replaces the [profile instructions](../../reference/profiles.md#profile-instructions). Include all review rules the agent needs: required checks, sources of requirements and how to assess earlier findings. The connector supplies the MR context and instructions for producing review results.

@@ -4,7 +4,7 @@
 
 The connector publishes confirmed findings in MR discussions and a completion note. Review the full [session history](../../web/sessions.md#conversation) to inspect the agent's checks, tool output and hook errors. The agent's final response is part of that history, not a comment automatically copied to GitLab.
 
-**Incomplete review.** If the agent reviewed the diff and recorded a required check as blocked under the built-in instructions, the bot publishes confirmed findings and a warning. For example, the agent may lack access to the issue requirements. An explanation in the agent’s final response alone does not trigger a warning. The check remains unfinished even with zero findings. The bot omits recommendations, leaves earlier discussions open and removes itself from the reviewer list. Remove the obstacle and assign the bot again.
+**Incomplete review.** If the agent reviewed the diff and recorded a required check as blocked under the built-in instructions, the bot publishes confirmed findings and a warning. For example, the agent may lack access to the issue requirements. An explanation in the agent’s final response alone does not trigger a warning. The check remains unfinished even with zero findings. The bot omits recommendations, leaves earlier discussions open and removes itself from the reviewer list.
 
 **Review failed.** If the agent could not review the diff, the run failed or unfinished drafts remain, the bot publishes no findings. The default hook failure message includes the reason when available and omits command output. To show the reason in a [custom template](../../reference/gitlab-review.md#note-placeholders), include <code v-pre>{{ .Reason }}</code>.
 
@@ -41,7 +41,7 @@ docker compose logs --tail=100 review
 | An assigned MR does not start | Bot access, reviewer assignment, open MR state, [poll interval](../../reference/gitlab-review.md#env-poll-interval-seconds) and [concurrency limit](../../reference/gitlab-review.md#env-max-concurrent-reviews) |
 | Skip note in GitLab | Add the project to a [workflow](workflows.md), restart and assign the bot again |
 | Session creation fails | Existing profile, template and service codes, API key and both request-size limits: the [connector limit](../../reference/gitlab-review.md#env-max-session-request-bytes) and Orpheus [`MAX_REQUEST_BYTES`](../../reference/environment.md#env-max-request-bytes) |
-| `before_run` fails | HTTPS clone/fetch access, required sandbox tools and whether the MR changed during preparation |
+| `before_run` fails | Git access over HTTPS, required sandbox tools and whether the MR changed during preparation. For [partial clones](./workflows.md#partial-clone), also check GitLab access during checkout and when reading the diff |
 | Agent completed, publication failed | Inspect `after_run`, connector logs and GitLab API permissions. A final answer alone is not a publishable review |
 | No session link in a failure note | The default failure note omits the link. To include one, configure the [public web URL](../../reference/gitlab-review.md#env-orpheus-web-base-url) and a custom `notes.fail` using the [SessionURL placeholder](../../reference/gitlab-review.md#note-placeholders). Before session creation the URL is empty |
 
