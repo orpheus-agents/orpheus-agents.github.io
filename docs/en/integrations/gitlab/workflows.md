@@ -45,6 +45,8 @@ The setting applies when Git creates a clone. Omit it for a new full clone. A se
 
 To compare performance, run the same MR revision with and without the filter. Use a separate empty workspace for each run and compare the total duration of `before_run`. Extra requests can slow down small projects.
 
+Reuse requires a clean index and no changes to tracked files. Even with a clean `git status`, the hook stops before checkout if the index contains `assume-unchanged` entries or uses `skip-worktree` outside a sparse checkout. After expansion, Git must see all tracked paths. If the hook reports hidden paths, start in an empty workspace.
+
 ## Write the policy
 
 The Markdown body replaces the [profile instructions](../../reference/profiles.md#profile-instructions). Include all review rules the agent needs: required checks, sources of requirements and how to assess earlier findings. The connector supplies the MR context and instructions for producing review results.
