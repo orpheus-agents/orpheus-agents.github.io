@@ -68,9 +68,15 @@ docker compose up -d --wait telegram
 curl -fsS http://localhost:8082/readyz
 ```
 
-Для проверки файлов в CI без токена и доступа к сети запустите `validate-workflows`. Команда проверяет файлы в [`WORKFLOWS_DIR`](../../reference/telegram.md#env-workflows-dir) и уникальность ID workflow.
-
 `validate` проверяет настройки, маршруты, токен и отсутствие webhook через Telegram API.
+
+Для проверки в CI без секретов заранее скачайте образ из примера Compose. Следующая команда проверяет файлы в [`WORKFLOWS_DIR`](../../reference/telegram.md#env-workflows-dir) и уникальность ID workflow без доступа к сети.
+
+```sh
+docker run --rm --pull=never --network none \
+  -v "$PWD/workflows:/workflows:ro" -e WORKFLOWS_DIR=/workflows \
+  retailcrm/orpheus-telegram:0.6.0 validate-workflows
+```
 
 ## Разрешите первый запрос {#test}
 
