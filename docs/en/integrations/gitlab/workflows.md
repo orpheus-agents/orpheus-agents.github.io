@@ -41,7 +41,9 @@ Git downloads the commit history and directory trees first. Before the agent sta
 
 Commands such as `git blame` may need older file contents. Git fetches missing data on demand, so keep [HTTPS access to GitLab](./connect.md) available in the sandbox throughout the review.
 
-Compare the total preparation time on the same MR with and without the field. Extra requests can slow down small projects. Omit the field for a full clone. The connector also uses a full copy if the server ignores the filter or the workspace already contains a full clone.
+The setting applies when Git creates a clone. Omit it for a new full clone. A server that ignores the filter also sends a full copy. An existing checkout keeps its original clone mode.
+
+To compare performance, run the same MR revision with and without the filter. Use a separate empty workspace for each run and compare the total duration of `before_run`. Extra requests can slow down small projects.
 
 ## Write the policy
 
