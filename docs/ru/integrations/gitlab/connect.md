@@ -4,7 +4,10 @@
 
 Коннектор опрашивает GitLab. Входящий webhook и публичный порт не нужны.
 
-Коннектору нужен Orpheus 0.27.0 или новее. Если используете [быстрый старт](../../getting-started/requirements.md#choose), перед запуском ядра укажите в его `.env` значение `ORPHEUS_VERSION=0.27.0` или более новую версию.
+Коннектору нужен Orpheus 0.27.0 или новее. Для [быстрого старта](../../getting-started/requirements.md#choose) выберите одну версию ядра для API, worker и миграций.
+
+- В [Docker Compose](../../getting-started/launch.md) задайте `ORPHEUS_VERSION=0.27.0` в `.env` быстрого старта.
+- В [Kubernetes](../../getting-started/kubernetes.md) перед миграциями укажите `image: retailcrm/orpheus:0.27.0` в `api.yaml`, `worker.yaml` и `migrate.yaml`. Переменная из `.env` на эти образы не влияет.
 
 ## Подготовьте доступы
 

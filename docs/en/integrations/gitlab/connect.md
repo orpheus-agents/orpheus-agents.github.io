@@ -4,7 +4,10 @@ The [GitLab MR review connector](https://github.com/orpheus-agents/orpheus-gitla
 
 The connector polls GitLab. It needs no incoming webhook or public port.
 
-The connector requires Orpheus 0.27.0 or later. If you use the [quick start](../../getting-started/requirements.md#choose), set `ORPHEUS_VERSION=0.27.0` or later in its `.env` before starting the core.
+The connector requires Orpheus 0.27.0 or later. For the [quick start](../../getting-started/requirements.md#choose), use the same core version for the API, worker and migrations.
+
+- With [Docker Compose](../../getting-started/launch.md), set `ORPHEUS_VERSION=0.27.0` in the quick-start `.env`.
+- With [Kubernetes](../../getting-started/kubernetes.md), set `image: retailcrm/orpheus:0.27.0` in `api.yaml`, `worker.yaml` and `migrate.yaml` before running migrations. The `.env` setting has no effect on these images.
 
 ## Prepare access
 

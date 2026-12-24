@@ -2,7 +2,10 @@
 
 Select the bot under **Reviewers** on an open pull request. The [connector](https://github.com/orpheus-agents/orpheus-github-pr-review) finds the personal request through GitHub Search, verifies the assignment and creates a single-run Orpheus session. The result appears in the PR. No inbound webhook is required.
 
-The connector requires Orpheus 0.27.0 or later. If you use the [quick start](../../getting-started/requirements.md#choose), set `ORPHEUS_VERSION=0.27.0` or later in its `.env` before starting the core.
+The connector requires Orpheus 0.27.0 or later. For the [quick start](../../getting-started/requirements.md#choose), use the same core version for the API, worker and migrations.
+
+- With [Docker Compose](../../getting-started/launch.md), set `ORPHEUS_VERSION=0.27.0` in the quick-start `.env`.
+- With [Kubernetes](../../getting-started/kubernetes.md), set `image: retailcrm/orpheus:0.27.0` in `api.yaml`, `worker.yaml` and `migrate.yaml` before running migrations. The `.env` setting has no effect on these images.
 
 ## Separate credentials
 
@@ -53,7 +56,7 @@ The local diff and commit list are available offline. Commands such as `git blam
 
 Omit the field for a new full clone. An existing checkout retains its clone mode. Compare the total `before_run` duration for the same PR revision with and without the filter in two empty workspaces. Extra requests can slow down small projects.
 
-When reusing a checkout, make sure tracked files have no local changes. The hook stops if Git still hides tracked paths after expanding the full tree.
+Reuse requires a clean index and no changes to tracked files. Even with a clean `git status`, the hook stops before checkout if the index contains `assume-unchanged` entries or uses `skip-worktree` outside a sparse checkout. After expansion, Git must see all tracked paths. If the hook reports hidden paths, start in an empty workspace.
 
 ## Verify the result {#results}
 
