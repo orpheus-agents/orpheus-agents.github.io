@@ -21,7 +21,9 @@ Python 3 is sufficient for direct connections and `http://` proxies. For other p
 - For `https://`, check that `env PATH=/bin:/usr/bin curl --version` lists `HTTPS-proxy`. The sandbox must trust both the proxy and Bot API certificates.
 - With `socks5://`, the sandbox resolves the Telegram hostname. Choose `socks5h://` to resolve it on the proxy.
 
-Create a separate service per bot. Set its code in [`files.service`](../../reference/telegram.md#workflow-files-service). Keep this code out of the agent's [`services`](../../reference/telegram.md#workflow-services). Restrict who can select services in other integrations. The bot token allows sending messages as the bot.
+Create a separate service per bot. Set its code in [`files.service`](../../reference/telegram.md#workflow-files-service). Within this Telegram workflow, [only the file hook](../../configuration/secrets.md#hook-secrets) receives the token by default. Other integrations can select the same service independently. Restrict who can grant agents access to it, including through [Space schedules](../../space/schedules.md#environment).
+
+To let the agent send messages as the bot to other chats, add the same code to [`services`](../../reference/telegram.md#workflow-services) in a trusted workflow. For example, use `services: [telegram]` if the agent needs no other services. The agent gets all the bot's permissions. The [chat allowlist](../../reference/telegram.md#workflow-allowed-chat-ids) only restricts incoming requests. Calling `getUpdates` or setting a webhook from the sandbox can interrupt connector polling.
 
 Follow the [Kubernetes guide](kubernetes.md) or the Docker Compose steps below. After startup, [allow access by ID](#test).
 
@@ -67,6 +69,14 @@ curl -fsS http://localhost:8082/readyz
 ```
 
 `validate` checks configuration, routes, the token and webhook status through the Telegram API.
+
+For a CI check without secrets, pull the image from the Compose example in advance. This command checks the files in [`WORKFLOWS_DIR`](../../reference/telegram.md#env-workflows-dir) and verifies that workflow IDs are unique without network access.
+
+```sh
+docker run --rm --pull=never --network none \
+  -v "$PWD/workflows:/workflows:ro" -e WORKFLOWS_DIR=/workflows \
+  retailcrm/orpheus-telegram:0.6.0 validate-workflows
+```
 
 ## Allow the first request {#test}
 
