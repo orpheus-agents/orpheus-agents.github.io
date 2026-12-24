@@ -4,6 +4,8 @@
 
 Коннектор опрашивает GitLab. Входящий webhook и публичный порт не нужны.
 
+Коннектору нужен Orpheus 0.27.0 или новее. Если используете [быстрый старт](../../getting-started/requirements.md#choose), перед запуском ядра укажите в его `.env` значение `ORPHEUS_VERSION=0.27.0` или более новую версию.
+
 ## Подготовьте доступы
 
 Потребуются [работающий Orpheus](../../getting-started/requirements.md#choose), [профиль](../../configuration/profiles.md) для ревью и [шаблон песочницы](../../configuration/templates.md), в котором есть:

@@ -43,6 +43,7 @@ Write the review instructions below the YAML in the [workflow file](../integrati
 | `model` | Optional override for the profile model |
 | `sandbox_template` | [Sandbox template](../configuration/templates.md) name |
 | <span id="workflow-services"></span>`services` | Explicit list of unique [service codes](../configuration/secrets.md#services). Use `[]` for none |
+| <span id="workflow-git-clone-filter"></span>`git_clone_filter` | Only `"blob:none"` is accepted. Omit for a new full clone. See [Partial clone](../integrations/github/connect.md#partial-clone) |
 | `language` | Optional language tag for agent text, for example `en` |
 | `notes.success` | Optional review summary template. <code v-pre>{{ .FindingsCount }}</code> gives the number of confirmed findings |
 | `notes.fail` | Optional failure template. <code v-pre>{{ .Reason }}</code> gives the public reason and <code v-pre>{{ .SessionURL }}</code> the session link when available |

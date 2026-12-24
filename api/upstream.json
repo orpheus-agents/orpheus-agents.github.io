@@ -28,13 +28,13 @@
   },
   "orpheus-gitlab-mr-review": {
     "repository": "https://github.com/orpheus-agents/orpheus-gitlab-mr-review",
-    "tag": "v0.7.0",
-    "commit": "6ec1d88f288c4a963e0046418027a9b9312924fa"
+    "tag": "v0.7.2",
+    "commit": "b616f8a5513873f11ba6666cb537958ff0903b8a"
   },
   "orpheus-github-pr-review": {
     "repository": "https://github.com/orpheus-agents/orpheus-github-pr-review",
-    "tag": "v0.8.0",
-    "commit": "257f6a8f1864629de640b641515a0cd901dd0073"
+    "tag": "v0.9.1",
+    "commit": "95b259ddd3aa42b1995b85f9751ecc4335fd63a0"
   },
   "orpheus-telegram": {
     "repository": "https://github.com/orpheus-agents/orpheus-telegram",

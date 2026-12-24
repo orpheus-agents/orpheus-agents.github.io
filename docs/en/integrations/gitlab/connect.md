@@ -4,6 +4,8 @@ The [GitLab MR review connector](https://github.com/orpheus-agents/orpheus-gitla
 
 The connector polls GitLab. It needs no incoming webhook or public port.
 
+The connector requires Orpheus 0.27.0 or later. If you use the [quick start](../../getting-started/requirements.md#choose), set `ORPHEUS_VERSION=0.27.0` or later in its `.env` before starting the core.
+
 ## Prepare access
 
 You need a [running Orpheus instance](../../getting-started/requirements.md#choose), a [profile](../../configuration/profiles.md) for review and a [sandbox template](../../configuration/templates.md) with:

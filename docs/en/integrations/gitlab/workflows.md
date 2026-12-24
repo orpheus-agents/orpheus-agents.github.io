@@ -45,6 +45,8 @@ The setting applies when Git creates a clone. Omit it for a new full clone. A se
 
 To compare performance, run the same MR revision with and without the filter. Use a separate empty workspace for each run and compare the total duration of `before_run`. Extra requests can slow down small projects.
 
+When reusing a checkout, make sure tracked files have no local changes. The hook stops if Git still hides tracked paths after expanding the full tree.
+
 ## Write the policy
 
 The Markdown body replaces the [profile instructions](../../reference/profiles.md#profile-instructions). Include all review rules the agent needs: required checks, sources of requirements and how to assess earlier findings. The connector supplies the MR context and instructions for producing review results.

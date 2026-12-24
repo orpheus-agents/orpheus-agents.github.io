@@ -43,6 +43,7 @@
 | `model` | Необязательная замена модели профиля |
 | `sandbox_template` | Имя [шаблона песочницы](../configuration/templates.md) |
 | <span id="workflow-services"></span>`services` | Явный список уникальных [кодов сервисов](../configuration/secrets.md#services). Допустим `[]` |
+| <span id="workflow-git-clone-filter"></span>`git_clone_filter` | Допустимо только `"blob:none"`. Без поля Git создаёт полную копию. См. [частичное клонирование](../integrations/github/connect.md#partial-clone) |
 | `language` | Необязательный тег языка для текста агента, например `ru` |
 | `notes.success` | Необязательный шаблон итогового комментария. <code v-pre>{{ .FindingsCount }}</code> — число подтверждённых замечаний |
 | `notes.fail` | Необязательный шаблон ошибки. <code v-pre>{{ .Reason }}</code> — публичная причина, <code v-pre>{{ .SessionURL }}</code> — ссылка на сессию, если она доступна |

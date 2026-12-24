@@ -2,6 +2,8 @@
 
 Select the bot under **Reviewers** on an open pull request. The [connector](https://github.com/orpheus-agents/orpheus-github-pr-review) finds the personal request through GitHub Search, verifies the assignment and creates a single-run Orpheus session. The result appears in the PR. No inbound webhook is required.
 
+The connector requires Orpheus 0.27.0 or later. If you use the [quick start](../../getting-started/requirements.md#choose), set `ORPHEUS_VERSION=0.27.0` or later in its `.env` before starting the core.
+
 ## Separate credentials
 
 - **The connector** publishes reviews. Give a dedicated GitHub user **Write** access to the target repositories and grant its [token](../../reference/github-review.md#connections) **Pull requests: Read and write**.
@@ -11,7 +13,7 @@ In [Orpheus](../../getting-started/requirements.md#choose), create a `review` [p
 
 ## Set up one repository
 
-1. Save [compose.yaml](https://github.com/orpheus-agents/orpheus-github-pr-review/blob/v0.8.0/examples/compose.yaml) in a separate directory. Set `services.review.image` to `retailcrm/orpheus-github-pr-review:0.8.0`. Create a `.env` file alongside it with the [connection settings](../../reference/github-review.md#connections). For a local API, [join the quick-start network](../../operations/network.md#review). Restrict polling to your repository, for example `GITHUB_REPOSITORIES=team/api`.
+1. Save [compose.yaml](https://github.com/orpheus-agents/orpheus-github-pr-review/blob/v0.9.1/examples/compose.yaml) in a separate directory. Set `services.review.image` to `retailcrm/orpheus-github-pr-review:0.9.1`. Create a `.env` file alongside it with the [connection settings](../../reference/github-review.md#connections). For a local API, [join the quick-start network](../../operations/network.md#review). Restrict polling to your repository, for example `GITHUB_REPOSITORIES=team/api`.
 2. In the same directory, create `workflows/review.md` with [workflow settings](../../reference/github-review.md#workflow) and review instructions. Use the names from your Orpheus catalog.
 
 ```markdown
@@ -35,7 +37,23 @@ docker compose up -d --force-recreate review
 docker compose logs --tail=100 review
 ```
 
-To set project-specific rules, add a [workflow with a repository list](https://github.com/orpheus-agents/orpheus-github-pr-review/blob/v0.8.0/examples/workflows/projects.md) and expand the polling scope. For a PR from a fork, specify the base repository. The general workflow above handles the remaining repositories in scope.
+To set project-specific rules, add a [workflow with a repository list](https://github.com/orpheus-agents/orpheus-github-pr-review/blob/v0.9.1/examples/workflows/projects.md) and expand the polling scope. For a PR from a fork, specify the base repository. The general workflow above handles the remaining repositories in scope.
+
+## Partial clone {#partial-clone}
+
+For repositories with a large file history, add [`git_clone_filter`](../../reference/github-review.md#workflow-git-clone-filter) to the workflow’s YAML front matter.
+
+```yaml
+git_clone_filter: "blob:none"
+```
+
+Git downloads the commit history and directory trees first. Before the agent starts, the connector checks out all files at the pinned HEAD and reads the local diff. The agent reviews the patch from the GitHub API. If its digest changes, the agent does not start.
+
+The local diff and commit list are available offline. Commands such as `git blame` can fetch older file contents on demand. Keep HTTPS access to GitHub available throughout the review.
+
+Omit the field for a new full clone. An existing checkout retains its clone mode. Compare the total `before_run` duration for the same PR revision with and without the filter in two empty workspaces. Extra requests can slow down small projects.
+
+When reusing a checkout, make sure tracked files have no local changes. The hook stops if Git still hides tracked paths after expanding the full tree.
 
 ## Verify the result {#results}
 
@@ -43,7 +61,7 @@ Request a review from the user directly. A team assignment alone does not trigge
 
 The connector posts findings on diff lines. If a line cannot receive a comment, the review body includes the finding with its path and line number. GitHub clears the request upon publication. Request another review to check the same commit or subsequent fixes.
 
-**Incomplete review.** If the agent reviewed the diff and recorded a required check as blocked under the built-in instructions, the bot publishes confirmed findings and a warning. For example, the agent may lack access to the issue requirements. An explanation in the agent’s final response alone does not trigger a warning. The warning in the submitted review means that required checks remain unfinished even with zero findings. The bot omits recommendations and leaves earlier discussions open. Remove the obstacle and request another review.
+**Incomplete review.** If the agent reviewed the diff and recorded a required check as blocked under the built-in instructions, the bot publishes confirmed findings and a warning. For example, the agent may lack access to the issue requirements. An explanation in the agent’s final response alone does not trigger a warning. The warning in the submitted review means that required checks remain unfinished even with zero findings. The bot omits recommendations and leaves earlier discussions open.
 
 **Review failed.** If the agent could not review the diff, the run failed or unfinished drafts remain, the bot publishes no findings. The default hook failure message includes the reason when available and omits command output. To show the reason in a [custom template](../../reference/github-review.md#workflow), include <code v-pre>{{ .Reason }}</code>.
 
