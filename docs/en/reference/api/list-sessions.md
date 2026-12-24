@@ -40,7 +40,7 @@ See [browser access](../../operations/sso.md). Session mutations require a Beare
 GET /api/v1/sessions?activity=inactive&exclude=configuration.agent.instructions,configuration.hooks,final_message
 ```
 
-This list of past sessions omits agent instructions, hooks and final messages. Repeat `exclude` with `cursor` to keep the same fields on the next page. You can also change the selection between pages.
+This list of past sessions omits agent instructions, hooks and final messages. If `next_cursor` is not `null`, pass its value as `cursor` in the next request. Keep the original filters (here, `activity=inactive`) and sort order. Repeat `exclude` for the same fields or change it to select different fields.
 
 Excluding `final_message` removes the key. If you keep it and the latest run has no final message, the API returns `"final_message": null`. [Get a single session](get-session.md) to read all fields.
 

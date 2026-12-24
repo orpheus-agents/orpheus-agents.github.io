@@ -91,8 +91,8 @@ for (const contract of contracts) {
         lines.push(ru ? '## Как сократить ответ' : '## Request a smaller response', '',
           '```http', 'GET /api/v1/sessions?activity=inactive&exclude=configuration.agent.instructions,configuration.hooks,final_message', '```', '',
           ru
-            ? 'В этом списке прошедших сессий нет инструкций агента, хуков и итоговых сообщений. Чтобы получить те же поля на следующей странице, повторите `exclude` вместе с `cursor`. Состав полей можно менять между страницами.'
-            : 'This list of past sessions omits agent instructions, hooks and final messages. Repeat `exclude` with `cursor` to keep the same fields on the next page. You can also change the selection between pages.', '',
+            ? 'В этом списке прошедших сессий нет инструкций агента, хуков и итоговых сообщений. Если `next_cursor` не равен `null`, передайте его как `cursor` в следующем запросе. Сохраните фильтры (здесь `activity=inactive`) и сортировку. Повторите `exclude` для того же набора полей или измените его.'
+            : 'This list of past sessions omits agent instructions, hooks and final messages. If `next_cursor` is not `null`, pass its value as `cursor` in the next request. Keep the original filters (here, `activity=inactive`) and sort order. Repeat `exclude` for the same fields or change it to select different fields.', '',
           ru
             ? 'Если исключить `final_message`, ключа в ответе не будет. Если оставить его, а итогового сообщения ещё нет, API вернёт `"final_message": null`. [Запрос одной сессии](get-session.md) всегда возвращает все поля.'
             : 'Excluding `final_message` removes the key. If you keep it and the latest run has no final message, the API returns `"final_message": null`. [Get a single session](get-session.md) to read all fields.', '',
