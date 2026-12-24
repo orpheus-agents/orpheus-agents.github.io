@@ -1,24 +1,24 @@
 {
   "orpheus": {
     "repository": "https://github.com/orpheus-agents/orpheus",
-    "tag": "v0.26.2",
-    "commit": "a0858de8341f27019dbd46bbf44268cc58a1f773"
+    "tag": "v0.27.0",
+    "commit": "ec91e601b30a42a59815bc983656e4573f00fd02"
   },
   "orpheus-mattermost": {
     "repository": "https://github.com/orpheus-agents/orpheus-mattermost",
-    "tag": "v0.13.0",
-    "commit": "8bd87aa9fe423d861874d322f5aa1fc21df7751d"
+    "tag": "v0.13.2",
+    "commit": "a76c64f1d2cacb09e88f5636ca601b0dafde2154"
   },
   "orpheus-web": {
     "repository": "https://github.com/orpheus-agents/orpheus-web",
-    "tag": "v0.18.0",
-    "commit": "1600b2c971b4d4c803f11890e8f8169f7abf4f2f"
+    "tag": "v0.18.1",
+    "commit": "219dab48761a42947b21c8bdbdd38fe58d3f6a97"
   },
-  "openapi_sha256": "fe746dae2d1b657b4fab9dc6c340db3a2a75f62bcb36dee6a0918c496ab6852f",
+  "openapi_sha256": "bd7b0764043d78e692fd966f7e0929b640de38d9e598e772ae0b85a6d1ddebb2",
   "orpheus-space": {
     "repository": "https://github.com/orpheus-agents/orpheus-space",
-    "tag": "v0.17.0",
-    "commit": "1f3391c8c12e57ade2f007e3d7c7376b2b4cf13d"
+    "tag": "v0.17.1",
+    "commit": "c3bdb468d91d8ca9872df0d59e968190a25b9314"
   },
   "space_openapi_sha256": "2ff0f20609a8c886c749e538fd6ea6840ef1c63f1fb5a0620fc8a5ecabbb5bb5",
   "orpheus-space-web": {
@@ -38,7 +38,7 @@
   },
   "orpheus-telegram": {
     "repository": "https://github.com/orpheus-agents/orpheus-telegram",
-    "tag": "v0.5.1",
-    "commit": "f1c6c3cd131211e074f02a134ace9a1d2dbbbb17"
+    "tag": "v0.5.2",
+    "commit": "2d841ce35f155eeb81e5b6d2546fb053a24dd8df"
   }
 }
