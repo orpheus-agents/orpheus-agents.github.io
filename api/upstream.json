@@ -28,8 +28,8 @@
   },
   "orpheus-gitlab-mr-review": {
     "repository": "https://github.com/orpheus-agents/orpheus-gitlab-mr-review",
-    "tag": "v0.6.0",
-    "commit": "94ea4de2984f13e35b902d94f818646755af3902"
+    "tag": "v0.7.0",
+    "commit": "6ec1d88f288c4a963e0046418027a9b9312924fa"
   },
   "orpheus-github-pr-review": {
     "repository": "https://github.com/orpheus-agents/orpheus-github-pr-review",

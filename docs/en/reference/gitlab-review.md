@@ -41,6 +41,7 @@ All `*_SECONDS` settings accept positive integer seconds. Base URLs must use HTT
 | <span id="workflow-model"></span>`model` | `profile` | Optional model override |
 | <span id="workflow-sandbox-template"></span>`sandbox_template` | `required` | Existing [sandbox template](../configuration/templates.md) |
 | <span id="workflow-services"></span>`services` | `required` | Explicit list of unique [service codes](../configuration/secrets.md#services). `[]` is allowed |
+| <span id="workflow-git-clone-filter"></span>`git_clone_filter` | `omitted` | Only `"blob:none"` is accepted. Omit the field for a full clone. See [Partial clone](../integrations/gitlab/workflows.md#partial-clone) |
 | <span id="workflow-language"></span>`language` | `omitted` | Language tag, such as `en`, `ru` or `pt-BR`, for agent-authored text |
 | <span id="workflow-notes"></span>`notes.success / notes.fail` | `English defaults` | Markdown templates for completion and failure notes. Each field is optional |
 
