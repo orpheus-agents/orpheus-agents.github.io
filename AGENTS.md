@@ -28,7 +28,15 @@ Explain the platform's capabilities and provide practical instructions for getti
 - Prefer short Python examples that explain one integration step at a time.
 - Link to AgentBox documentation for AgentBox-specific procedures. Explain how to use those capabilities in Orpheus here.
 
-## Development
+## Development workflow
 
 - Base documentation and runnable examples on the released revisions in `api/upstream.json`. Do not document uncommitted changes from neighboring repositories as released behavior.
 - Run `npm run check` after changes. API pages are generated from the checked-in OpenAPI snapshot. Update them with `npm run api:generate`.
+- Pull requests:
+  - Make sure CI passes before merging.
+  - Request a review from `@OrpheusReview` on every PR.
+- PR reviews:
+  - Evaluate each comment and address constructive feedback.
+  - Wait for the review to finish before pushing changes. A new push resets the review.
+  - Reply to every comment, resolve each thread, then request another review.
+  - Aim for a review with no new comments. Limit each PR to 7 review rounds.
