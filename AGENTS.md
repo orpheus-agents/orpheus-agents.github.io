@@ -38,5 +38,6 @@ Explain the platform's capabilities and provide practical instructions for getti
 - PR reviews:
   - Wait for the review to finish before pushing changes. Pushing changes mid-review cancels it and requires a new review request.
   - Evaluate every comment and fix valid issues. Push the fixes, reply to each comment and resolve each thread. Explain any decisions to decline feedback.
-  - If you pushed changes after rounds 1–6, request another review after resolving all threads. If it is unchanged, the completed review still applies.
+  - If you pushed changes after rounds 1–6, request another review after resolving all threads. A completed review still applies if the commit is unchanged.
+  - If a review is incomplete, clear the blocker and request another review even on the same commit, provided fewer than 7 rounds have run.
   - Aim for a review with no findings. Never request more than 7 rounds per PR, including the first review. After round 7, push only fixes for the remaining feedback and wait for CI to pass. Put any other changes in a separate PR.
