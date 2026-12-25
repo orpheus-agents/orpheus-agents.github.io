@@ -34,10 +34,10 @@ Explain the platform's capabilities and provide practical instructions for getti
 - Run `npm run check` after changes. API pages are generated from the checked-in OpenAPI snapshot. Update them with `npm run api:generate`.
 - Pull requests:
   - Request a review from `@OrpheusReview` on every PR.
-  - Before merging, wait for CI to pass and `@OrpheusReview` to finish reviewing the latest commit. The only exception to the review requirement is for final fixes after round 7.
+  - Before merging, wait for CI to pass and `@OrpheusReview` to finish reviewing the latest commit. Only fixes for findings from a completed seventh review are exempt from another review.
 - PR reviews:
   - Wait for the review to finish before pushing changes. Pushing changes mid-review cancels it and requires a new review request.
   - Evaluate every comment and fix valid issues. Push the fixes, reply to each comment and resolve each thread. Explain any decisions to decline feedback.
   - If you pushed changes after rounds 1–6, request another review after resolving all threads. A completed review still applies if the commit is unchanged.
   - If a review is incomplete, clear the blocker and request another review even on the same commit, provided fewer than 7 rounds have run.
-  - Aim for a review with no findings. Never request more than 7 rounds per PR, including the first review. After round 7, push only fixes for the remaining feedback and wait for CI to pass. Put any other changes in a separate PR.
+  - Aim for a review with no findings. Never request more than 7 rounds per PR, including the first review. If round 7 is incomplete, leave the PR open for the maintainer. If round 7 is complete, push only fixes for its findings and wait for CI to pass. Put any other changes in a separate PR.
