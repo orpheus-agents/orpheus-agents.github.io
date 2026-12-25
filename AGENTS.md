@@ -38,6 +38,6 @@ Explain the platform's capabilities and provide practical instructions for getti
 - PR reviews:
   - Wait for the review to finish before pushing changes. Changing the diff mid-review cancels the review.
   - Evaluate every comment and fix valid issues. Push fixes, reply to each comment and resolve each thread. Explain any decisions to decline feedback.
-  - Aim for a review with no findings. Count every request, including the first and any cancelled or incomplete attempts, toward a maximum of 7 rounds per PR.
-  - After rounds 1–6, request another review once you resolve the threads if the diff changed or the review was cancelled or incomplete. Clear any blockers first.
-  - Never request an eighth review. If round 7 was cancelled or incomplete, leave the PR open for the maintainer. If it was complete, you may push fixes for its findings without another review. Wait for CI to pass on those fixes. Put other changes in a separate PR.
+  - Aim for a review with no findings. Count every request, including the first and any failed, cancelled or incomplete attempts, toward a maximum of 7 rounds per PR.
+  - After rounds 1–6, request another review if the diff changed or the review failed, was cancelled or was incomplete. Resolve all threads and clear any blockers first.
+  - Never request an eighth review. If round 7 failed, was cancelled or was incomplete, leave the PR open for the maintainer. If it was complete, you may push fixes for its findings without another review. Wait for CI to pass on those fixes. Put other changes in a separate PR.
