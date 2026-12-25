@@ -28,7 +28,16 @@ Explain the platform's capabilities and provide practical instructions for getti
 - Prefer short Python examples that explain one integration step at a time.
 - Link to AgentBox documentation for AgentBox-specific procedures. Explain how to use those capabilities in Orpheus here.
 
-## Development
+## Development workflow
 
 - Base documentation and runnable examples on the released revisions in `api/upstream.json`. Do not document uncommitted changes from neighboring repositories as released behavior.
 - Run `npm run check` after changes. API pages are generated from the checked-in OpenAPI snapshot. Update them with `npm run api:generate`.
+- Pull requests:
+  - Request a review from `@OrpheusReview` on every PR.
+  - Merge only after CI passes and `@OrpheusReview` completes a review of the current PR diff, with the final-fix exception below.
+- PR reviews:
+  - Wait for the review to finish before pushing changes. Changing the diff mid-review cancels the review.
+  - Evaluate every comment and fix valid issues. Push fixes, reply to each comment and resolve each thread. Explain any decisions to decline feedback.
+  - Aim for a review with no findings. Count every request, including the first and any failed, cancelled or incomplete attempts, toward a maximum of 7 rounds per PR.
+  - After rounds 1–6, request another review if the diff changed or the review failed, was cancelled or was incomplete. Resolve all threads and clear any blockers first.
+  - Never request an eighth review. If round 7 failed, was cancelled or was incomplete, leave the PR open for the maintainer. If it was complete, you may push fixes for its findings without another review. Wait for CI to pass on those fixes. Put other changes in a separate PR.
