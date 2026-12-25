@@ -34,10 +34,10 @@ Explain the platform's capabilities and provide practical instructions for getti
 - Run `npm run check` after changes. API pages are generated from the checked-in OpenAPI snapshot. Update them with `npm run api:generate`.
 - Pull requests:
   - Request a review from `@OrpheusReview` on every PR.
-  - Before merging, wait for CI to pass and `@OrpheusReview` to finish reviewing the latest commit. Only fixes for findings from a completed seventh review are exempt from another review.
+  - Merge only after CI passes and `@OrpheusReview` completes a review of the current PR diff, with the final-fix exception below.
 - PR reviews:
-  - Wait for the review to finish before pushing changes. Pushing changes mid-review cancels it and requires a new review request.
-  - Evaluate every comment and fix valid issues. Push the fixes, reply to each comment and resolve each thread. Explain any decisions to decline feedback.
-  - If you pushed changes after rounds 1–6, request another review after resolving all threads. A completed review still applies if the commit is unchanged.
-  - If a review is incomplete, clear the blocker and request another review even on the same commit, provided fewer than 7 rounds have run.
-  - Aim for a review with no findings. Never request more than 7 rounds per PR, including the first review. If round 7 is incomplete, leave the PR open for the maintainer. If round 7 is complete, push only fixes for its findings and wait for CI to pass. Put any other changes in a separate PR.
+  - Wait for the review to finish before pushing changes. Changing the diff mid-review cancels the review.
+  - Evaluate every comment and fix valid issues. Push fixes, reply to each comment and resolve each thread. Explain any decisions to decline feedback.
+  - Aim for a review with no findings. Count every request, including the first and any cancelled or incomplete attempts, toward a maximum of 7 rounds per PR.
+  - After rounds 1–6, request another review once you resolve the threads if the diff changed or the review was cancelled or incomplete. Clear any blockers first.
+  - Never request an eighth review. If round 7 was cancelled or incomplete, leave the PR open for the maintainer. If it was complete, you may push fixes for its findings without another review. Wait for CI to pass on those fixes. Put other changes in a separate PR.
