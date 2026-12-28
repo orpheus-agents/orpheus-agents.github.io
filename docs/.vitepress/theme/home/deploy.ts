@@ -21,7 +21,7 @@ const ru: DeployCopy = {
     ['Коннектор GitLab или GitHub', 'Ревью кода по запросу', 'Ваша команда'],
     ['Orpheus Space', 'Регулярные задания сотрудников, если нужны расписания', 'Ваша команда'],
     ['AgentBox', 'Окружение исполнения агентов', 'Ваш проект AgentBox'],
-    ['Доступ к AI-модели', 'Выполнение задач агентом', 'Владелец ключа или аккаунта'],
+    ['Доступ к AI-модели', 'Выполнение задач. Модель выбирают под задачу и бюджет', 'Владелец ключа или аккаунта'],
     ['Корпоративные инструменты', 'Работа с источниками данных', 'Владельцы систем'],
   ],
   operations: 'Развёртывание и эксплуатация',
@@ -36,6 +36,7 @@ const ru: DeployCopy = {
     { text: 'Домен и HTTPS', link: '/operations/network' },
     { text: 'Резервное копирование', link: '/operations/backup' },
     { text: 'Логи и проверка готовности', link: '/operations/monitoring' },
+    { text: 'Профили и модели', link: '/configuration/profiles' },
     { text: 'Таймауты и бюджет токенов', link: '/configuration/limits' },
   ],
 }
@@ -51,7 +52,7 @@ const en: DeployCopy = {
     ['GitLab or GitHub connector', 'Code review on request', 'Your team'],
     ['Orpheus Space', 'Recurring tasks for colleagues, when scheduling is needed', 'Your team'],
     ['AgentBox', 'Execute agents in sandboxes', 'Your AgentBox project'],
-    ['AI model access', 'Power the agent', 'API key or account owner'],
+    ['AI model access', 'Run tasks. Choose a model for the task and the budget', 'API key or account owner'],
     ['Company tools', 'Access business data', 'Owners of those systems'],
   ],
   operations: 'Deployment and operations',
@@ -66,6 +67,7 @@ const en: DeployCopy = {
     { text: 'Domain and HTTPS', link: '/operations/network' },
     { text: 'Backup', link: '/operations/backup' },
     { text: 'Logs and readiness checks', link: '/operations/monitoring' },
+    { text: 'Profiles and models', link: '/configuration/profiles' },
     { text: 'Timeouts and token budget', link: '/configuration/limits' },
   ],
 }

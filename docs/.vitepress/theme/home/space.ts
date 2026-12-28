@@ -37,12 +37,11 @@ export interface SpaceCopy {
 }
 
 const weekdays: Day[] = ['done', 'done', 'done', 'latest', 'next', 'off', 'off']
-const daily: Day[] = ['done', 'done', 'done', 'latest', 'next', 'next', 'next']
 const fridays: Day[] = ['off', 'off', 'off', 'off', 'next', 'off', 'off']
 
 const ru: SpaceCopy = {
   title: 'Поручайте регулярную работу',
-  lead: 'В Orpheus Space сотрудники задают агенту расписание: утренняя сводка, проверка остатков, итоги недели. Агент выполняет работу в назначенное время.',
+  lead: 'В Orpheus Space сотрудники задают агенту расписание: утренняя сводка, контроль сроков, итоги недели. Агент выполняет работу в назначенное время.',
   example: 'Пример недели',
   days: ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс'],
   today: 'сегодня',
@@ -62,12 +61,12 @@ const ru: SpaceCopy = {
       text: 'Открыто 14 обращений, 5 новых за сутки. Три ждут ответа больше суток.',
     },
     {
-      name: 'Остатки на складе',
-      when: 'каждый день в 08:00',
-      week: daily,
-      summary: 'Выполнено с понедельника по четверг. Следующие запуски с пятницы по воскресенье.',
-      time: 'Сегодня, 08:01',
-      text: 'Шесть позиций закончатся в течение недели. Список для закупки готов.',
+      name: 'Сроки ответа клиентам',
+      when: 'по будням каждый час',
+      week: weekdays,
+      summary: 'Проверки прошли с понедельника по четверг. Следующие в пятницу.',
+      time: 'Сегодня, 14:00',
+      text: 'Все ответы в срок. Писать в чат поддержки не понадобилось.',
     },
     {
       name: 'Итоги недели для руководителя',
@@ -85,7 +84,7 @@ const ru: SpaceCopy = {
 
 const en: SpaceCopy = {
   title: 'Delegate recurring work',
-  lead: 'In Orpheus Space, colleagues give an agent a schedule: a morning summary, a stock check, a weekly report. The agent does the work at the scheduled time.',
+  lead: 'In Orpheus Space, colleagues give an agent a schedule: a morning summary, a deadline check, a weekly report. The agent does the work at the scheduled time.',
   example: 'An example week',
   days: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
   today: 'today',
@@ -105,12 +104,12 @@ const en: SpaceCopy = {
       text: '14 open tickets, 5 new in the last day. Three have waited over a day for a reply.',
     },
     {
-      name: 'Stock levels',
-      when: 'every day at 08:00',
-      week: daily,
-      summary: 'Completed from Monday to Thursday. The next runs are from Friday to Sunday.',
-      time: 'Today, 08:01',
-      text: 'Six items will run out within a week. The purchase list is ready.',
+      name: 'Customer reply deadlines',
+      when: 'every hour on weekdays',
+      week: weekdays,
+      summary: 'Checked from Monday to Thursday. The next checks are on Friday.',
+      time: 'Today, 14:00',
+      text: 'Every reply is on time. No message to the support chat was needed.',
     },
     {
       name: 'Weekly summary for the manager',
