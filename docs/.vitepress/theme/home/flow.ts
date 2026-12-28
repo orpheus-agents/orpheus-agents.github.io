@@ -1,7 +1,8 @@
 // The score of a task: who takes part and when. Six scenarios follow the use cases
 // of the guide. Helpdesk, log and knowledge base tools are examples of company tools.
-// The review scenario starts from a reviewer assignment in GitLab and the last one
-// from a schedule in Orpheus Space instead of a message.
+// The error investigation starts from a voice message in Telegram, the test fix from
+// a post of the CI bot, the review from a reviewer assignment in GitLab and the last
+// one from a schedule in Orpheus Space.
 
 export type Lane = 'source' | 'orpheus' | 'sandbox' | 'model' | 'systems'
 export type RunState = 'accepted' | 'starting' | 'running' | 'finalizing' | 'completed'
@@ -17,6 +18,8 @@ export interface Post {
   /** A short mark next to the name. */
   mark?: string
   file?: string
+  /** Length of a voice message. The text is its transcript. */
+  voice?: string
 }
 
 export interface Line {
@@ -226,21 +229,21 @@ const ru: FlowCopy = {
     {
       id: 'incident',
       tab: 'Разбор ошибки',
-      source: 'Mattermost',
-      place: 'Mattermost · Дежурство',
-      access: 'Инструмент чтения логов и документация',
+      source: 'Telegram',
+      place: 'Telegram · Личный чат с ботом',
+      access: 'Распознавание речи, инструмент чтения логов и документация',
       template: 'oncall',
       length: 20,
       pace: 9,
       beats: [
         {
           at: 0.6, lane: 'source',
-          caption: 'Сотрудник описывает проблему и упоминает бота.',
-          post: { from: 'person', name: 'Игорь Шаталов', text: '@orpheus После релиза клиенты получают 502 на /api/orders. Найди причину.' },
+          caption: 'Дежурный в дороге. Он наговаривает задачу боту.',
+          post: { from: 'person', name: 'Игорь Шаталов', voice: '0:09', text: 'После релиза клиенты получают ошибку 502 в заказах. Найди причину.' },
         },
         {
           at: 2.2, lane: 'source', to: 'orpheus', state: 'accepted',
-          caption: 'Коннектор передаёт задачу и контекст треда.',
+          caption: 'Коннектор Telegram распознаёт речь и передаёт текст задачи.',
         },
         {
           at: 3.8, lane: 'orpheus', to: 'sandbox', state: 'starting',
@@ -263,7 +266,7 @@ const ru: FlowCopy = {
         {
           at: 9.6, lane: 'source', to: 'sandbox',
           caption: 'Сотрудник уточняет задачу. Работающий агент получает сообщение сразу.',
-          post: { from: 'person', name: 'Игорь Шаталов', mark: 'уточнение', text: '@orpheus Учти, что ошибка только у клиентов региона ru.' },
+          post: { from: 'person', name: 'Игорь Шаталов', mark: 'уточнение', text: 'Ошибка только у клиентов региона ru.' },
           lines: [{ kind: 'agent', text: 'Принял уточнение. Сужаю поиск до региона ru.' }],
         },
         {
@@ -288,29 +291,29 @@ const ru: FlowCopy = {
         },
         {
           at: 18.2, lane: 'orpheus', to: 'source', state: 'completed',
-          caption: 'Ответ с причиной и действиями приходит в тред.',
+          caption: 'Ответ с причиной и действиями приходит в чат.',
           post: { from: 'agent', name: 'orpheus', mark: 'бот', text: 'Причина: в релизе 4.18 пул соединений orders-api-ru-2 уменьшен с 50 до 20. Узел упирается в лимит и отвечает таймаутом.\nЧто сделать: вернуть значение 50 или снять узел с балансировки.' },
         },
       ],
     },
     {
-      id: 'code',
-      tab: 'Помощь разработчику',
+      id: 'test',
+      tab: 'Исправление теста',
       source: 'Mattermost',
-      place: 'Mattermost · Разработка',
-      access: 'Git, доступ к репозиторию и инструкции',
+      place: 'Mattermost · Нестабильные тесты',
+      access: 'Git, доступ к репозиторию и правило слияния',
       template: 'backend',
       length: 20,
-      pace: 14,
+      pace: 90,
       beats: [
         {
           at: 0.6, lane: 'source',
-          caption: 'Разработчик ставит задачу в канале команды.',
-          post: { from: 'person', name: 'Тимур Галеев', text: '@orpheus В issue 482 ломается пагинация списка заказов. Найди причину и подготовь исправление.' },
+          caption: 'Тест упал, а при повторе прошёл. CI пишет об этом в канал.',
+          post: { from: 'person', name: 'CI', mark: 'бот', text: 'test_export_orders упал и прошёл при повторе. Код не менялся.' },
         },
         {
           at: 2.2, lane: 'source', to: 'orpheus', state: 'accepted',
-          caption: 'Коннектор создаёт сессию для треда.',
+          caption: 'Коннектор создаёт сессию по сообщению бота. Упоминать агента не нужно.',
         },
         {
           at: 3.8, lane: 'orpheus', to: 'sandbox', state: 'starting',
@@ -319,54 +322,57 @@ const ru: FlowCopy = {
         },
         {
           at: 5.4, lane: 'sandbox', to: 'model', state: 'running',
-          caption: 'Агент планирует работу.',
-          lines: [{ kind: 'agent', text: 'Клонирую репозиторий и ищу расчёт страницы.' }],
+          caption: 'Агент начинает с воспроизведения.',
+          lines: [{ kind: 'agent', text: 'Клонирую репозиторий и прогоняю тест 50 раз.' }],
         },
         {
-          at: 7, lane: 'sandbox', to: 'systems',
-          caption: 'Получает код из репозитория компании.',
+          at: 7, lane: 'sandbox',
+          caption: 'Сбой повторяется: три падения из пятидесяти.',
           lines: [
-            { kind: 'command', text: 'git clone --depth 1 git@git.example.com:shop/backend.git' },
-            { kind: 'output', text: 'Cloning into \'backend\'... done.' },
+            { kind: 'command', text: 'pytest tests/orders/test_export.py --count 50 -q' },
+            { kind: 'output', text: '3 failed, 47 passed' },
           ],
         },
         {
-          at: 9.4, lane: 'sandbox',
-          caption: 'Находит строку с ошибкой.',
+          at: 9, lane: 'sandbox',
+          caption: 'Причина в самом тесте. Он ждёт выгрузку ровно секунду.',
           lines: [
-            { kind: 'command', text: 'rg -n "page_size" backend/src/orders/' },
-            { kind: 'output', text: 'list.py:87:    offset = page * page_size' },
+            { kind: 'command', text: 'rg -n "sleep" tests/orders/' },
+            { kind: 'output', text: 'test_export.py:31:    time.sleep(1)' },
           ],
         },
         {
-          at: 11.6, lane: 'sandbox', to: 'source',
-          caption: 'Сообщает в тред, что нашёл.',
-          post: { from: 'agent', name: 'orpheus', mark: 'бот', text: 'Нашёл причину: смещение считается от единицы. Исправляю и добавляю тест.' },
-        },
-        {
-          at: 13.6, lane: 'sandbox',
-          caption: 'Исправляет код и запускает тесты.',
+          at: 11, lane: 'sandbox',
+          caption: 'Агент заменяет паузу ожиданием готового файла и повторяет прогон.',
           lines: [
-            { kind: 'command', text: 'pytest tests/orders -q' },
-            { kind: 'output', text: '41 passed in 3.82s' },
+            { kind: 'command', text: 'pytest tests/orders/test_export.py --count 50 -q' },
+            { kind: 'output', text: '50 passed' },
           ],
         },
         {
-          at: 15.4, lane: 'sandbox', to: 'systems',
-          caption: 'Отправляет ветку в репозиторий.',
+          at: 12.8, lane: 'sandbox', to: 'systems',
+          caption: 'Открывает merge request и запрашивает ревью.',
           lines: [
-            { kind: 'command', text: 'git push origin fix/pagination-482' },
-            { kind: 'output', text: 'fix/pagination-482 -> origin' },
+            { kind: 'command', text: 'glab mr create --fill --yes' },
+            { kind: 'output', text: '!518 · fix/export-test' },
           ],
         },
         {
-          at: 17, lane: 'sandbox', to: 'orpheus', state: 'finalizing',
+          at: 14.8, lane: 'sandbox', to: 'systems',
+          caption: 'CI и ревью пройдены. Агент сливает исправление: для таких тестов команда разрешила это заранее.',
+          lines: [
+            { kind: 'agent', text: 'CI пройден, замечаний нет. Правило разрешает слияние.' },
+            { kind: 'command', text: 'glab mr merge 518 --yes' },
+          ],
+        },
+        {
+          at: 16.4, lane: 'sandbox', to: 'orpheus', state: 'finalizing',
           caption: 'Агент закончил. Песочница засыпает до следующего запроса в треде.',
         },
         {
           at: 18.4, lane: 'orpheus', to: 'source', state: 'completed',
-          caption: 'Объяснение результата приходит в тред.',
-          post: { from: 'agent', name: 'orpheus', mark: 'бот', text: 'Первая страница пропускала записи: смещение считалось как page × page_size. Исправление и регрессионный тест в ветке fix/pagination-482. Тесты проходят: 41 из 41.' },
+          caption: 'Итог приходит в тред.',
+          post: { from: 'agent', name: 'orpheus', mark: 'бот', text: 'Тест ждал выгрузку одну секунду, под нагрузкой она готовится дольше. Теперь он ждёт готовый файл. Исправление слито в !518, 50 прогонов из 50 прошли.' },
         },
       ],
     },
@@ -662,21 +668,21 @@ const en: FlowCopy = {
     {
       id: 'incident',
       tab: 'Error investigation',
-      source: 'Mattermost',
-      place: 'Mattermost · On-call',
-      access: 'Log-reading tool and documentation',
+      source: 'Telegram',
+      place: 'Telegram · Private chat with the bot',
+      access: 'Speech recognition, log-reading tool and documentation',
       template: 'oncall',
       length: 20,
       pace: 9,
       beats: [
         {
           at: 0.6, lane: 'source',
-          caption: 'A colleague describes the problem and mentions the bot.',
-          post: { from: 'person', name: 'Daniel Okafor', text: '@orpheus After the release customers get 502 on /api/orders. Find the cause.' },
+          caption: 'The on-call engineer is on the road and dictates the task to the bot.',
+          post: { from: 'person', name: 'Daniel Okafor', voice: '0:09', text: 'After the release customers get error 502 in orders. Find the cause.' },
         },
         {
           at: 2.2, lane: 'source', to: 'orpheus', state: 'accepted',
-          caption: 'The connector passes the task and the thread context.',
+          caption: 'The Telegram connector transcribes the message and passes the text of the task.',
         },
         {
           at: 3.8, lane: 'orpheus', to: 'sandbox', state: 'starting',
@@ -699,7 +705,7 @@ const en: FlowCopy = {
         {
           at: 9.6, lane: 'source', to: 'sandbox',
           caption: 'The colleague adds a clarification. The running agent receives it at once.',
-          post: { from: 'person', name: 'Daniel Okafor', mark: 'clarification', text: '@orpheus Note that only customers in the ru region are affected.' },
+          post: { from: 'person', name: 'Daniel Okafor', mark: 'clarification', text: 'Only customers in the ru region are affected.' },
           lines: [{ kind: 'agent', text: 'Clarification received. Narrowing the search to the ru region.' }],
         },
         {
@@ -724,29 +730,29 @@ const en: FlowCopy = {
         },
         {
           at: 18.2, lane: 'orpheus', to: 'source', state: 'completed',
-          caption: 'The answer with the cause and next actions arrives in the thread.',
+          caption: 'The answer with the cause and next actions arrives in the chat.',
           post: { from: 'agent', name: 'orpheus', mark: 'bot', text: 'Cause: release 4.18 reduced the orders-api-ru-2 connection pool from 50 to 20. The node hits the limit and times out.\nNext: restore the value of 50 or take the node out of rotation.' },
         },
       ],
     },
     {
-      id: 'code',
-      tab: 'Developer help',
+      id: 'test',
+      tab: 'Flaky test fix',
       source: 'Mattermost',
-      place: 'Mattermost · Engineering',
-      access: 'Git, repository access and instructions',
+      place: 'Mattermost · Flaky tests',
+      access: 'Git, repository access and a merge rule',
       template: 'backend',
       length: 20,
-      pace: 14,
+      pace: 90,
       beats: [
         {
           at: 0.6, lane: 'source',
-          caption: 'A developer posts a task in the team channel.',
-          post: { from: 'person', name: 'Lena Fischer', text: '@orpheus Issue 482: pagination of the order list is broken. Find the cause and prepare a fix.' },
+          caption: 'A test failed and passed on retry. CI reports it to the channel.',
+          post: { from: 'person', name: 'CI', mark: 'bot', text: 'test_export_orders failed and passed on retry. The code did not change.' },
         },
         {
           at: 2.2, lane: 'source', to: 'orpheus', state: 'accepted',
-          caption: 'The connector creates a session for the thread.',
+          caption: 'The connector creates a session from the bot post. No mention is needed.',
         },
         {
           at: 3.8, lane: 'orpheus', to: 'sandbox', state: 'starting',
@@ -755,54 +761,57 @@ const en: FlowCopy = {
         },
         {
           at: 5.4, lane: 'sandbox', to: 'model', state: 'running',
-          caption: 'The agent plans the work.',
-          lines: [{ kind: 'agent', text: 'Cloning the repository and looking for the page calculation.' }],
+          caption: 'The agent starts by reproducing the failure.',
+          lines: [{ kind: 'agent', text: 'Cloning the repository and running the test 50 times.' }],
         },
         {
-          at: 7, lane: 'sandbox', to: 'systems',
-          caption: 'It gets the code from the company repository.',
+          at: 7, lane: 'sandbox',
+          caption: 'The failure comes back: three runs out of fifty.',
           lines: [
-            { kind: 'command', text: 'git clone --depth 1 git@git.example.com:shop/backend.git' },
-            { kind: 'output', text: 'Cloning into \'backend\'... done.' },
+            { kind: 'command', text: 'pytest tests/orders/test_export.py --count 50 -q' },
+            { kind: 'output', text: '3 failed, 47 passed' },
           ],
         },
         {
-          at: 9.4, lane: 'sandbox',
-          caption: 'It finds the faulty line.',
+          at: 9, lane: 'sandbox',
+          caption: 'The test itself is the cause. It waits exactly one second for the export.',
           lines: [
-            { kind: 'command', text: 'rg -n "page_size" backend/src/orders/' },
-            { kind: 'output', text: 'list.py:87:    offset = page * page_size' },
+            { kind: 'command', text: 'rg -n "sleep" tests/orders/' },
+            { kind: 'output', text: 'test_export.py:31:    time.sleep(1)' },
           ],
         },
         {
-          at: 11.6, lane: 'sandbox', to: 'source',
-          caption: 'It reports the finding to the thread.',
-          post: { from: 'agent', name: 'orpheus', mark: 'bot', text: 'Found the cause: the offset is counted from one. Fixing it and adding a test.' },
-        },
-        {
-          at: 13.6, lane: 'sandbox',
-          caption: 'It fixes the code and runs the tests.',
+          at: 11, lane: 'sandbox',
+          caption: 'The agent waits for the finished file instead of a pause and repeats the runs.',
           lines: [
-            { kind: 'command', text: 'pytest tests/orders -q' },
-            { kind: 'output', text: '41 passed in 3.82s' },
+            { kind: 'command', text: 'pytest tests/orders/test_export.py --count 50 -q' },
+            { kind: 'output', text: '50 passed' },
           ],
         },
         {
-          at: 15.4, lane: 'sandbox', to: 'systems',
-          caption: 'It pushes the branch to the repository.',
+          at: 12.8, lane: 'sandbox', to: 'systems',
+          caption: 'It opens a merge request and asks for a review.',
           lines: [
-            { kind: 'command', text: 'git push origin fix/pagination-482' },
-            { kind: 'output', text: 'fix/pagination-482 -> origin' },
+            { kind: 'command', text: 'glab mr create --fill --yes' },
+            { kind: 'output', text: '!518 · fix/export-test' },
           ],
         },
         {
-          at: 17, lane: 'sandbox', to: 'orpheus', state: 'finalizing',
+          at: 14.8, lane: 'sandbox', to: 'systems',
+          caption: 'CI and the review pass. The agent merges the fix, as the team allowed for such tests in advance.',
+          lines: [
+            { kind: 'agent', text: 'CI passed, no findings. The rule allows the merge.' },
+            { kind: 'command', text: 'glab mr merge 518 --yes' },
+          ],
+        },
+        {
+          at: 16.4, lane: 'sandbox', to: 'orpheus', state: 'finalizing',
           caption: 'The agent is done. The sandbox pauses until the next request in the thread.',
         },
         {
           at: 18.4, lane: 'orpheus', to: 'source', state: 'completed',
-          caption: 'The explanation of the result arrives in the thread.',
-          post: { from: 'agent', name: 'orpheus', mark: 'bot', text: 'The first page skipped records: the offset was page × page_size. The fix and a regression test are in the fix/pagination-482 branch. Tests pass: 41 of 41.' },
+          caption: 'The summary arrives in the thread.',
+          post: { from: 'agent', name: 'orpheus', mark: 'bot', text: 'The test gave the export one second, and under load it takes longer. Now it waits for the finished file. The fix is merged in !518, 50 runs of 50 passed.' },
         },
       ],
     },

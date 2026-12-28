@@ -8,7 +8,7 @@ import { useHome } from './copy'
 const { lang } = useData()
 const { link } = useHome()
 const copy = computed(() => lang.value === 'ru' ? observeCopy.ru : observeCopy.en)
-const views: View[] = ['session', 'analytics', 'limits']
+const views: View[] = ['session', 'broker', 'analytics', 'limits']
 const view = ref<View>('session')
 
 const hours = computed(() => copy.value.analytics.hours)
@@ -101,6 +101,25 @@ function onChartKey(event: KeyboardEvent) {
                 </dl>
               </div>
             </aside>
+          </div>
+          <div v-else-if="view === 'broker'" class="observe-broker">
+            <p class="observe-data">{{ copy.session.namespace }}</p>
+            <h3 class="observe-name">{{ copy.session.key }}</h3>
+            <p class="observe-note">{{ copy.broker.note }} <a :href="`${link('/configuration/secrets')}#broker`">{{ copy.broker.action }} <span aria-hidden="true">→</span></a></p>
+            <table class="observe-panel observe-requests">
+              <thead>
+                <tr><th v-for="column in copy.broker.columns" :key="column" scope="col">{{ column }}</th></tr>
+              </thead>
+              <tbody>
+                <tr v-for="request in copy.broker.requests" :key="request.time">
+                  <td>{{ request.time }}</td>
+                  <td>{{ request.service }}</td>
+                  <td class="observe-target"><b>{{ request.method }}</b> {{ request.target }}</td>
+                  <td>{{ request.result }}</td>
+                  <td>{{ request.duration }}</td>
+                </tr>
+              </tbody>
+            </table>
           </div>
           <div v-else-if="view === 'analytics'" class="observe-analytics">
             <div class="observe-metrics">
@@ -226,6 +245,17 @@ function onChartKey(event: KeyboardEvent) {
 .observe-side dt { font: 400 12px/1.6 var(--font-mono); color: var(--muted); }
 .observe-side dd { text-align: right; font-variant-numeric: tabular-nums; }
 .observe-next { margin-top: 18px; padding-top: 18px; border-top: 1px solid var(--line); }
+.observe-note { max-width: 640px; margin-top: 14px; font-size: 15px; line-height: 1.6; }
+.observe-note a { font-weight: 600; white-space: nowrap; color: var(--ink); }
+.observe-note a span { color: var(--accent-ink); }
+.observe-note a:hover { color: var(--accent-ink); }
+.observe-requests { width: 100%; margin-top: 24px; border-collapse: collapse; font: 400 12px/1.5 var(--font-mono); text-align: left; }
+.observe-requests th { padding: 14px 12px; font-size: 11px; font-weight: 400; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.observe-requests td { padding: 14px 12px; border-top: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+.observe-requests :is(th, td):first-child { padding-left: 24px; }
+.observe-requests :is(th, td):last-child { padding-right: 24px; text-align: right; }
+.observe-target { overflow-wrap: anywhere; }
+.observe-target b { margin-right: 6px; font-weight: 600; }
 .observe-metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
 .observe-metrics .observe-panel { padding: 20px; }
 .observe-number { margin: 10px 0 12px; font: 800 34px/1 var(--font-display); letter-spacing: -0.035em; }
@@ -277,6 +307,13 @@ function onChartKey(event: KeyboardEvent) {
   .observe-view { padding: 24px var(--gutter); }
   .observe-history h4, .observe-history article { padding-left: 16px; padding-right: 16px; }
   .observe-side, .observe-windows { grid-template-columns: minmax(0, 1fr); }
+  .observe-requests, .observe-requests tbody { display: block; }
+  .observe-requests thead { display: none; }
+  .observe-requests tr { display: flex; flex-wrap: wrap; gap: 6px 14px; padding: 14px 16px; border-top: 1px solid var(--line); }
+  .observe-requests tr:first-child { border-top: 0; }
+  .observe-requests td, .observe-requests :is(th, td):first-child, .observe-requests :is(th, td):last-child { padding: 0; border: 0; }
+  .observe-requests td:last-child { margin-left: auto; }
+  .observe-target { order: 1; flex-basis: 100%; }
   .observe-metrics { gap: 12px; }
   .observe-metrics .observe-panel { padding: 16px; }
   .observe-number { font-size: 26px; }

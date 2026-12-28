@@ -1,7 +1,8 @@
 // A small copy of the web interface with example data. It follows the real screens:
-// the session with its history, analytics and provider limits.
+// the session with its history and broker requests, analytics and provider limits.
+// In the interface the broker is a tab of the session page.
 
-export type View = 'session' | 'analytics' | 'limits'
+export type View = 'session' | 'broker' | 'analytics' | 'limits'
 
 export interface Row {
   kind: 'user' | 'progress' | 'answer' | 'tool' | 'hook'
@@ -11,6 +12,16 @@ export interface Row {
   text: string
   /** Output of a tool call, hidden until opened. */
   output?: string
+}
+
+/** A request of an agent or a hook to a company system through the broker. */
+export interface Request {
+  time: string
+  service: string
+  method: string
+  target: string
+  result: string
+  duration: string
 }
 
 export interface Segment {
@@ -48,6 +59,12 @@ export interface ObserveCopy {
     sandbox: string
     sandboxState: string
     environment: [string, string][]
+  }
+  broker: {
+    note: string
+    columns: [string, string, string, string, string]
+    requests: Request[]
+    action: string
   }
   analytics: {
     metrics: { label: string, value: string, hint?: string, usage?: Segment[] }[]
@@ -93,8 +110,8 @@ const pad = (hour: number) => String(hour % 24).padStart(2, '0')
 
 const ru: ObserveCopy = {
   title: 'Каждый шаг агента на виду',
-  lead: 'Веб-интерфейс показывает историю работы, вызовы инструментов, ошибки и расход токенов.',
-  views: { session: 'Сессия', analytics: 'Аналитика', limits: 'Лимиты' },
+  lead: 'Веб-интерфейс показывает историю работы, вызовы инструментов, ошибки и расход токенов. Запросы к вашим системам можно вести через брокер, тогда постоянные ключи не попадут к агенту.',
+  views: { session: 'Сессия', broker: 'Брокер', analytics: 'Аналитика', limits: 'Лимиты' },
   label: 'Разделы веб-интерфейса',
   updated: 'Обновлено сейчас',
   example: 'Данные для примера',
@@ -123,6 +140,17 @@ const ru: ObserveCopy = {
     sandbox: 'Песочница',
     sandboxState: 'Удалена',
     environment: [['Шаблон', 'support'], ['Рабочая директория', '/workspace']],
+  },
+  broker: {
+    note: 'Агент работает с токеном этой сессии. Постоянный ключ подставляет брокер. Запросы видны в истории запуска.',
+    columns: ['Время', 'Сервис', 'Запрос', 'Результат', 'Время ответа'],
+    requests: [
+      { time: '12:04:33', service: 'helpdesk', method: 'GET', target: '/api/tickets/4821', result: '200 · сервис', duration: '184 мс' },
+      { time: '12:04:35', service: 'helpdesk', method: 'GET', target: '/api/tickets/4821/messages', result: '200 · сервис', duration: '96 мс' },
+      { time: '12:05:02', service: 'kb', method: 'GET', target: '/api/search?q=export', result: '200 · сервис', duration: '241 мс' },
+      { time: '12:05:48', service: 'helpdesk', method: 'POST', target: '/api/tickets/4821/comments', result: '201 · сервис', duration: '132 мс' },
+    ],
+    action: 'Как подключить брокер',
   },
   analytics: {
     metrics: [
@@ -157,8 +185,8 @@ const ru: ObserveCopy = {
 
 const en: ObserveCopy = {
   title: 'Every step of the agent in view',
-  lead: 'The web interface shows execution history, tool calls, errors and token usage.',
-  views: { session: 'Session', analytics: 'Analytics', limits: 'Limits' },
+  lead: 'The web interface shows execution history, tool calls, errors and token usage. Requests to your systems can go through a broker, which keeps permanent keys away from the agent.',
+  views: { session: 'Session', broker: 'Broker', analytics: 'Analytics', limits: 'Limits' },
   label: 'Sections of the web interface',
   updated: 'Updated now',
   example: 'Example data',
@@ -187,6 +215,17 @@ const en: ObserveCopy = {
     sandbox: 'Sandbox',
     sandboxState: 'Deleted',
     environment: [['Template', 'support'], ['Workspace', '/workspace']],
+  },
+  broker: {
+    note: 'The agent works with a token of this session. The broker adds the permanent key. Requests are visible in the history of the run.',
+    columns: ['Time', 'Service', 'Request', 'Result', 'Response time'],
+    requests: [
+      { time: '12:04:33', service: 'helpdesk', method: 'GET', target: '/api/tickets/4821', result: '200 · service', duration: '184 ms' },
+      { time: '12:04:35', service: 'helpdesk', method: 'GET', target: '/api/tickets/4821/messages', result: '200 · service', duration: '96 ms' },
+      { time: '12:05:02', service: 'kb', method: 'GET', target: '/api/search?q=export', result: '200 · service', duration: '241 ms' },
+      { time: '12:05:48', service: 'helpdesk', method: 'POST', target: '/api/tickets/4821/comments', result: '201 · service', duration: '132 ms' },
+    ],
+    action: 'How to set up the broker',
   },
   analytics: {
     metrics: [

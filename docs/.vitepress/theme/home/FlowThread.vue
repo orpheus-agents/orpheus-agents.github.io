@@ -3,6 +3,9 @@ import type { Post } from './flow'
 
 defineProps<{ place: string, posts: Post[], idle: string }>()
 
+// Heights of the bars of a voice message, px.
+const wave = [5, 9, 14, 8, 16, 11, 6, 13, 18, 10, 7, 15, 12, 5, 9, 17, 11, 6, 13, 8, 15, 10, 6, 4]
+
 const initials = (name: string) => name.split(' ').map(part => part[0]).join('').slice(0, 2).toUpperCase()
 </script>
 
@@ -17,6 +20,7 @@ const initials = (name: string) => name.split(' ').map(part => part[0]).join('')
           <span class="thread-face" aria-hidden="true">{{ post.from === 'agent' ? '' : initials(post.name) }}</span>
           <div>
             <p class="thread-name">{{ post.name }} <span v-if="post.mark">{{ post.mark }}</span></p>
+            <p v-if="post.voice" class="thread-voice"><span aria-hidden="true"><i v-for="(height, index) in wave" :key="index" :style="{ height: `${height}px` }" /></span>{{ post.voice }}</p>
             <p class="thread-text">{{ post.text }}</p>
             <p v-if="post.file" class="thread-file">{{ post.file }}</p>
           </div>
